@@ -1,11 +1,32 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lock-in</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Lock-in – hold fokus på skole, trening og lesing</title>
+<meta name="description" content="Gratis studieapp: Pomodoro og timeføring, flashcards, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste. Ingen konto og ingen sporing.">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://lockinn.no/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lock-in">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lock-in">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://lockinn.no/">
+<meta property="og:title" content="Lock-in – hold fokus">
+<meta property="og:description" content="Skole, trening og lesing på ett sted. Pomodoro, flashcards, plan, karaktersnitt og mer – gratis og uten konto.">
+<meta property="og:image" content="https://lockinn.no/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#07080a;--s1:#0e1013;--s2:#14171b;--line:#22262c;--line2:#30353d;--ink:#f2f3f5;--mut:#8b919a;--acc:#d7ff3a;--cy:#6ee7ff;--blue:#d7ff3a;--card:#0e1013;--f:'Geist',system-ui,sans-serif;--m:'Geist Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -391,6 +412,27 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;
 a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#acct,[data-equiz],.mi:has(#appBtn),#appMsg{display:none!important}
 .hgrid{grid-template-columns:minmax(0,1fr)!important}
 .home .depts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.home .depts .dept:last-child:nth-child(odd){grid-column:auto}
+
+/* lockinn.no */
+#logout{display:none!important}
+.welcome{margin-top:28px;border:1px solid var(--line2);border-radius:20px;background:linear-gradient(135deg,rgba(215,255,58,.07),transparent 55%),var(--s1);padding:22px 22px 20px;position:relative}
+.welcome h3{margin:0 0 4px;font-size:22px}.welcome>p{margin:0 0 16px;color:var(--mut)}
+.welcome .x{position:absolute;top:12px;right:12px}
+.wsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.wstep{display:flex;gap:12px;align-items:center;text-align:left;min-height:64px;padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.wstep:hover{border-color:var(--acc)}
+.wstep i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:600 13px var(--m);font-style:normal;background:rgba(215,255,58,.12);color:var(--acc)}
+.wstep b{display:block;font-weight:600}.wstep small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.wstep.done{opacity:.55}.wstep.done i{background:var(--acc);color:#0a0b0d}
+.bknag{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--s1);font-size:14px;color:var(--mut)}
+.bknag b{color:var(--ink);font-weight:600}.bknag span{flex:1 1 240px}.bknag button{min-height:38px}
+.welcome,.bknag{margin-bottom:16px}
+@media(max-width:600px){.welcome{padding:18px 16px 16px}.welcome>p{font-size:14px;margin-bottom:12px;padding-right:24px}.wstep small{display:none}.wstep{min-height:52px;padding:10px 12px}}
+.fbtn{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:12px;background:var(--s2);cursor:pointer;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
+.fbtn:hover{border-color:#4a515b}.fbtn:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.fbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0}
+.privacy{margin:0 12px;font-size:14px;color:var(--mut)}
+.mi a.lnk2{color:var(--acc);text-decoration:none;font-weight:500;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -400,6 +442,14 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
 <div class="view" id="v-hjem" hidden>
 <header class="hero home"><div class="wrap">
  <div class="top"><div><h1>Lock-in</h1><p class="tag2">Skole, trening og lesing på ett sted, så du kan holde fokus.</p></div></div>
+ <div class="welcome" id="welc" hidden><button class="x" id="welcX" type="button" aria-label="Skjul">×</button>
+  <h3>Velkommen til Lock-in</h3><p>Kom i gang på et minutt. Ingen konto og ingen sporing – alt blir liggende på enheten din.</p>
+  <div class="wsteps">
+   <button type="button" class="wstep" id="wS1"><i>1</i><span><b>Legg til fagene dine</b><small>Med et mål for timer per uke</small></span></button>
+   <button type="button" class="wstep" id="wS2"><i>2</i><span><b>Start en fokusøkt</b><small>25 minutter Pomodoro</small></span></button>
+   <button type="button" class="wstep" id="wS3"><i>3</i><span><b>Legg den på hjemskjermen</b><small>Funker som en app, også uten nett</small></span></button>
+  </div></div>
+ <div class="bknag" id="bkNag" hidden><span id="bkNagT"></span><button class="primary" id="bkNagGo" type="button">Ta sikkerhetskopi</button><button class="ghost" id="bkNagLater" type="button">Senere</button></div>
  <div class="hgrid">
   <div class="bot" data-scope="all" data-title="Dump det her" data-desc="Lim inn forelesningsnotater, en treningsøkt, frister, en bok du vil lese – hva som helst. Claude tolker det og sorterer det på riktig sted. Du kan også be om å slette en økt, f.eks. «slett løpeturen i går»." data-ph="f.eks. «Forelesning om hjertet i dag: systole, diastole … / løp 6 km i går på 34 min / eksamen i fysiologi 8. januar / vil lese Sapiens»" data-btn="Tolk og sorter"></div>
   <div class="depts">
@@ -730,24 +780,31 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
 </div>
 
 <div class="ov" id="sOv" hidden><div class="ovp" role="dialog" aria-modal="true" aria-label="Søk"><div class="srow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sIn" placeholder="Søk i alt du har lagret …" autocomplete="off" aria-label="Søk"><button class="x" id="sX" aria-label="Lukk">×</button></div><ul class="sres" id="sRes"></ul></div></div>
-<div class="ov" id="lOv" hidden><div class="ovp menu" role="dialog" aria-modal="true" aria-labelledby="loT"><div class="mh"><h3 style="margin:0" id="loT">Logg ut</h3><button class="x" id="loX" aria-label="Lukk">×</button></div>
+<div class="ov" id="lOv" hidden><div class="ovp menu" role="dialog" aria-modal="true" aria-labelledby="loT"><div class="mh"><h3 style="margin:0" id="loT">Slett alle data</h3><button class="x" id="loX" aria-label="Lukk">×</button></div>
  <div id="loAcc"><div class="mi"><div><b id="loWho">Du er logget inn med Claude-kontoen din</b><p>Lock-in bruker innloggingen i Claude, så du logger ut ved å logge ut av Claude. Da logges du også ut av Claude på denne enheten.</p></div></div>
   <div class="mi"><div><b>Slik gjør du det</b><p>1. Trykk på navnet ditt nede til venstre i Claude (i appen: profilbildet).<br>2. Velg «Logg ut».<br>Dataene dine blir liggende trygt på kontoen og er der igjen når du logger inn.</p></div><a class="go lnk" href="https://claude.ai/settings" target="_blank" rel="noopener noreferrer">Åpne Claude</a></div></div>
- <div id="loLoc" hidden><div class="mi"><div><b>Du bruker Lock-in uten konto</b><p>Dataene ligger bare i denne nettleseren. Å logge ut her betyr å fjerne dem fra denne enheten – gjør det for eksempel på en delt PC. Last ned en sikkerhetskopi først hvis du vil ta vare på dem.</p></div></div>
-  <div class="brow" style="padding:4px 12px 0"><button class="go" id="loWipe" type="button">Logg ut og fjern data</button><button class="ghost" id="loBk" type="button">Last ned sikkerhetskopi først</button></div><p class="n" id="loMsg" role="status" style="margin:10px 12px 0;font-size:14px"></p></div>
+ <div id="loLoc" hidden><div class="mi"><div><b>Alt du har lagret, blir borte fra denne nettleseren</b><p>Fag, økter, kort, notater, planer, karakterer, trening og bøker. Last ned en sikkerhetskopi først hvis du vil ta vare på dem.</p></div></div>
+  <div class="brow" style="padding:4px 12px 0"><button class="go" id="loWipe" type="button">Slett alle data</button><button class="ghost" id="loBk" type="button">Last ned sikkerhetskopi først</button></div><p class="n" id="loMsg" role="status" style="margin:10px 12px 0;font-size:14px"></p></div>
 </div></div>
 <div class="ov" id="mOv" hidden><div class="ovp menu" role="dialog" aria-modal="true" aria-label="Mer"><div class="mh"><h3 style="margin:0">Mer</h3><button class="x" id="mX" aria-label="Lukk">×</button></div>
  <h4>Konto</h4>
  <div class="mi"><div><b id="acT">Din egen Lock-in</b><p id="acP">Alt lagres bare i denne nettleseren på denne enheten. Vil du flytte dataene til en annen enhet, laster du ned en sikkerhetskopi og gjenoppretter den der.</p></div></div>
+ <div class="mi"><div><b>Slett alle data</b><p>Fjerner alt Lock-in har lagret i denne nettleseren, for eksempel på en delt PC.</p></div><button class="ghost" id="wipeBtn" type="button">Slett …</button></div>
  <h4 hidden>Assistentene husker</h4>
  <div id="memList"></div>
  <h4>Sikkerhetskopi</h4>
  <div class="mi"><div><b>Last ned alt</b><p>Alle fag, økter, kort, notater, planer, karakterer, trening og bøker i én fil.</p></div><button class="primary" id="bkDl" type="button">Last ned</button></div>
- <div class="mi"><div><b>Gjenopprett fra fil</b><p>Legger til det som mangler fra en sikkerhetskopi. Ingenting blir slettet eller overskrevet.</p></div><label class="fileb"><input type="file" id="bkIn" accept=".json,application/json"></label></div>
+ <div class="mi"><div><b>Gjenopprett fra fil</b><p>Legger til det som mangler fra en sikkerhetskopi. Ingenting blir slettet eller overskrevet.</p></div><label class="fbtn"><input type="file" id="bkIn" accept=".json,application/json" aria-label="Velg sikkerhetskopi">Velg fil …</label></div>
  <p class="n" id="bkMsg" role="status" style="margin:0 12px;font-size:14px"></p>
  <h4 hidden>App</h4>
  <div class="mi"><div><b id="appT">Installer som app</b><p id="appP"></p></div><button class="go" id="appBtn" type="button" hidden>Installer</button></div>
  <p class="n" id="appMsg" role="status" style="margin:0 12px;font-size:14px"></p>
+ <h4>App</h4>
+ <div class="mi"><div><b id="pwaT">Legg Lock-in på hjemskjermen</b><p id="pwaP"></p></div><button class="go" id="pwaBtn" type="button" hidden>Installer</button></div>
+ <h4>Personvern</h4>
+ <p class="privacy">Lock-in har ingen konto, ingen sporing og ingen informasjonskapsler. Det du lagrer, blir i denne nettleseren og sendes ikke noe sted.</p>
+ <h4>Tilbakemelding</h4>
+ <div class="mi"><div><b>Savner du noe, eller er noe feil?</b><p>Skriv en kort melding på GitHub (krever en gratis konto).</p></div><a class="lnk2" href="https://github.com/hverdagsorganisering/Lock-in/issues/new" target="_blank" rel="noopener noreferrer">Gi tilbakemelding →</a></div>
  <h4>Snarveier</h4>
  <div class="mi"><div><p style="margin:0"><kbd>Ctrl/⌘ K</kbd> eller <kbd>/</kbd> søk · <kbd>mellomrom</kbd> snu kort · <kbd>1–4</kbd> vurder kort · <kbd>← →</kbd> bytt uke</p></div></div>
 </div></div>
@@ -1635,10 +1692,10 @@ for(const id of['sOv','mOv','lOv'])$(id).addEventListener('click',e=>{if(e.targe
 /* ---------- mer: sikkerhetskopi og app ---------- */
 let DL=null,DESK=null;
 $('acct').onclick=()=>$('moreBtn').click();
-$('logout').onclick=()=>{const loc=store===local;$('loAcc').hidden=loc;$('loLoc').hidden=!loc;$('loMsg').textContent='';delete $('loWipe').dataset.sure;$('loWipe').textContent='Logg ut og fjern data';$('lOv').hidden=false;setTimeout(()=>$('loX').focus(),10)};
+$('logout').onclick=()=>{const loc=store===local;$('loAcc').hidden=loc;$('loLoc').hidden=!loc;$('loMsg').textContent='';delete $('loWipe').dataset.sure;$('loWipe').textContent='Slett alle data';$('lOv').hidden=false;setTimeout(()=>$('loX').focus(),10)};
 $('loX').onclick=closeOv;$('loBk').onclick=()=>$('bkDl').click();
 $('loWipe').onclick=()=>{const b=$('loWipe');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Trykk igjen for å fjerne alt';$('loMsg').textContent='Dette fjerner alt Lock-in har lagret i denne nettleseren.';return}
- try{localStorage.removeItem(LK);localStorage.removeItem('lockin.dot')}catch(e){}for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}};closeOv();render();scrollTo(0,0);location.hash='hjem';toast('Du er logget ut. Dataene er fjernet fra denne nettleseren.')};
+ try{localStorage.removeItem(LK);localStorage.removeItem('lockin.dot')}catch(e){}for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}};closeOv();render();scrollTo(0,0);location.hash='hjem';toast('Alt er slettet fra denne nettleseren.')};
 $('memList').addEventListener('click',e=>{const i=e.target.dataset.mem;if(i==null||!store)return;T.botMem=(T.botMem||[]).filter((_,j)=>j!==+i);store.timer();renderMem()});
 function renderMem(){const L=T.botMem||[];$('memList').innerHTML=L.length?L.map((m,i)=>`<div class="memli"><span>${esc(m)}</span><button class="x" data-mem="${i}" aria-label="Glem dette">×</button></div>`).join(''):'<p class="n" style="margin:0 12px;font-size:14px">Ingenting ennå. Når du kommenterer en sortering, kan du krysse av for «Husk dette til neste gang».</p>'}
 $('moreBtn').onclick=()=>{$('mOv').hidden=false;renderApp();renderMem();setTimeout(()=>$('mX').focus(),10)};$('mX').onclick=closeOv;
@@ -1699,6 +1756,45 @@ if(false){
   if(db&&user)useDb(db,user).catch(e=>{console.error(e);store=null;useLocal()});else useLocal();
  }).catch(()=>{clearTimeout(fb);useLocal()});
 }
+
+/* lockinn.no: app, velkomst og sikkerhetskopi */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let PWA=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA=e;renderPwa()});
+addEventListener('appinstalled',()=>{PWA=null;LS.s('lockin.app','1');renderPwa();webHome();toast('Lock-in er lagt til som app.')});
+function renderPwa(){const b=$('pwaBtn'),p=$('pwaP');
+ if(isApp()){$('pwaT').textContent='Du bruker Lock-in som app';p.textContent='Den virker også uten nett.';b.hidden=true;return}
+ b.hidden=!PWA;
+ p.textContent=PWA?'Åpnes i eget vindu, uten nettleserfelt, og virker også uten nett.':isIOS?'I Safari: trykk Del-knappen (firkant med pil opp) og velg «Legg til på Hjem-skjerm».':'Åpne nettleserens meny og velg «Installer app» eller «Legg til på startskjermen».'}
+async function installPwa(){if(PWA){PWA.prompt();try{const r=await PWA.userChoice;if(r.outcome==='accepted')LS.s('lockin.app','1')}catch(e){}PWA=null;renderPwa();webHome()}else{$('moreBtn').click();setTimeout(()=>$('pwaT').scrollIntoView({block:'center'}),30)}}
+$('pwaBtn').onclick=installPwa;
+$('wipeBtn').onclick=()=>{closeOv();$('logout').click()};
+const _mo=$('moreBtn').onclick;$('moreBtn').onclick=()=>{_mo();renderPwa()};
+const nItems=()=>Object.keys(D).reduce((n,k)=>n+Object.keys(D[k]).length,0);
+function webHome(){
+ const subs=Object.keys(D.subs).length>0,sess=Object.keys(D.sess).length>0,app=isApp()||LS.g('lockin.app')==='1';
+ $('wS1').classList.toggle('done',subs);$('wS2').classList.toggle('done',sess);$('wS3').classList.toggle('done',app);
+ $('welc').hidden=LS.g('lockin.welc')==='1'||(subs&&sess&&app);
+ const last=+LS.g('lockin.bk')||0,snooze=+LS.g('lockin.bkSnooze')||0,now=Date.now(),first=+LS.g('lockin.first')||now;
+ if(!LS.g('lockin.first'))LS.s('lockin.first',String(now));
+ const since=Math.floor((now-(last||first))/864e5),n=nItems();
+ const show=n>=15&&since>=14&&now>snooze;
+ $('bkNag').hidden=!show;
+ if(show)$('bkNagT').innerHTML=`<b>${last?`Det er ${since} dager siden siste sikkerhetskopi.`:'Du har ikke tatt sikkerhetskopi ennå.'}</b> Dataene dine finnes bare på denne enheten.`}
+$('welcX').onclick=()=>{LS.s('lockin.welc','1');webHome()};
+$('wS1').onclick=()=>{location.hash='timer';setTimeout(()=>{const i=$('sName');i.scrollIntoView({block:'center',behavior:'smooth'});i.focus({preventScroll:true})},80)};
+$('wS2').onclick=()=>{location.hash='timer';scrollTo(0,0)};
+$('wS3').onclick=installPwa;
+$('bkNagGo').onclick=()=>$('bkDl').click();
+$('bkNagLater').onclick=()=>{LS.s('lockin.bkSnooze',String(Date.now()+7*864e5));webHome()};
+const _bk=$('bkDl').onclick;$('bkDl').onclick=async()=>{await _bk();if(/lastet ned|lagret/.test($('bkMsg').textContent)){LS.s('lockin.bk',String(Date.now()));webHome()}};
+const _rh=renderHome;renderHome=function(){_rh();try{webHome()}catch(e){console.error(e)}};
+try{webHome()}catch(e){console.error(e)}
+
 }
 </script>
 </body>
