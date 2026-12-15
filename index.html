@@ -406,6 +406,8 @@ input[type=file]::file-selector-button{font:inherit;font-size:13px;color:var(--i
 .bt-delete{color:#ff5d73;border-color:rgba(255,93,115,.4)}
 a.lnk{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;padding:0 18px;text-decoration:none;font-weight:600}
 .bt-sched{color:var(--acc);border-color:rgba(215,255,58,.3)}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.shead h2{margin-bottom:6px}
+.nsub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;margin:8px 0 4px;border:1px solid var(--acc);border-radius:14px;background:var(--s1);grid-column:1/-1}.nsub input{flex:1 1 200px}
 
 /* uten AI: skjul alt som trenger Claude */
 .bot,section:has(> .bot:only-child),details.imp:has(.bot),#nAi,#nCards,.ai:has(#nAi),#wkAi,#wkOut,#dotAi,#dotAiOut,
@@ -705,7 +707,7 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
 
 </div></header>
 <main class="wrap">
- <section><h2>Legg inn karakter</h2><p class="sub">Eller skriv det til assistenten på Hjem, f.eks. «fikk 5 på kjemiprøven i dag».</p>
+ <section><h2>Legg inn karakter</h2><p class="sub">Velg fag, eller lag et nytt rett i listen.</p>
   <form class="grid" id="fGrade">
    <label>Fag<select id="gSub"></select></label>
    <label class="w2">Prøve / vurdering<input id="gName" maxlength="80" placeholder="f.eks. Kapittelprøve 3"></label>
@@ -715,7 +717,8 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
    <button class="primary">Lagre karakter</button>
   </form>
  </section>
- <section><h2>Per fag</h2><p class="sub">Snitt, utvikling og hva du trenger på neste prøve for å nå målet i faget.</p><div class="gsubs" id="gSubs"></div></section>
+ <section><div class="shead"><h2>Per fag</h2><button class="sm" id="gAddSub" type="button">＋ Nytt fag</button></div><p class="sub">Snitt, utvikling og hva du trenger på neste prøve for å nå målet i faget.</p><div class="gsubs" id="gSubs"></div></section>
+ <div class="nsub" id="nsubBox" hidden role="group" aria-label="Nytt fag"><input id="nsubIn" maxlength="40" placeholder="Navn på faget, f.eks. Kjemi" aria-label="Navn på faget" autocomplete="off"><button class="primary" id="nsubOk" type="button">Legg til fag</button><button class="ghost" id="nsubX" type="button">Avbryt</button></div>
  <section><h2>Alle karakterer</h2><ul class="list" id="gList"></ul></section>
 </main>
 </div>
@@ -1000,6 +1003,19 @@ $('fAdd').onsubmit=e=>{e.preventDefault();if(!store)return;
  const [a,b]=weekRange(wk);if(!inRange(o,a,b))wk=Math.round((monday(parse(o.date))-monday(new Date()))/6048e5);render();
  toast(`Lagret ${fmt(min)} på ${subName(sub)}`,()=>store.del('sess',o.id));
 };
+function newSub(name,goal){const used=subList().map(s=>s.color),color=COLORS.find(c=>!used.includes(c))||COLORS[subList().length%COLORS.length];
+ const o={id:uid(),name,goal:Math.max(0,+goal||0),color,created:Date.now()};store.put('subs',o);if(!T.sub){T.sub=o.id;store.timer()}return o.id}
+let NS=null;
+function openNewSub(anchor,sel){const b=$('nsubBox');NS={sel,prev:sel&&sel.dataset.prev||''};anchor.after(b);b.hidden=false;$('nsubIn').value='';$('nsubIn').focus()}
+function closeNewSub(id){const b=$('nsubBox');b.hidden=true;$('gSubs').closest('section').after(b);const n=NS;NS=null;if(!n||!n.sel)return;render();n.sel.value=id||n.prev;if(n.sel.selectedIndex<0)n.sel.selectedIndex=0;n.sel.dataset.prev=n.sel.value;n.sel.dispatchEvent(new Event('change'))}
+$('nsubOk').onclick=()=>{if(!store)return;const name=$('nsubIn').value.trim();if(!name){$('nsubIn').focus();return}
+ if(subList().some(s=>s.name.toLowerCase()===name.toLowerCase())){toast(`${name} finnes allerede`);const ex=subList().find(s=>s.name.toLowerCase()===name.toLowerCase());closeNewSub(ex.id);return}
+ const id=newSub(name,5);toast(`La til ${name}`);if(NS&&NS.sel)closeNewSub(id);else{closeNewSub('');render()}};
+$('nsubX').onclick=()=>closeNewSub('');
+$('nsubIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('nsubOk').click()}else if(e.key==='Escape'){e.stopPropagation();closeNewSub('')}};
+for(const id of['gSub','qSub']){const el=$(id);el.addEventListener('focus',()=>{if(el.value!=='__new')el.dataset.prev=el.value});
+ el.addEventListener('change',()=>{if(el.value==='__new')openNewSub(el.closest('label'),el);else el.dataset.prev=el.value})}
+$('gAddSub').onclick=()=>openNewSub($('gAddSub').closest('.shead'),null);
 $('fSub').onsubmit=e=>{e.preventDefault();if(!store)return;
  const name=$('sName').value.trim();if(!name)return;
  const used=subList().map(s=>s.color),color=COLORS.find(c=>!used.includes(c))||COLORS[subList().length%COLORS.length];
@@ -1013,7 +1029,7 @@ $('wPrev').onclick=()=>{wk--;renderWeek()};$('wNext').onclick=()=>{if(wk<0){wk++
 document.addEventListener('keydown',e=>{if($('v-timer').hidden||e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft')$('wPrev').click();if(e.key==='ArrowRight')$('wNext').click()});
 
 /* ---------- shared ---------- */
-function fillSel(id,first){const el=$(id);const o=first+subList().map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');if(el.dataset.o!==o){const v=el.value;el.innerHTML=o;el.dataset.o=o;el.value=v}if(el.selectedIndex<0)el.selectedIndex=0}
+function fillSel(id,first,add){const el=$(id);const o=first+subList().map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')+(add?'<option value="__new">＋ Nytt fag …</option>':'');if(el.dataset.o!==o){const v=el.value;el.innerHTML=o;el.dataset.o=o;el.value=v}if(el.selectedIndex<0)el.selectedIndex=0}
 const chip=id=>id?`<span class="chip"><i class="dot" style="background:${esc(subCol(id))}"></i>${esc(subName(id))}</span>`:'';
 const dlabel=s=>{const d=parse(s);return`${DN[(d.getDay()+6)%7]} ${d.getDate()}.${d.getMonth()+1}.`};
 const daysTo=s=>Math.round((parse(s)-parse(ymd(new Date())))/864e5);
@@ -1338,7 +1354,7 @@ function need(s){const g=G(),x=s.goal*(s.W+1)-s.S;
 function spark(tr,goal){const g=G();if(tr.length<2)return'';const y=v=>(37-(v-g.min)/(g.max-g.min)*34).toFixed(1),pts=tr.map((v,i)=>`${(i/(tr.length-1)*100).toFixed(1)},${y(v)}`).join(' ');
  return`<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${y(goal)}" y2="${y(goal)}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="url(#wg)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
 function renderGrades(){
- fillSel('gSub','<option value="">Uten fag</option>');const sc=scale(),g=G();$('gScale').value=sc;
+ fillSel('gSub','<option value="">Uten fag</option>',true);const sc=scale(),g=G();$('gScale').value=sc;
  const o=g.opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');if($('gVal').dataset.o!==o){$('gVal').innerHTML=o;$('gVal').dataset.o=o}
  if(document.activeElement!==$('gGoal'))$('gGoal').value=goalG();$('gGoal').min=g.min;$('gGoal').max=g.max;
  if(!$('gDate').value)$('gDate').value=ymd(new Date());
@@ -1431,7 +1447,7 @@ function parseGrades(s){const sc=scale(),out=[];for(const tok of String(s).split
  else{const m=u.match(/^([1-6])([+-]?)$/);if(m){const v=+m[1]+(m[2]==='+'?.3:m[2]==='-'?-.3:0);out.push({v:Math.min(6,Math.max(1,v)),l:u})}else{const f=parseFloat(u.replace(',','.'));if(f>=1&&f<=6)out.push({v:f,l:u})}}}
  return out}
 function renderCalc(){const g=G(),sc=scale(),L=parseGrades($('qIn').value);
- fillSel('qSub','<option value="">Velg fag …</option>');
+ fillSel('qSub','<option value="">Velg fag …</option>',true);
  if(document.activeElement!==$('qGoal')&&$('qGoal').value==='')$('qGoal').value=goalG();
  $('qIn').placeholder=sc==='uni'?'f.eks. B A C B':'f.eks. 5 4 6 5- 4+';
  $('qPills').innerHTML=L.map(x=>`<i>${esc(x.l)}</i>`).join('');
