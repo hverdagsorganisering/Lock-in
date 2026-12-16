@@ -564,6 +564,15 @@ h1{font-size:clamp(40px,6vw,64px)}
 .ft small{display:none!important}
 .ft em{grid-column:1/-1!important}
 .dlist .tm{font-weight:600}
+
+.kb.kf{color:var(--acc);border-color:rgba(215,255,58,.35)}
+.etopic{margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink);opacity:.85;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.big .etopic{margin-top:8px;font-size:15px;max-width:36em}
+.eadd{min-height:0;padding:4px 0;margin-top:4px;border:0;background:none;color:var(--mut);font-size:13px}
+.eadd:hover{background:none;color:var(--acc)}
+#fExam .etop{grid-column:1/-1}#fExam .etop textarea{min-height:64px}
+#fExam .ebtn{display:flex;gap:8px;align-items:end}
+@media(max-width:640px){#exams li{flex-wrap:wrap;row-gap:10px}#exams li .m{flex:1 1 calc(100% - 90px)}#exams li .cd{flex:none}#exams li .sm{flex:1 1 0;min-height:40px;padding:0 8px;font-size:14px}#exams li .x{flex:none}}
 </style>
 </head>
 <body>
@@ -735,9 +744,11 @@ h1{font-size:clamp(40px,6vw,64px)}
   <form class="grid" id="fExam">
    <label class="w2">Navn<input id="eN" required maxlength="80" placeholder="f.eks. Kapittelprøve 3"></label>
    <label>Fag<select id="eSub"></select></label>
-   <label>Type<select id="eKind"><option value="prøve">Prøve</option><option value="eksamen">Eksamen</option><option value="innlevering">Innlevering</option><option value="muntlig">Muntlig</option></select></label>
+   <label>Type<select id="eKind"><option value="prøve">Prøve</option><option value="eksamen">Eksamen</option><option value="innlevering">Innlevering</option><option value="presentasjon">Presentasjon</option></select></label>
+   <label>Form<select id="eForm"><option value="">Ikke valgt</option><option value="skriftlig">Skriftlig</option><option value="muntlig">Muntlig</option><option value="praktisk">Praktisk</option><option value="digital">Digital</option></select></label>
    <label>Dato<input id="eD" type="date" required></label>
-   <button class="primary">Legg til</button>
+   <label class="w2 etop">Hva handler den om?<textarea id="eTop" maxlength="600" rows="2" placeholder="f.eks. Kapittel 3–5: celleånding og fotosyntese. Hjelpemidler: kalkulator og formelark."></textarea></label>
+   <div class="ebtn"><button class="primary" id="eSave">Legg til</button><button class="ghost" type="button" id="eCancel" hidden>Avbryt</button></div>
   </form>
   <ul class="list" id="exams"></ul>
  </section>
@@ -1242,7 +1253,7 @@ $('cImpB').onclick=()=>{if(!store)return;const rows=$('cImp').value.split('\n').
 function renderPlan(){
  fillSel('tkSub','<option value="">Uten fag</option>');fillSel('eSub','<option value="">Uten fag</option>');
  const t=ymd(new Date()),ex=Object.values(D.exams).sort((a,b)=>a.date.localeCompare(b.date)),nx=ex.find(e=>e.date>=t);
- $('nextEx').innerHTML=nx?`<span>Neste prøve</span><b>${daysTo(nx.date)===0?'I dag':daysTo(nx.date)===1?'1 dag':daysTo(nx.date)+' dager'}</b><div class="ex">${esc(nx.name)} ${chip(nx.sub)}</div><div class="n2">${dlabel(nx.date)} ${parse(nx.date).getFullYear()}</div>`:`<span>Neste prøve</span><b>–</b><div class="ex">Last opp prøveplanen nedenfor</div>`;
+ $('nextEx').innerHTML=nx?`<span>Neste prøve</span><b>${daysTo(nx.date)===0?'I dag':daysTo(nx.date)===1?'1 dag':daysTo(nx.date)+' dager'}</b><div class="ex">${esc(nx.name)} ${chip(nx.sub)}</div><div class="n2">${esc(exInfo(nx))} · ${dlabel(nx.date)} ${parse(nx.date).getFullYear()}</div>${nx.topic?`<div class="n2 etopic">${esc(nx.topic)}</div>`:''}`:`<span>Neste prøve</span><b>–</b><div class="ex">Last opp prøveplanen nedenfor</div>`;
  const tk=Object.values(D.tasks),open=tk.filter(x=>!x.done),over=open.filter(x=>x.due&&x.due<t).length,soon=open.filter(x=>x.due&&x.due>=t&&daysTo(x.due)<7).length;
  $('pStats').innerHTML=`<div class="stat"><span>Åpne oppgaver</span><b>${open.length}</b><span>${over?over+' over fristen':'Ingen over fristen'}</span></div><div class="stat"><span>Frist innen 7 dager</span><b>${soon}</b><span>${tk.length-open.length} fullført totalt</span></div>`;
  const sd=$('tkDone').checked,L=tk.filter(x=>sd||!x.done).sort((a,b)=>((a.done?1:0)-(b.done?1:0))||(a.due||'9999').localeCompare(b.due||'9999')||((a.created||0)-(b.created||0)));
@@ -1254,7 +1265,16 @@ $('fTask').onsubmit=e=>{e.preventDefault();if(!store)return;const title=$('tkT')
 $('tasks').addEventListener('change',e=>{const id=e.target.dataset.tk;if(id&&D.tasks[id])store.put('tasks',{...D.tasks[id],done:e.target.checked,doneAt:e.target.checked?Date.now():0})});
 $('tasks').addEventListener('click',e=>{const id=e.target.dataset.tdel;if(id&&D.tasks[id]){const o={...D.tasks[id]};store.del('tasks',id);toast('Oppgave slettet',()=>store.put('tasks',o))}});
 $('tkDone').onchange=renderPlan;
-$('fExam').onsubmit=e=>{e.preventDefault();if(!store)return;const name=$('eN').value.trim(),date=$('eD').value;if(!name||!date)return;store.put('exams',{id:uid(),name,sub:$('eSub').value,date,kind:$('eKind').value,created:Date.now()});$('eN').value='';$('eD').value=''};
+let editE=null;
+function setEEdit(id){editE=id;const x=id&&D.exams[id];$('eSave').textContent=id?'Lagre endringer':'Legg til';$('eCancel').hidden=!id;
+ if(x){$('eN').value=x.name||'';$('eSub').value=x.sub||'';$('eKind').value=x.kind==='muntlig'?'prøve':(KIND[x.kind]?x.kind:'prøve');$('eForm').value=x.form||(x.kind==='muntlig'?'muntlig':'');$('eD').value=x.date||'';$('eTop').value=x.topic||'';$('fExam').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('eTop').focus(),250)}
+ else{$('eN').value='';$('eD').value='';$('eTop').value='';$('eForm').value=''}}
+$('fExam').onsubmit=e=>{e.preventDefault();if(!store)return;const name=$('eN').value.trim(),date=$('eD').value;if(!name||!date)return;
+ const base=editE&&D.exams[editE]?D.exams[editE]:{id:uid(),created:Date.now()};
+ store.put('exams',{...base,name,sub:$('eSub').value,date,kind:$('eKind').value,form:$('eForm').value,topic:$('eTop').value.trim().slice(0,600)});
+ toast(editE?'Lagret':'Lagt til i prøveplanen');setEEdit(null)};
+$('eCancel').onclick=()=>setEEdit(null);
+$('exams').addEventListener('click',e=>{const b=e.target.closest('[data-eedit]');if(b)setEEdit(b.dataset.eedit)});
 $('exams').addEventListener('click',e=>{const id=e.target.dataset.edel;if(id&&D.exams[id]){const o={...D.exams[id]};store.del('exams',id);toast('Eksamen slettet',()=>store.put('exams',o))}});
 
 /* ---------- notater ---------- */
@@ -1377,7 +1397,7 @@ const TDESC={
  note:'{"type":"note","title":string,"sub":string,"body":string} – ryddige studienotater på norsk: én innledende setning, så hovedpunkter som linjer som starter med "- ", og nøkkelbegreper forklart kort. Behold all faglig informasjon fra teksten, og ikke legg til fakta som ikke står der.',
  cards:'{"type":"cards","sub":string,"cards":[{"q":string,"a":string}]} – 3 til 15 gode repetisjonskort fra det faglige innholdet. Ett tydelig spørsmål per kort, korte presise svar.',
  task:'{"type":"task","title":string,"sub":string,"due":"YYYY-MM-DD" eller ""} – noe brukeren må gjøre.',
- exam:'{"type":"exam","name":string,"sub":string,"date":"YYYY-MM-DD","kind":"prøve"|"eksamen"|"innlevering"|"muntlig"} – en prøve, innlevering eller eksamen med dato. Ta med alle du finner. name: kort og tydelig, f.eks. «Kapittelprøve 3» eller «Fagartikkel».',
+ exam:'{"type":"exam","name":string,"sub":string,"date":"YYYY-MM-DD","kind":"prøve"|"eksamen"|"innlevering"|"presentasjon","form":"skriftlig"|"muntlig"|"praktisk"|"digital"|"","topic":string} – en prøve, innlevering eller eksamen med dato. Ta med alle du finner. form: hvordan den gjennomføres, tom hvis det ikke står. topic: kort hva den handler om (tema, kapitler, pensum, hjelpemidler) med ordene fra planen, tom hvis det ikke står. name: kort og tydelig, f.eks. «Kapittelprøve 3» eller «Fagartikkel».',
  grade:'{"type":"grade","sub":string,"name":string,"grade":tall 1–6 eller bokstav A–F,"weight":number,"date":"YYYY-MM-DD"} – en karakter brukeren har fått. weight er 1 hvis ikke noe annet står.',
  sched:'{"type":"sched","title":string,"sub":string,"day":0–6 der 0 er mandag og 6 er søndag,"start":"HH:MM","end":"HH:MM" eller "","kind":"lec"|"sem"|"lab"|"tr"|"oth","place":string} – en fast ukentlig time, f.eks. forelesning, seminar, lab eller fast trening. Ta med alle du finner. title: kort, f.eks. «Forelesning – fysiologi». lec forelesning, sem seminar/gruppetime, tr trening.',
  delete:'{"type":"delete","kind":"study"|"workout","id":string} – sletter en studieøkt eller treningsøkt som brukeren tydelig ber deg slette eller fjerne (f.eks. «slett løpeturen i går», «fjern den feilregistrerte økta i kjemi»). Bruk BARE id-er fra listen «Eksisterende økter» under. Er det uklart hvilken økt brukeren mener, lag ingen delete, og forklar i summary hva som var uklart. Lag aldri delete uten at brukeren ber om det.',
@@ -1404,7 +1424,7 @@ function sessCtx(){const S=Object.values(D.sess).map(s=>({s,d:s.date,c:s.created
  return[...S,...W].sort((a,b)=>b.d.localeCompare(a.d)||b.c-a.c).slice(0,80).map(x=>'- '+x.l).join('\n')||'(ingen)'}
 const delTarget=x=>{const k=x.kind==='workout'?'train':'sess',o=D[k][x.id];return o?{k,o}:null};
 const itemTitle=x=>({note:x.title||'Notat',cards:`${(x.cards||[]).length} kort${x.sub?' i '+x.sub:''}`,task:x.title,exam:x.name,study:`${fmt(+x.min||0)}${x.sub?' – '+x.sub:''}`,workout:`${tname(x.kind)} · ${x.kind==='str'&&!(+x.min>0)?'ca. '+fmt(estStr(x.note))+' (anslått)':(x.est?'ca. ':'')+fmt(+x.min||0)+(x.est?' (anslått)':'')}${+x.km?' · '+kmf(x.km)+' km':''}`,lib:x.title,grade:`${x.name||'Karakter'}: ${x.grade}`,sched:x.title,delete:(()=>{const t=delTarget(x);if(!t)return'Fant ikke økta';return t.k==='sess'?`Studieøkt: ${subName(t.o.sub)} · ${fmt(t.o.min)}`:`Treningsøkt: ${tname(t.o.type)} · ${fmt(+t.o.min||0)}`})()}[x.type]||'');
-const itemDetail=x=>({note:x.sub||'',cards:'',task:[x.sub,x.due?'frist '+x.due:''].filter(Boolean).join(' · '),exam:[x.sub,x.date].filter(Boolean).join(' · '),study:x.date||'',workout:[x.date,INT[x.int]||'',x.note].filter(Boolean).join(' · '),lib:[x.by,LKm[x.kind],LSm[x.status]].filter(Boolean).join(' · '),grade:[x.sub,x.date].filter(Boolean).join(' · '),delete:(()=>{const t=delTarget(x);return t?dlabel(t.o.date)+' – blir slettet':''})(),sched:[WDF[+x.day]||'',[x.start,x.end].filter(Boolean).join('–'),x.place,x.sub].filter(Boolean).join(' · ')}[x.type]||'');
+const itemDetail=x=>({note:x.sub||'',cards:'',task:[x.sub,x.due?'frist '+x.due:''].filter(Boolean).join(' · '),exam:[x.sub,x.date,x.form,x.topic].filter(Boolean).join(' · '),study:x.date||'',workout:[x.date,INT[x.int]||'',x.note].filter(Boolean).join(' · '),lib:[x.by,LKm[x.kind],LSm[x.status]].filter(Boolean).join(' · '),grade:[x.sub,x.date].filter(Boolean).join(' · '),delete:(()=>{const t=delTarget(x);return t?dlabel(t.o.date)+' – blir slettet':''})(),sched:[WDF[+x.day]||'',[x.start,x.end].filter(Boolean).join('–'),x.place,x.sub].filter(Boolean).join(' · ')}[x.type]||'');
 const itemMore=x=>x.type==='note'?x.body:x.type==='cards'?(x.cards||[]).map(c=>`Sp: ${c.q}\nSv: ${c.a}`).join('\n\n'):x.type==='lib'?x.note:'';
 function mountBots(){document.querySelectorAll('.bot').forEach(el=>{el.innerHTML=`<div class="bh"><span class="orb" aria-hidden="true"></span><div><b>${esc(el.dataset.title)}</b><small>${esc(el.dataset.desc)}</small></div></div><textarea aria-label="${esc(el.dataset.title)}" placeholder="${esc(el.dataset.ph)}"></textarea>${el.dataset.file?'<label class="fileb">Legg ved PDF, bilde eller tekstfil <input type="file" accept="application/pdf,.pdf,image/*,.txt,.csv,.md,text/plain"></label>':''}<div class="brow"><button class="go bgo">${esc(el.dataset.btn||'Tolk')}</button><button class="ghost bstop" hidden>Stopp</button><span class="bmsg" role="status"></span></div><div class="bout"></div>`})}
 function errText(e){const c=e&&e.code;return c==='cancelled'?'Stoppet.':c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'?'Siden har ikke tilgang til Claude. Tillat det når du blir spurt.':c==='rate_limited'?'For mange forespørsler akkurat nå – prøv igjen om litt.':c==='invalid_json'||c==='empty_completion'?'Fikk ikke et brukbart svar. Prøv igjen, gjerne med litt mer tekst.':c==='prompt_too_large'?'Teksten er for lang. Del den opp.':c==='refused'?'Assistenten kan ikke behandle denne teksten.':'Noe gikk galt. Prøv igjen.'}
@@ -1441,7 +1461,7 @@ function saveOne(x,i,now){const id=uid()+i,t=ymd(new Date()),dt=s=>/^\d{4}-\d{2}
  if(x.type==='note'){store.put('notes',{id,title:S(x.title||'Notat').slice(0,120),sub:subIdFor(x.sub),body:S(x.body).slice(0,20000),created:now,updated:now+i});return 1}
  if(x.type==='cards'){const sub=subIdFor(x.sub);let n=0;(Array.isArray(x.cards)?x.cards:[]).forEach((c,j)=>{if(c&&c.q&&c.a){store.put('cards',{id:id+'c'+j,sub,q:S(c.q).slice(0,1000),a:S(c.a).slice(0,2000),box:1,due:t,created:now+j});n++}});return n}
  if(x.type==='task'){store.put('tasks',{id,title:S(x.title||'Oppgave').slice(0,140),sub:subIdFor(x.sub),due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',done:false,created:now+i});return 1}
- if(x.type==='exam'){store.put('exams',{id,name:S(x.name||'Prøve').slice(0,80),sub:subIdFor(x.sub),date:dt(x.date),kind:KIND[x.kind]?x.kind:'prøve',created:now+i});return 1}
+ if(x.type==='exam'){store.put('exams',{id,name:S(x.name||'Prøve').slice(0,80),sub:subIdFor(x.sub),date:dt(x.date),kind:KIND[x.kind]?(x.kind==='muntlig'?'prøve':x.kind):'prøve',form:FORM[x.form]?x.form:(x.kind==='muntlig'?'muntlig':''),topic:S(x.topic).slice(0,600),created:now+i});return 1}
  if(x.type==='study'){const m=Math.round(+x.min);if(!(m>0))return 0;store.put('sess',{id,sub:subIdFor(x.sub),date:dt(x.date),min:Math.min(m,1440),note:'',src:'Assistent',created:now+i});return 1}
  if(x.type==='workout'){const ty=TTm[x.kind]?x.kind:'oth';let mn=Math.max(0,Math.round(+x.min||0)),es=ty==='str'&&!!x.est;if(ty==='str'&&!mn){mn=estStr(x.note);es=true}store.put('train',{id,date:dt(x.date),type:ty,min:mn,est:es,km:Math.max(0,+x.km||0),int:[1,2,3].includes(+x.int)?+x.int:2,note:S(x.note).slice(0,2000),created:now+i});return 1}
  if(x.type==='lib'){const st=LSm[x.status]?x.status:'want';store.put('lib',{id,title:S(x.title||'Uten tittel').slice(0,160),by:S(x.by).slice(0,100),kind:LKm[x.kind]?x.kind:'book',status:st,url:/^https:\/\//.test(x.url||'')?S(x.url).slice(0,500):'',note:S(x.note).slice(0,2000),rate:0,fin:st==='done'?t:'',created:now+i,updated:now+i});return 1}
@@ -1485,9 +1505,12 @@ $('nCards').onclick=()=>{const body=$('nBody').value.trim();if(!body){$('nBody')
  document.querySelectorAll('.hero').forEach(h=>h.insertAdjacentHTML('afterbegin',svg))})();
 
 /* ---------- prøver, kalender ---------- */
-const KIND={'prøve':'Prøve',eksamen:'Eksamen',innlevering:'Innlevering',muntlig:'Muntlig'};
+const KIND={'prøve':'Prøve',eksamen:'Eksamen',innlevering:'Innlevering',muntlig:'Muntlig',presentasjon:'Presentasjon'};
+const FORM={skriftlig:'Skriftlig',muntlig:'Muntlig',praktisk:'Praktisk',digital:'Digital'};
+const exForm=e=>FORM[e.form]||(e.kind==='muntlig'?'Muntlig':'');
+const exInfo=e=>[KIND[e.kind]&&e.kind!=='muntlig'?KIND[e.kind]:'',exForm(e)].filter(Boolean).join(' · ')||'Prøve';
 function renderExams(ex){
- $('exams').innerHTML=ex.map(e=>{const d=daysTo(e.date),hp=Object.values(D.tasks).some(x=>x.exam===e.id);return`<li class="${d<0?'done':''}"><div class="cd"><b>${d<0?'✓':d}</b><span>${d<0?'ferdig':d===1?'dag':'dager'}</span></div><div class="m"><div class="t">${esc(e.name)}<span class="kb">${esc(KIND[e.kind]||'Eksamen')}</span></div><div class="n">${chip(e.sub)}${dlabel(e.date)} ${parse(e.date).getFullYear()}</div></div>${d>=0?`<button class="sm" data-equiz="${esc(e.sub||'')}">Test meg</button>`:''}${d>0?`<button class="sm" data-eplan="${esc(e.id)}">${hp?'Leseplan laget ✓':'Lag leseplan'}</button>`:''}<button class="x" data-edel="${esc(e.id)}" aria-label="Slett">×</button></li>`}).join('');
+ $('exams').innerHTML=ex.map(e=>{const d=daysTo(e.date),hp=Object.values(D.tasks).some(x=>x.exam===e.id);return`<li class="${d<0?'done':''}"><div class="cd"><b>${d<0?'✓':d}</b><span>${d<0?'ferdig':d===1?'dag':'dager'}</span></div><div class="m"><div class="t">${esc(e.name)}<span class="kb">${esc(KIND[e.kind]&&e.kind!=='muntlig'?KIND[e.kind]:'Prøve')}</span>${exForm(e)?`<span class="kb kf">${esc(exForm(e))}</span>`:''}</div><div class="n">${chip(e.sub)}${dlabel(e.date)} ${parse(e.date).getFullYear()}</div>${e.topic?`<div class="etopic">${esc(e.topic)}</div>`:`<button class="eadd" type="button" data-eedit="${esc(e.id)}">＋ Legg til hva den handler om</button>`}</div><button class="sm" data-eedit="${esc(e.id)}" aria-label="Rediger ${esc(e.name)}">Rediger</button>${d>=0?`<button class="sm" data-equiz="${esc(e.sub||'')}">Test meg</button>`:''}${d>0?`<button class="sm" data-eplan="${esc(e.id)}">${hp?'Leseplan laget ✓':'Lag leseplan'}</button>`:''}<button class="x" data-edel="${esc(e.id)}" aria-label="Slett">×</button></li>`}).join('');
 }
 function makePlan(id){const e=D.exams[id];if(!e||!store)return;if(Object.values(D.tasks).some(x=>x.exam===id)){toast('Leseplanen ligger allerede under Oppgaver');return}
  const steps=e.kind==='innlevering'?[[10,'Lag disposisjon og finn kilder'],[5,'Skriv første utkast'],[2,'Les korrektur og gjør ferdig']]:[[14,'Lag oversikt over pensum'],[7,'Øv på oppgaver og gamle prøver'],[3,'Repeter flashcards og svake temaer'],[1,'Lett repetisjon – og sov godt']];
@@ -1654,7 +1677,7 @@ function renderSched(){
  $('tpSub').textContent=n?`${n} faste timer i uka. Prøver og frister vises også.`:'Ingen faste timer ennå. Legg dem til under, eller ta bilde av timeplanen.';
  $('tp').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(a,i),k=ymd(d),S=schedFor(i),E=ex.filter(e=>e.date===k),K=tk.filter(x=>x.due===k);
   const items=S.map(x=>{const c=x.kind==='tr'?'#ff4f8b':x.sub?subCol(x.sub):'#8a8f9e';return`<div class="e" style="--c:${esc(c)}"><b>${esc(x.title)}</b><span>${esc(x.start||'')}${x.end?'–'+esc(x.end):''}${x.place?' · '+esc(x.place):''}</span><button class="x" data-spdel="${esc(x.id)}" aria-label="Fjern ${esc(x.title)} fra timeplanen">×</button></div>`}).join('')
-   +E.map(e=>`<div class="e ex"><b>${esc(e.name)}</b><span>${esc(KIND[e.kind]||'Prøve')}</span></div>`).join('')
+   +E.map(e=>`<div class="e ex" title="${esc(e.topic||'')}"><b>${esc(e.name)}</b><span>${esc(exInfo(e))}</span></div>`).join('')
    +K.map(x=>`<div class="e dl"><b>${esc(x.title)}</b><span>Frist</span></div>`).join('');
   return`<div class="col${k===t?' today':''}"><h4>${DN[i]} ${d.getDate()}.${d.getMonth()+1}</h4>${items||'<div class="free">Fri</div>'}</div>`}).join('');
 }
@@ -1844,7 +1867,7 @@ const SRC=[
  ['notes','Notat',x=>x.title||'Uten tittel',x=>x.body||'',x=>{location.hash='notater';setTimeout(()=>openNote(x.id),30)}],
  ['cards','Flashcards',x=>x.q,x=>x.a,x=>{location.hash='kort';$('kSub').value='';$('kQ').value=String(x.q).slice(0,50);renderCards()}],
  ['tasks','Oppgave',x=>x.title,x=>(x.done?'Fullført':x.due?'Frist '+dlabel(x.due):'')+(x.sub?' · '+subName(x.sub):''),x=>{location.hash='plan';$('tkDone').checked=!!x.done;renderPlan()}],
- ['exams','Prøve',x=>x.name,x=>`${KIND[x.kind]||'Prøve'} · ${dlabel(x.date)}${x.sub?' · '+subName(x.sub):''}`,()=>location.hash='plan'],
+ ['exams','Prøve',x=>x.name+(x.topic?' '+x.topic:''),x=>`${exInfo(x)} · ${dlabel(x.date)}${x.sub?' · '+subName(x.sub):''}`,()=>location.hash='plan'],
  ['sched','Timeplan',x=>x.title,x=>`${WDF[x.day]||''} ${x.start||''}${x.place?' · '+x.place:''}`,()=>location.hash='plan'],
  ['lib','Bibliotek',x=>x.title,x=>[x.by,x.note].filter(Boolean).join(' · '),x=>{location.hash='bibliotek';shelf='all';$('lQ').value=String(x.title).slice(0,50);renderLib()}],
  ['train','Trening',x=>`${tname(x.type)} · ${fmt(+x.min||0)}`,x=>dlabel(x.date)+(x.note?' · '+x.note:''),()=>location.hash='trening'],
@@ -2216,7 +2239,7 @@ function renderDay(){
  const open=Object.values(D.tasks).filter(x=>!x.done&&x.due&&x.due<=t).sort((p,q)=>p.due.localeCompare(q.due)).slice(0,5);
  for(const x of open)rows.push({o:'z0',h:`<li class="${x.due<t?'warn':''}"><input type="checkbox" data-dtk="${esc(x.id)}" aria-label="Ferdig: ${esc(x.title)}"><div class="tx"><b>${esc(x.title)}</b><small>${x.due<t?'Forfalt '+(-daysTo(x.due))+' d siden':'Frist i dag'}${x.sub?' · '+esc(subName(x.sub)):''}</small></div></li>`});
  const ex=Object.values(D.exams).filter(e=>e.date>=t&&daysTo(e.date)<=7).sort((p,q)=>p.date.localeCompare(q.date));
- for(const e of ex){const n=daysTo(e.date);rows.push({o:'z1',h:`<li class="${n<=2?'warn':'soon'}"><span class="tm">${n===0?'I dag':n===1?'I morgen':n+' d'}</span><div class="tx"><b>${esc(e.name||'Prøve')}</b><small>${esc([e.kind,e.sub?subName(e.sub):''].filter(Boolean).join(' · '))}</small></div><a class="go2" href="#ov">Øv →</a></li>`})}
+ for(const e of ex){const n=daysTo(e.date);rows.push({o:'z1',h:`<li class="${n<=2?'warn':'soon'}"><span class="tm">${n===0?'I dag':n===1?'I morgen':n+' d'}</span><div class="tx"><b>${esc(e.name||'Prøve')}</b><small>${esc([exInfo(e),e.sub?subName(e.sub):'',e.topic?(e.topic.length>60?e.topic.slice(0,58)+'…':e.topic):''].filter(Boolean).join(' · '))}</small></div><a class="go2" href="#ov">Øv →</a></li>`})}
  const due=Object.values(D.cards).filter(c=>c.due<=t).length;
  if(due)rows.push({o:'z2',h:`<li><span class="tm">Nå</span><div class="tx"><b>${due} flashcards å repetere</b><small>Tar noen minutter</small></div><a class="go2" href="#kort">Start →</a></li>`});
  rows.sort((p,q)=>p.o.localeCompare(q.o));
