@@ -1,0 +1,15 @@
+name = "lockinn-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Høyst 10 AI-forespørsler per minutt fra samme nettverk
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# API-nøkkelen legges inn som en hemmelighet i Cloudflare, aldri her:
+#   Workers & Pages → lockinn-ai → Settings → Variables and Secrets → Add → Secret
+#   Navn: ANTHROPIC_API_KEY

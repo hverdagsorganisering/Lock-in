@@ -1,0 +1,17 @@
+{
+  "name": "lockinn-ai",
+  "version": "1.0.0",
+  "description": "AI-serveren til lockinn.no",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}
