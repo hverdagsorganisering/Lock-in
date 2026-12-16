@@ -22,7 +22,7 @@ export default {
     const cors = {
       "Access-Control-Allow-Origin": allowed ? origin : ORIGINS[0],
       "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "content-type",
+      "Access-Control-Allow-Headers": "content-type, authorization",
       "Access-Control-Max-Age": "86400",
       Vary: "Origin",
     };
@@ -56,6 +56,35 @@ export default {
     for (const im of images) {
       if (!im || !IMAGE_TYPES.includes(im.media_type) || typeof im.data !== "string" || im.data.length > MAX_IMAGE_B64)
         return reply({ error: "Bildet kan ikke brukes", code: "bad_image" }, 400);
+    }
+
+    // Med innlogging (Supabase): krever innlogget bruker og teller dagskvoten
+    if (env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
+      const auth = req.headers.get("Authorization") || "";
+      const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+      const login = () => reply({ error: "Logg inn for å bruke AI", code: "login_required" }, 401);
+      if (!token) return login();
+      let r;
+      try {
+        r = await fetch(env.SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/ai_take", {
+          method: "POST",
+          headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token, "content-type": "application/json" },
+          body: JSON.stringify({ daily_limit: Number(env.AI_DAILY_LIMIT) || 40 }),
+        });
+      } catch {
+        return reply({ error: "Fikk ikke sjekket innloggingen", code: "upstream" }, 502);
+      }
+      if (r.status === 401 || r.status === 403) return login();
+      if (!r.ok) {
+        console.error("Supabase-feil", r.status);
+        return reply({ error: "Fikk ikke sjekket innloggingen", code: "upstream" }, 502);
+      }
+      const q = await r.json().catch(() => null);
+      if (!q?.ok) {
+        if (q?.reason === "daily_limit")
+          return reply({ error: "Dagens AI-kvote er brukt opp", code: "daily_limit", limit: q.limit }, 429);
+        return login();
+      }
     }
 
     if (!env.ANTHROPIC_API_KEY) return reply({ error: "AI er ikke satt opp ennå", code: "not_configured" }, 503);
