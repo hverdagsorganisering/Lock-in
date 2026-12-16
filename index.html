@@ -409,11 +409,8 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.shead h2{margin-bottom:6px}
 .nsub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;margin:8px 0 4px;border:1px solid var(--acc);border-radius:14px;background:var(--s1);grid-column:1/-1}.nsub input{flex:1 1 200px}
 
-/* uten AI: skjul alt som trenger Claude */
-.bot,section:has(> .bot:only-child),details.imp:has(.bot),#nAi,#nCards,.ai:has(#nAi),#wkAi,#wkOut,#dotAi,#dotAiOut,
-a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#acct,[data-equiz],.mi:has(#appBtn),#appMsg{display:none!important}
-.hgrid{grid-template-columns:minmax(0,1fr)!important}
-.home .depts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.home .depts .dept:last-child:nth-child(odd){grid-column:auto}
+/* lockinn.no med AI: skjul bare det som trenger Claude-konto */
+a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!important}
 
 /* lockinn.no */
 #logout{display:none!important}
@@ -443,7 +440,7 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
 <div class="subnav" id="subnav" hidden><div class="wrap links scroll"><a href="#timer">Fokus</a><a href="#kort">Kort</a><a href="#ov">Test meg</a><a href="#plan">Plan</a><a href="#notater">Notater</a><a href="#gruppe">Gruppe</a></div></div></nav>
 <div class="view" id="v-hjem" hidden>
 <header class="hero home"><div class="wrap">
- <div class="top"><div><h1>Lock-in</h1><p class="tag2">Skole, trening og lesing på ett sted, så du kan holde fokus.</p></div></div>
+ <div class="top"><div><h1>Lock-in</h1><p class="tag2">Skole, trening og lesing på ett sted. Skriv kjapt, så rydder assistenten.</p></div></div>
  <div class="welcome" id="welc" hidden><button class="x" id="welcX" type="button" aria-label="Skjul">×</button>
   <h3>Velkommen til Lock-in</h3><p>Kom i gang på et minutt. Ingen konto og ingen sporing – alt blir liggende på enheten din.</p>
   <div class="wsteps">
@@ -707,7 +704,7 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
 
 </div></header>
 <main class="wrap">
- <section><h2>Legg inn karakter</h2><p class="sub">Velg fag, eller lag et nytt rett i listen.</p>
+ <section><h2>Legg inn karakter</h2><p class="sub">Eller skriv det til assistenten på Hjem, f.eks. «fikk 5 på kjemiprøven i dag».</p>
   <form class="grid" id="fGrade">
    <label>Fag<select id="gSub"></select></label>
    <label class="w2">Prøve / vurdering<input id="gName" maxlength="80" placeholder="f.eks. Kapittelprøve 3"></label>
@@ -793,7 +790,7 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
  <h4>Konto</h4>
  <div class="mi"><div><b id="acT">Din egen Lock-in</b><p id="acP">Alt lagres bare i denne nettleseren på denne enheten. Vil du flytte dataene til en annen enhet, laster du ned en sikkerhetskopi og gjenoppretter den der.</p></div></div>
  <div class="mi"><div><b>Slett alle data</b><p>Fjerner alt Lock-in har lagret i denne nettleseren, for eksempel på en delt PC.</p></div><button class="ghost" id="wipeBtn" type="button">Slett …</button></div>
- <h4 hidden>Assistentene husker</h4>
+ <h4>Assistentene husker</h4>
  <div id="memList"></div>
  <h4>Sikkerhetskopi</h4>
  <div class="mi"><div><b>Last ned alt</b><p>Alle fag, økter, kort, notater, planer, karakterer, trening og bøker i én fil.</p></div><button class="primary" id="bkDl" type="button">Last ned</button></div>
@@ -805,7 +802,7 @@ a[href="#ov"],a[href="#gruppe"],#v-ov,#v-gruppe,.panel:has(> #stQz),#memList,#ac
  <h4>App</h4>
  <div class="mi"><div><b id="pwaT">Legg Lock-in på hjemskjermen</b><p id="pwaP"></p></div><button class="go" id="pwaBtn" type="button" hidden>Installer</button></div>
  <h4>Personvern</h4>
- <p class="privacy">Lock-in har ingen konto, ingen sporing og ingen informasjonskapsler. Det du lagrer, blir i denne nettleseren og sendes ikke noe sted.</p>
+ <p class="privacy">Lock-in har ingen konto, ingen sporing og ingen informasjonskapsler. Det du lagrer, blir i denne nettleseren. Bare når du selv bruker en AI-funksjon, sendes teksten eller bildet du ber om hjelp med til Claude (Anthropic) via AI-serveren til Lock-in. Vi lagrer det ikke.</p>
  <h4>Tilbakemelding</h4>
  <div class="mi"><div><b>Savner du noe, eller er noe feil?</b><p>Skriv en kort melding på GitHub (krever en gratis konto).</p></div><a class="lnk2" href="https://github.com/hverdagsorganisering/Lock-in/issues/new" target="_blank" rel="noopener noreferrer">Gi tilbakemelding →</a></div>
  <h4>Snarveier</h4>
@@ -1033,7 +1030,7 @@ function fillSel(id,first,add){const el=$(id);const o=first+subList().map(s=>`<o
 const chip=id=>id?`<span class="chip"><i class="dot" style="background:${esc(subCol(id))}"></i>${esc(subName(id))}</span>`:'';
 const dlabel=s=>{const d=parse(s);return`${DN[(d.getDay()+6)%7]} ${d.getDate()}.${d.getMonth()+1}.`};
 const daysTo=s=>Math.round((parse(s)-parse(ymd(new Date())))/864e5);
-const VIEWS=['hjem','timer','kort','plan','snitt','notater','trening','bibliotek','stats'],SKOLE=['timer','kort','plan','notater'];
+const VIEWS=['hjem','timer','kort','ov','plan','snitt','notater','trening','bibliotek','stats'],SKOLE=['timer','kort','ov','plan','notater'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'hjem',dp=SKOLE.includes(v)?'skole':v;for(const x of VIEWS)$('v-'+x).hidden=x!==v;document.body.dataset.dept=dp;$('subnav').hidden=dp!=='skole';document.querySelectorAll('.links a').forEach(a=>{const on=a.dataset.d?a.dataset.d===dp:a.getAttribute('href')==='#'+v;a.setAttribute('aria-current',on?'page':'false')});if(typeof flushNote==='function')flushNote()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
@@ -1761,7 +1758,37 @@ function renderStats2(){if(!$('stSl'))return;
  $('stQz').innerHTML=`<p class="n" style="margin-top:0">${Q.length} prøver, ${avg} % riktig i snitt.</p>`+bars(Q.slice(-6).reverse().map(x=>({l:x.title||'Prøve',n:x.score/Math.max(1,x.total),v:Math.round(x.score/Math.max(1,x.total)*100)+' %',c:x.score/Math.max(1,x.total)>=.8?'#34e0b0':x.score/Math.max(1,x.total)>=.5?'#ffb547':'#ff5d73'})))+(Object.keys(wk).length?`<div style="margin-top:14px"><span class="lbl2">Oftest å øve på</span><div class="weak">${Object.entries(wk).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([w])=>`<span>${esc(w)}</span>`).join('')}</div></div>`:'')}
 
 /* ---------- boot ---------- */
+/* ---------- AI på lockinn.no: samme grensesnitt som Claude-versjonen, via vår egen server ---------- */
+const AI_URL='https://lockinn-ai.contact-karlfreestyle.workers.dev';
+function makeSample(url){
+ const fail=(code,msg,extra)=>Object.assign(new Error(msg||code),{code},extra||{});
+ async function img64(f){
+  const bmp=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+  return{media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]}}
+ async function call(prompt,o,json){o=o||{};
+  const body={prompt:String(prompt).slice(0,120000),json:!!json};
+  if(o.images&&o.images.length){try{body.images=await Promise.all([...o.images].slice(0,3).map(img64))}catch(e){throw fail('bad_image','Bildet kunne ikke leses')}}
+  let r;try{r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:o.signal})}
+  catch(e){throw fail(e&&e.name==='AbortError'?'cancelled':'network')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw fail(j.code||(r.status===429?'rate_limited':'server'),j.error);
+  const text=String(j.text||'');if(!text.trim())throw fail('empty_completion');
+  if(o.onText)try{o.onText({text})}catch(e){}
+  return text}
+ function parseJson(t){let s=t.trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
+  try{return JSON.parse(s)}catch(e){}
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a)try{return JSON.parse(s.slice(a,b+1))}catch(e){}
+  throw fail('invalid_json','Ugyldig svar',{text:t})}
+ const f=async(p,o)=>({text:await call(p,o,false)});
+ f.json=async(p,o)=>parseJson(await call(p,o,true));
+ f.limits=async()=>({images:true});
+ return f}
+{const _et=errText;errText=e=>{const c=e&&e.code;return c==='network'?'Fikk ikke kontakt med AI-en. Sjekk nettet og prøv igjen.':c==='quota'?'AI-en har brukt opp kvoten sin for nå. Prøv igjen senere.':c==='refused'?'Claude kan ikke hjelpe med akkurat dette.':c==='too_long'?'Teksten er for lang. Prøv med en kortere bit.':c==='bad_image'?'Bildet kunne ikke brukes. Prøv et annet bilde eller et skjermbilde.':c==='not_configured'?'AI-en er ikke satt opp ennå.':c==='upstream'||c==='server'?'AI-en svarte ikke som den skulle. Prøv igjen om litt.':_et(e)}}
+
 useLocal();
+SAMPLE=makeSample(AI_URL);
 if(false){
  const fb=setTimeout(()=>useLocal('Fant ikke kontolagring – dataene lagres bare i denne nettleseren.'),15000);
  claude.use('sample').then(f=>{SAMPLE=f||null}).catch(()=>{});
