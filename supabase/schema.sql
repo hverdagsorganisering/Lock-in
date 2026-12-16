@@ -104,3 +104,9 @@ begin
 end $$;
 revoke all on function public.delete_me() from public, anon;
 grant execute on function public.delete_me() to authenticated;
+
+-- Sanntid: endringer vises med en gang på brukerens andre enheter
+do $$ begin
+  begin alter publication supabase_realtime add table public.items; exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.state; exception when duplicate_object then null; end;
+end $$;

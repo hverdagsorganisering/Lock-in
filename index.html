@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lock-in – hold fokus på skole, trening og lesing</title>
 <meta name="description" content="Gratis studieapp: Pomodoro og timeføring, flashcards, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste. Ingen sporing og ingen reklame.">
 <meta name="theme-color" content="#07080a">
@@ -443,6 +443,63 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 .inw{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(215,255,58,.08);color:var(--ink)}
 .inb .n{margin:10px 0 0;font-size:14px;min-height:1em}.inp{margin:12px 0 0;font-size:13px;color:var(--mut)}.inp a{color:var(--acc)}
 @media(max-width:860px){#inBtn.on .inl{display:none}}
+
+/* ny forside */
+#welc{display:none!important}
+.hero.home{padding:28px 0 32px}
+.hi h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+.hiD{margin:0 0 6px;color:var(--mut);font:500 13px var(--m);text-transform:uppercase;letter-spacing:.06em}
+.hg3{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"day bot" "feat feat";gap:16px;align-items:start}
+.hg3>.day{grid-area:day}.hg3>.bot{grid-area:bot}.hg3>.featw{grid-area:feat}.hg3>.depts{display:none!important}
+.day{padding:20px}.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.dh h3{margin:0;font-size:22px}
+.sm2{color:var(--mut);text-decoration:none;font-size:14px}.sm2:hover{color:var(--acc)}
+.dprog{display:grid;gap:8px;margin:0 0 14px;padding:14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.dprog .r{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dprog b{font-size:17px}.dprog small{color:var(--mut);font-size:13px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .3s}
+.dlist{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dlist li{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.dlist li:last-child{border-bottom:0}
+.dlist .tm{flex:none;width:48px;font:500 13px var(--m);color:var(--mut)}
+.dlist .tx{flex:1;min-width:0}.dlist .tx b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlist .tx small{color:var(--mut);font-size:13px}
+.dlist .warn .tm{color:#ff7b8a}.dlist .soon .tm{color:var(--acc)}
+.dlist input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:0 13px}
+.dlist a.go2{flex:none;color:var(--acc);text-decoration:none;font-size:14px;font-weight:500;padding:8px 4px}
+.dempty{color:var(--mut);margin:4px 0 0;font-size:15px}
+.dsteps{display:grid;gap:8px}
+.dsteps button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:var(--ink)}
+.dsteps button:hover{border-color:var(--acc)}.dsteps i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:600 13px var(--m);font-style:normal;background:rgba(215,255,58,.12);color:var(--acc)}
+.dsteps .done{opacity:.5}.dsteps .done i{background:var(--acc);color:#0a0b0d}
+.dsteps b{display:block;font-weight:600}.dsteps small{color:var(--mut);font-size:13px}
+.fh{margin:8px 0 12px;font-size:20px}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ft{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:center;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.ft:hover{border-color:var(--acc);transform:translateY(-1px)}
+.ft svg{grid-row:1/4;align-self:start;width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(215,255,58,.08);fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ft b{font-weight:600;font-size:16px}.ft small{color:var(--mut);font-size:13px;line-height:1.35}.ft em{grid-column:2;margin-top:2px;font:500 12px var(--m);font-style:normal;color:var(--acc)}
+.ft em:empty{display:none}
+@media(max-width:900px){.hg3{grid-template-columns:minmax(0,1fr);grid-template-areas:"day" "feat" "bot"}}
+@media(max-width:600px){.hero.home{padding:20px 0 24px}.day{padding:16px}.feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ft{grid-template-columns:minmax(0,1fr);padding:12px;gap:4px;align-content:start;min-height:96px}.ft svg{grid-row:auto;width:34px;height:34px;padding:7px}.ft em{grid-column:auto}.ft small{display:none}.ft b{font-size:15px}}
+/* mobil: fast meny nederst */
+.tabbar{display:none}
+@media(max-width:700px){
+ .nin>.links{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(10,11,13,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar a{display:grid;justify-items:center;gap:3px;padding:7px 0 5px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:500;border-radius:12px;-webkit-tap-highlight-color:transparent}
+ .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar a.on{color:var(--acc)}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .dotbtn{bottom:calc(80px + env(safe-area-inset-bottom))!important;right:14px!important;width:50px!important;height:50px!important}
+ .dotpanel{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+ #toast{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+ .nin .brand span{display:none}
+ input,select,textarea{font-size:16px}
+}
+/* synkstatus på kontoknappen */
+#inBtn{position:relative}#inBtn.on::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#34e0b0}
+#inBtn.on.sBusy::after{background:var(--acc);animation:pls 1s infinite}#inBtn.on.sErr::after{background:#ffb547}
+@keyframes pls{50%{opacity:.3}}
 </style>
 </head>
 <body>
@@ -451,7 +508,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 <div class="subnav" id="subnav" hidden><div class="wrap links scroll"><a href="#timer">Fokus</a><a href="#kort">Kort</a><a href="#ov">Test meg</a><a href="#plan">Plan</a><a href="#notater">Notater</a><a href="#gruppe">Gruppe</a></div></div></nav>
 <div class="view" id="v-hjem" hidden>
 <header class="hero home"><div class="wrap">
- <div class="top"><div><h1>Lock-in</h1><p class="tag2">Skole, trening og lesing på ett sted. Skriv kjapt, så rydder assistenten.</p></div></div>
+ <div class="top hi"><div><p class="hiD" id="hiD"></p><h1 id="hiH">Lock-in</h1></div></div>
  <div class="welcome" id="welc" hidden><button class="x" id="welcX" type="button" aria-label="Skjul">×</button>
   <h3>Velkommen til Lock-in</h3><p>Kom i gang på et minutt. Ingen sporing. Bruk den rett fram, eller logg inn for å ha alt på mobil og PC.</p>
   <div class="wsteps">
@@ -460,8 +517,10 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
    <button type="button" class="wstep" id="wS3"><i>3</i><span><b>Legg den på hjemskjermen</b><small>Funker som en app, også uten nett</small></span></button>
   </div></div>
  <div class="bknag" id="bkNag" hidden><span id="bkNagT"></span><button class="primary" id="bkNagGo" type="button">Ta sikkerhetskopi</button><button class="ghost" id="bkNagLater" type="button">Senere</button></div>
- <div class="hgrid">
-  <div class="bot" data-scope="all" data-title="Dump det her" data-desc="Lim inn forelesningsnotater, en treningsøkt, frister, en bok du vil lese – hva som helst. Claude tolker det og sorterer det på riktig sted. Du kan også be om å slette en økt, f.eks. «slett løpeturen i går»." data-ph="f.eks. «Forelesning om hjertet i dag: systole, diastole … / løp 6 km i går på 34 min / eksamen i fysiologi 8. januar / vil lese Sapiens»" data-btn="Tolk og sorter"></div>
+ <div class="hgrid hg3">
+  <section class="panel day" id="dayCard" aria-labelledby="dayT"><div class="dh"><h3 id="dayT">I dag</h3><a class="sm2" href="#plan">Plan →</a></div><div id="dayBody"></div></section>
+  <div class="bot" data-scope="all" data-title="Dump det her" data-desc="Skriv eller lim inn hva som helst – notater, frister, en treningsøkt, en bok. Lock-in sorterer det på riktig sted." data-ph="f.eks. «Forelesning om hjertet i dag: systole, diastole … / løp 6 km i går på 34 min / eksamen i fysiologi 8. januar / vil lese Sapiens»" data-btn="Tolk og sorter"></div>
+  <section class="featw"><h3 class="fh">Alt i Lock-in</h3><div class="feat" id="feat"></div></section>
   <div class="depts">
    <a class="dept s" href="#timer"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22"/><path d="M32 20V34L42 40M26 6H38"/></svg><div><h3>Skole</h3><div class="hs" id="hS"></div></div><span class="arr">→</span></a>
    <a class="dept g" href="#snitt"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50L26 30L36 40L54 16M40 16H54V30"/></svg><div><h3>Karaktersnitt</h3><div class="hs" id="hG"></div></div><span class="arr">→</span></a>
@@ -562,7 +621,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div class="fcw"><div class="fc" id="fc"></div></div>
 </div></header>
 <main class="wrap">
- <section><div class="bot" data-scope="kort" data-title="Lag kort fra tekst" data-desc="Lim inn notater, et utdrag fra pensum eller en forelesning. Claude lager gode spørsmål og svar som du kan repetere." data-ph="Lim inn tekst her …" data-btn="Lag kort"></div></section>
+ <section><div class="bot" data-scope="kort" data-title="Lag kort fra tekst" data-desc="Lim inn notater, et utdrag fra pensum eller en forelesning. Lock-in lager gode spørsmål og svar som du kan repetere." data-ph="Lim inn tekst her …" data-btn="Lag kort"></div></section>
  <section><h2 id="cfH">Nytt kort</h2><p class="sub">Spørsmålet står på forsiden, svaret på baksiden.</p>
   <form class="grid" id="fCard">
    <label>Fag<select id="cSub"></select></label>
@@ -601,9 +660,9 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
     <button class="primary">Legg til</button>
    </form>
   </details>
-  <details class="imp"><summary>Les timeplanen fra et bilde</summary><div style="margin-top:14px"><div class="bot" data-scope="timeplan" data-file="1" data-title="Last opp timeplan" data-desc="Ta et skjermbilde av timeplanen eller lim inn teksten. Claude finner alle faste timer med dag og klokkeslett." data-ph="Lim inn timeplanen her, eller legg ved et bilde under …" data-btn="Les timeplanen"></div></div></details>
+  <details class="imp"><summary>Les timeplanen fra et bilde</summary><div style="margin-top:14px"><div class="bot" data-scope="timeplan" data-file="1" data-title="Last opp timeplan" data-desc="Ta et skjermbilde av timeplanen eller lim inn teksten. Lock-in finner alle faste timer med dag og klokkeslett." data-ph="Lim inn timeplanen her, eller legg ved et bilde under …" data-btn="Les timeplanen"></div></div></details>
  </section>
- <section><div class="bot" data-scope="prover" data-file="1" data-title="Last opp prøveplan" data-desc="Ta bilde av eller skjermbilde av prøveplanen, eller lim inn teksten. Claude finner alle prøver, innleveringer og eksamener med dato." data-ph="Lim inn prøveplanen her, eller legg ved et bilde under …" data-btn="Les prøveplanen"></div></section>
+ <section><div class="bot" data-scope="prover" data-file="1" data-title="Last opp prøveplan" data-desc="Ta bilde av eller skjermbilde av prøveplanen, eller lim inn teksten. Lock-in finner alle prøver, innleveringer og eksamener med dato." data-ph="Lim inn prøveplanen her, eller legg ved et bilde under …" data-btn="Les prøveplanen"></div></section>
  <section><h2>Prøvekalender</h2><p class="sub">Prøver og frister måned for måned.</p>
   <div class="calh"><button id="calPrev" aria-label="Forrige måned">‹</button><strong id="calLabel"></strong><button id="calNext" aria-label="Neste måned">›</button><button id="calNow">I dag</button></div>
   <div class="cal" id="cal"></div>
@@ -655,7 +714,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div class="pgrid"><div class="big"><span>Denne uka</span><div class="tw" id="trWeek"></div></div><div class="stats" id="trStats"></div></div>
 </div></header>
 <main class="wrap">
- <section><div class="bot" data-scope="trening" data-title="Skriv økta fritt" data-desc="Skriv som du snakker, så fyller Claude ut type, tid, distanse og øvelser." data-ph="f.eks. «Styrke i går, 50 min: knebøy 4×6 80 kg, markløft 3×5 100 kg. Tungt, men bra. I dag rolig løpetur 5 km på 30 min»" data-btn="Tolk økta"></div></section>
+ <section><div class="bot" data-scope="trening" data-title="Skriv økta fritt" data-desc="Skriv som du snakker, så fyller Lock-in ut type, tid, distanse og øvelser." data-ph="f.eks. «Styrke i går, 50 min: knebøy 4×6 80 kg, markløft 3×5 100 kg. Tungt, men bra. I dag rolig løpetur 5 km på 30 min»" data-btn="Tolk økta"></div></section>
  <section><h2>Logg økt</h2><p class="sub">Eller fyll inn selv. Bruk notatfeltet til øvelser, sett og vekt.</p>
   <form class="grid" id="fTrain">
    <label>Dato<input id="trD" type="date"></label>
@@ -683,7 +742,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div class="pgrid"><div class="big"><span>Leser nå</span><div class="shelf" id="shelf"></div></div><div class="stats" id="lStats"></div></div>
 </div></header>
 <main class="wrap">
- <section><div class="bot" data-scope="bibliotek" data-title="Lim inn og oppsummer" data-desc="Lim inn en artikkel, et utdrag eller bare navnet på noe du vil lese. Claude lager en oppføring med et kort sammendrag." data-ph="f.eks. en hel artikkeltekst, eller «Vil lese Sapiens av Harari, og hørte ferdig Huberman-episoden om søvn»" data-btn="Lag oppføring"></div></section>
+ <section><div class="bot" data-scope="bibliotek" data-title="Lim inn og oppsummer" data-desc="Lim inn en artikkel, et utdrag eller bare navnet på noe du vil lese. Lock-in lager en oppføring med et kort sammendrag." data-ph="f.eks. en hel artikkeltekst, eller «Vil lese Sapiens av Harari, og hørte ferdig Huberman-episoden om søvn»" data-btn="Lag oppføring"></div></section>
  <section><h2 id="lfH">Legg til</h2><p class="sub">Eller fyll inn selv.</p>
   <form class="grid" id="fLib">
    <label class="w2">Tittel<input id="lT" required maxlength="160"></label>
@@ -748,7 +807,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 
 <div class="view" id="v-ov" hidden>
 <header class="hero sm"><div class="wrap">
- <div class="top"><div><h1>Test meg</h1><p class="tag2">Claude lager oppgaver fra notatene og kortene dine, retter svarene og sier hva du bør øve mer på.</p></div></div>
+ <div class="top"><div><h1>Test meg</h1><p class="tag2">Lock-in lager oppgaver fra notatene og kortene dine, retter svarene og sier hva du bør øve mer på.</p></div></div>
  <div class="panel qset" id="qzSet">
   <label>Fag<select id="qzSub"></select></label>
   <label>Lag oppgaver fra<select id="qzSrc"><option value="both">Notater og kort</option><option value="notes">Bare notater</option><option value="cards">Bare kort</option><option value="paste">Tekst jeg limer inn</option></select></label>
@@ -797,6 +856,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div id="loLoc" hidden><div class="mi"><div><b>Alt du har lagret, blir borte fra denne nettleseren</b><p>Fag, økter, kort, notater, planer, karakterer, trening og bøker. Last ned en sikkerhetskopi først hvis du vil ta vare på dem.</p></div></div>
   <div class="brow" style="padding:4px 12px 0"><button class="go" id="loWipe" type="button">Slett alle data</button><button class="ghost" id="loBk" type="button">Last ned sikkerhetskopi først</button></div><p class="n" id="loMsg" role="status" style="margin:10px 12px 0;font-size:14px"></p></div>
 </div></div>
+<nav class="tabbar" id="tabbar" aria-label="Hovedmeny"><a href="#hjem" data-tab="hjem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hjem</span></a><a href="#timer" data-tab="skole"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Skole</span></a><a href="#snitt" data-tab="snitt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Snitt</span></a><a href="#trening" data-tab="trening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-9 2 2h4"/></svg><span>Trening</span></a><a href="#bibliotek" data-tab="bibliotek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h4v15zM10 20V3h4v17zM16 20l2-15 3 .5-2 15z"/></svg><span>Bibliotek</span></a></nav>
 <div class="ov" id="inOv" hidden><div class="ovp menu" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="mh"><h3 style="margin:0" id="inT">Logg inn</h3><button class="x" id="inX" type="button" aria-label="Lukk">×</button></div>
  <div class="inb"><p class="inw" id="inWhy" hidden></p>
  <form id="inF1" novalidate><p>Få alt på mobil, nettbrett og PC, og bruk AI-funksjonene. Gratis og uten passord.</p><button class="ghost gbtn" id="inG" type="button" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Fortsett med Google</button><p class="gor" id="inOr" hidden><span>eller med e-post</span></p><label for="inMail">E-post</label><input id="inMail" type="email" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no" required><button class="primary" id="inSend" type="submit">Send kode</button></form>
@@ -823,7 +883,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <h4>App</h4>
  <div class="mi"><div><b id="pwaT">Legg Lock-in på hjemskjermen</b><p id="pwaP"></p></div><button class="go" id="pwaBtn" type="button" hidden>Installer</button></div>
  <h4>Personvern</h4>
- <p class="privacy">Ingen sporing, ingen reklame og ingen informasjonskapsler. Uten innlogging blir alt i denne nettleseren. Logger du inn, lagres dataene dine på kontoen din hos Supabase (EU), og bare du har tilgang. Når du bruker en AI-funksjon, sendes det du ber om hjelp med til Claude (Anthropic). Vi lagrer det ikke.</p>
+ <p class="privacy">Ingen sporing, ingen reklame og ingen informasjonskapsler. Uten innlogging blir alt i denne nettleseren. Logger du inn, lagres dataene dine på kontoen din hos Supabase (EU), og bare du har tilgang. Når du bruker en AI-funksjon, sendes det du ber om hjelp med til AI-leverandøren vår (Anthropic). Vi lagrer det ikke.</p>
  <div class="mi"><div><b>Personvernerklæring</b><p>Hva som lagres, hvor, og hvordan du sletter det.</p></div><a class="lnk2" href="personvern.html">Les →</a></div>
  <h4>Tilbakemelding</h4>
  <div class="mi"><div><b>Savner du noe, eller er noe feil?</b><p>Skriv en kort melding på GitHub (krever en gratis konto).</p></div><a class="lnk2" href="https://github.com/hverdagsorganisering/Lock-in/issues/new" target="_blank" rel="noopener noreferrer">Gi tilbakemelding →</a></div>
@@ -831,7 +891,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div class="mi"><div><p style="margin:0"><kbd>Ctrl/⌘ K</kbd> eller <kbd>/</kbd> søk · <kbd>mellomrom</kbd> snu kort · <kbd>1–4</kbd> vurder kort · <kbd>← →</kbd> bytt uke</p></div></div>
 </div></div>
 <span class="dothint" id="dotHint">Kjeder du deg?</span><button class="dotbtn" id="dotBtn" aria-label="Kjeder du deg? Få forslag til hva du kan gjøre" aria-expanded="false"><span class="orb"></span></button>
-<div class="dotpanel glass" id="dotPanel" hidden role="dialog" aria-label="Forslag"><div class="dph"><b>Hva med …</b><button class="x" id="dotX" aria-label="Lukk">×</button></div><ul class="sug" id="dotList"></ul><div class="brow"><button class="sm" id="dotMore">Andre forslag</button><button class="sm" id="dotAi">✦ Spør Claude</button></div><p id="dotAiOut"></p></div>
+<div class="dotpanel glass" id="dotPanel" hidden role="dialog" aria-label="Forslag"><div class="dph"><b>Hva med …</b><button class="x" id="dotX" aria-label="Lukk">×</button></div><ul class="sug" id="dotList"></ul><div class="brow"><button class="sm" id="dotMore">Andre forslag</button><button class="sm" id="dotAi">✦ Spør assistenten</button></div><p id="dotAiOut"></p></div>
 <div id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Angre</button></div>
 
 <script>
@@ -1261,7 +1321,7 @@ const itemTitle=x=>({note:x.title||'Notat',cards:`${(x.cards||[]).length} kort${
 const itemDetail=x=>({note:x.sub||'',cards:'',task:[x.sub,x.due?'frist '+x.due:''].filter(Boolean).join(' · '),exam:[x.sub,x.date].filter(Boolean).join(' · '),study:x.date||'',workout:[x.date,INT[x.int]||'',x.note].filter(Boolean).join(' · '),lib:[x.by,LKm[x.kind],LSm[x.status]].filter(Boolean).join(' · '),grade:[x.sub,x.date].filter(Boolean).join(' · '),delete:(()=>{const t=delTarget(x);return t?dlabel(t.o.date)+' – blir slettet':''})(),sched:[WDF[+x.day]||'',[x.start,x.end].filter(Boolean).join('–'),x.place,x.sub].filter(Boolean).join(' · ')}[x.type]||'');
 const itemMore=x=>x.type==='note'?x.body:x.type==='cards'?(x.cards||[]).map(c=>`Sp: ${c.q}\nSv: ${c.a}`).join('\n\n'):x.type==='lib'?x.note:'';
 function mountBots(){document.querySelectorAll('.bot').forEach(el=>{el.innerHTML=`<div class="bh"><span class="orb" aria-hidden="true"></span><div><b>${esc(el.dataset.title)}</b><small>${esc(el.dataset.desc)}</small></div></div><textarea aria-label="${esc(el.dataset.title)}" placeholder="${esc(el.dataset.ph)}"></textarea>${el.dataset.file?'<label class="fileb">Legg ved bilde eller tekstfil <input type="file" accept="image/*,.txt,.csv,.md,text/plain"></label>':''}<div class="brow"><button class="go bgo">${esc(el.dataset.btn||'Tolk')}</button><button class="ghost bstop" hidden>Stopp</button><span class="bmsg" role="status"></span></div><div class="bout"></div>`})}
-function errText(e){const c=e&&e.code;return c==='cancelled'?'Stoppet.':c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'?'Siden har ikke tilgang til Claude. Tillat det når du blir spurt.':c==='rate_limited'?'For mange forespørsler akkurat nå – prøv igjen om litt.':c==='invalid_json'||c==='empty_completion'?'Fikk ikke et brukbart svar. Prøv igjen, gjerne med litt mer tekst.':c==='prompt_too_large'?'Teksten er for lang. Del den opp.':c==='refused'?'Claude ville ikke behandle denne teksten.':'Noe gikk galt. Prøv igjen.'}
+function errText(e){const c=e&&e.code;return c==='cancelled'?'Stoppet.':c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'?'Siden har ikke tilgang til Claude. Tillat det når du blir spurt.':c==='rate_limited'?'For mange forespørsler akkurat nå – prøv igjen om litt.':c==='invalid_json'||c==='empty_completion'?'Fikk ikke et brukbart svar. Prøv igjen, gjerne med litt mer tekst.':c==='prompt_too_large'?'Teksten er for lang. Del den opp.':c==='refused'?'Assistenten kan ikke behandle denne teksten.':'Noe gikk galt. Prøv igjen.'}
 async function runBot(el,textIn,comment){
  const ta=el.querySelector('textarea'),msg=el.querySelector('.bmsg'),out=el.querySelector('.bout'),go=el.querySelector('.bgo'),stop=el.querySelector('.bstop'),fi=el.querySelector('input[type=file]');
  if(!SAMPLE){msg.textContent='Assistenten virker når siden er åpnet i Claude.';return}
@@ -1274,7 +1334,7 @@ async function runBot(el,textIn,comment){
    else{msg.textContent='Den filtypen kan ikke leses. Ta et skjermbilde av den, eller kopier teksten inn.';return}}
   el._text=text;el._imgs=opts.images||null}
  const ctl=new AbortController();opts.signal=ctl.signal;stop.onclick=()=>ctl.abort();
- el.classList.add('busy');go.disabled=true;stop.hidden=false;msg.textContent=comment?'Claude retter etter kommentaren din …':img?'Claude leser bildet …':'Claude tenker …';
+ el.classList.add('busy');go.disabled=true;stop.hidden=false;msg.textContent=comment?'Lock-in retter etter kommentaren din …':img?'Lock-in leser bildet …':'Tenker …';
  const fixB=el.querySelector('.bfix');if(fixB)fixB.disabled=true;if(!comment)out.innerHTML='';
  let prompt=botPrompt(text||'(Se vedlagt bilde.)',el.dataset.scope,img);
  if(comment)prompt+=`\n\nDu foreslo tidligere disse oppføringene:\n${JSON.stringify(el._items||[]).slice(0,30000)}\n\nBrukeren har denne kommentaren til forslaget ditt:\n"""\n${comment.slice(0,2000)}\n"""\nRett forslaget etter kommentaren. Svar med HELE den oppdaterte listen (ikke bare endringene), på samme JSON-form, og si i summary kort hva du endret.`;
@@ -1283,7 +1343,7 @@ async function runBot(el,textIn,comment){
   const ok=SCOPES[el.dataset.scope],items=(Array.isArray(r&&r.items)?r.items:[]).filter(x=>x&&ok.includes(x.type));
   el._items=items;msg.textContent='';
   out.innerHTML=`${r&&r.summary?`<p class="bsum">${comment?'<b>Oppdatert:</b> ':''}${esc(r.summary)}</p>`:''}${items.length?`<ul class="bitems">${items.map((x,i)=>{const more=itemMore(x);return`<li><input type="checkbox" checked data-i="${i}" aria-label="Ta med ${esc(itemTitle(x))}"><div class="m"><div><span class="bt bt-${esc(x.type)}">${TLAB[x.type]}</span><span class="t">${esc(itemTitle(x))}</span></div>${itemDetail(x)?`<div class="n">${esc(itemDetail(x))}</div>`:''}${more?`<details><summary>Vis innhold</summary><pre>${esc(more)}</pre></details>`:''}</div></li>`}).join('')}</ul><div class="brow"><button class="primary bsave" type="button">${items.every(x=>x.type==='delete')?'Slett valgte':items.some(x=>x.type==='delete')?'Lagre og slett valgte':'Lagre valgte'}</button><button class="ghost bdrop" type="button">Forkast</button></div>`:'<p class="n">Fant ingenting å lagre. Prøv å skrive litt mer, eller skriv en kommentar under.</p>'}
-  <div class="bfb"><label>Noe feil? Kommenter sorteringen, så retter Claude den<textarea class="bcomm" rows="2" maxlength="2000" placeholder="f.eks. «Kortene hører til Anatomi, ikke Fysiologi» eller «løpeturen var i går, ikke i dag»"></textarea></label><div class="brow"><button class="ghost bfix" type="button">Rett etter kommentaren</button><label class="chk" style="margin:0"><input type="checkbox" class="bmem"> Husk dette til neste gang</label></div></div>`;
+  <div class="bfb"><label>Noe feil? Kommenter sorteringen, så retter assistenten den<textarea class="bcomm" rows="2" maxlength="2000" placeholder="f.eks. «Kortene hører til Anatomi, ikke Fysiologi» eller «løpeturen var i går, ikke i dag»"></textarea></label><div class="brow"><button class="ghost bfix" type="button">Rett etter kommentaren</button><label class="chk" style="margin:0"><input type="checkbox" class="bmem"> Husk dette til neste gang</label></div></div>`;
  }catch(e){msg.textContent=errText(e);if(fixB)fixB.disabled=false}
  finally{el.classList.remove('busy');go.disabled=false;stop.hidden=true}
 }
@@ -1324,7 +1384,7 @@ mountBots();
 let nCtl=null;
 $('nAi').onclick=async()=>{const body=$('nBody').value.trim();if(!body){$('nBody').focus();return}
  if(!SAMPLE){toast('Assistenten virker når siden er åpnet i Claude');return}
- nCtl?.abort();nCtl=new AbortController();const box=$('nAiOut'),pre=$('nAiTxt');box.hidden=false;pre.textContent='Claude tenker …';$('nAiAct').hidden=true;
+ nCtl?.abort();nCtl=new AbortController();const box=$('nAiOut'),pre=$('nAiTxt');box.hidden=false;pre.textContent='Tenker …';$('nAiAct').hidden=true;
  try{const r=await SAMPLE(`Gjør om disse rånotatene til gode, ryddige studienotater på norsk. Bruk enkel tekst: en kort oppsummering først, så overskrifter som egne linjer, hovedpunkter som linjer som starter med "- ", og viktige begreper med en kort forklaring. Til slutt 3–5 spørsmål til egenrepetisjon. Behold all faglig informasjon, rett åpenbare skrivefeil, og ikke legg til fakta som ikke står i notatene. Svar bare med de nye notatene.\n\nTittel: ${$('nTitle').value}\n\nNotatene:\n"""\n${body.slice(0,60000)}\n"""`,{signal:nCtl.signal,cache:false,onText:({text})=>{pre.textContent=text}});
   pre.textContent=r.text;$('nAiAct').hidden=false}
  catch(e){pre.textContent=(e&&e.text?e.text+'\n\n':'')+errText(e);if(e&&e.text)$('nAiAct').hidden=false}};
@@ -1442,7 +1502,7 @@ function suggestions(){const out=[],t=ymd(new Date());
  const gs=gradeStats().subs.filter(s=>s.avg<s.goal).sort((a,b)=>a.avg-b.avg)[0];if(gs)out.push({t:`Snittet i ${subName(gs.id)} er ${num(gs.avg)}. Lag kort fra notatene i faget og repeter dem.`,b:'Se snitt',f:()=>location.hash='snitt'});
  const nt=Object.values(D.notes).filter(n=>(n.body||'').length>200).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];if(nt&&SAMPLE)out.push({t:`Gjør notatet «${nt.title||'Uten tittel'}» om til repetisjonskort.`,b:'Lag kort',f:()=>{location.hash='notater';openNote(nt.id);setTimeout(()=>$('nCards').click(),60)}});
  const dl=D.daily[t];if(!dl||(!+dl.mood&&(dl.sleep==null||dl.sleep==='')))out.unshift({t:'Sjekk inn for i dag: hvor mange timer sov du, og hvordan er humøret?',b:'Sjekk inn',f:()=>{location.hash='hjem';setTimeout(()=>$('ciSleep').focus(),60)}});
- if(SAMPLE&&(Object.keys(D.notes).length||Object.keys(D.cards).length>=5))out.push({t:'Ta en kjapp øvingsprøve på 5 spørsmål – Claude retter og sier hva du bør øve på.',b:'Test meg',f:()=>{quizFor('');$('qzN').value='5'}});
+ if(SAMPLE&&(Object.keys(D.notes).length||Object.keys(D.cards).length>=5))out.push({t:'Ta en kjapp øvingsprøve på 5 spørsmål – Lock-in retter og sier hva du bør øve på.',b:'Test meg',f:()=>{quizFor('');$('qzN').value='5'}});
  return out}
 function renderDot(){const data=suggestions(),gen=GEN.map(([t,b,h])=>({t,b,f:h?()=>location.hash=h:null}));const pool=[...data,...gen],n=pool.length,show=[];for(let i=0;i<Math.min(4,n);i++)show.push(pool[(sugOff+i)%n]);
  $('dotList').innerHTML=show.map((s,i)=>`<li><span>${esc(s.t)}</span>${s.b?`<button class="sm" data-sg="${i}">${esc(s.b)}</button>`:''}</li>`).join('');$('dotList')._s=show}
@@ -1457,7 +1517,7 @@ $('dotAi').onclick=async()=>{const out=$('dotAiOut');if(!SAMPLE){out.textContent
   kommende_prover:Object.values(D.exams).filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4).map(e=>({navn:e.name,fag:subName(e.sub),dager_til:daysTo(e.date)})),
   apne_oppgaver:Object.values(D.tasks).filter(x=>!x.done).slice(0,6).map(x=>x.title),dager_siden_trening:(()=>{const l=Object.values(D.train).map(x=>x.date).sort().pop();return l?-daysTo(l):null})(),
   leser_na:Object.values(D.lib).filter(x=>x.status==='now').map(x=>x.title).slice(0,3),vil_lese:Object.values(D.lib).filter(x=>x.status==='want').map(x=>x.title).slice(0,3),fagsnitt:gs.subs.map(s=>({fag:subName(s.id),snitt:+s.avg.toFixed(2),mal:s.goal}))};
- out.textContent='Claude tenker …';$('dotAi').disabled=true;
+ out.textContent='Tenker …';$('dotAi').disabled=true;
  try{const r=await SAMPLE(`Brukeren av studie- og livsappen Lock-in kjeder seg og vil ha forslag til hva de kan gjøre akkurat nå. Her er situasjonen deres som JSON:\n${JSON.stringify(ctx)}\n\nForeslå 3 konkrete, korte og litt inspirerende ting å gjøre nå, på norsk. Bruk dataene (prøver som nærmer seg, kort som venter, trening, lesing), og ta hensyn til tidspunktet. Bland gjerne skole med en pause eller bevegelse. Én linje per forslag, som starter med "- ". Ingen innledning.`,{modelTier:'quick',cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text}
  catch(e){out.textContent=errText(e)}finally{$('dotAi').disabled=false}};
 /* ---------- hurtigkalkulator ---------- */
@@ -1561,7 +1621,7 @@ $('wkAi').onclick=async()=>{const out=$('wkOut');if(!SAMPLE){out.innerHTML='<p c
   oppgaver_fullfort:f.done.map(x=>x.title).slice(0,10),apne_oppgaver:Object.values(D.tasks).filter(x=>!x.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,8).map(x=>({tittel:x.title,frist:x.due||null})),
   prover_neste_21_dager:Object.values(D.exams).filter(e=>e.date>=t&&daysTo(e.date)<=21).map(e=>({navn:e.name,fag:subName(e.sub),dato:e.date})),
   timeplan:Object.values(D.sched).map(x=>`${WDF[x.day]} ${x.start} ${x.title}`).slice(0,25),sovn_snitt:f.sleep,humor_snitt_1_5:f.mood,fagsnitt:gs.subs.map(s=>({fag:subName(s.id),snitt:+s.avg.toFixed(2),mal:s.goal}))};
- wkCtl?.abort();wkCtl=new AbortController();out.dataset.busy='1';$('wkAi').disabled=true;out.innerHTML='<p class="prose" id="wkTxt">Claude ser på uka di …</p>';
+ wkCtl?.abort();wkCtl=new AbortController();out.dataset.busy='1';$('wkAi').disabled=true;out.innerHTML='<p class="prose" id="wkTxt">Ser på uka di …</p>';
  try{const r=await SAMPLE(`Du skriver ukesoppsummeringen i studieappen Lock-in. Her er brukerens uke som JSON:\n${JSON.stringify(ctx)}\n\nSkriv på norsk, varmt og ærlig, maks 140 ord, ren tekst uten markdown-tegn som ** eller #. Format:\nÉn til to setninger om hvordan uka gikk, med tall.\n\nBra denne uka:\n- (1–2 punkter)\n\nNeste uke:\n- (3 konkrete prioriteringer med ukedag når det passer, ta hensyn til prøver, frister, timeplan og fag under målet)\n\nHvis søvn eller humør er logget og ser lavt ut, nevn det kort og vennlig. Ikke finn på data.`,{signal:wkCtl.signal,cache:false,onText:({text})=>{const p=$('wkTxt');if(p)p.textContent=text}});
   const k=wkKey(new Date());store.put('weekly',{id:k,week:k,text:String(r.text||'').slice(0,4000),created:Date.now()})}
  catch(e){out.innerHTML=`<p class="n">${esc(errText(e))}</p>`}
@@ -1585,7 +1645,7 @@ $('qzHist').addEventListener('click',e=>{const id=e.target.dataset.qzdel;if(id&&
 $('qzGo').onclick=async()=>{const msg=$('qzMsg');if(!SAMPLE){msg.textContent='Test meg virker når siden er åpnet i Claude.';return}
  const sub=$('qzSub').value,src=$('qzSrc').value,n=+$('qzN').value,type=$('qzType').value,mat=quizMaterial(sub,src);
  if(mat.length<80){msg.textContent=src==='paste'?'Lim inn litt mer tekst først.':`Fant for lite å lage oppgaver fra${sub?' i '+subName(sub):''}. Skriv notater eller lag kort først – eller velg «Tekst jeg limer inn».`;return}
- qzCtl?.abort();qzCtl=new AbortController();$('qzGo').disabled=true;msg.textContent='Claude lager oppgaver …';$('qzRes').hidden=true;
+ qzCtl?.abort();qzCtl=new AbortController();$('qzGo').disabled=true;msg.textContent='Lock-in lager oppgaver …';$('qzRes').hidden=true;
  const tdesc=type==='mc'?'Bare flervalg.':type==='short'?'Bare kortsvar.':'Omtrent halvparten flervalg og halvparten kortsvar.';
  try{const r=await SAMPLE.json(`Du lager en øvingsprøve på norsk for en student, basert BARE på materialet under. Lag ${n} oppgaver. ${tdesc} Varier vanskelighetsgrad, test forståelse og ikke bare pugg, og dekk ulike deler av materialet. Flervalg har 4 alternativer med nøyaktig ett riktig, og gale alternativer som er troverdige.\n\nSvar med bare JSON:\n{"title":"kort tittel på prøven","questions":[{"kind":"mc","q":string,"options":[string,string,string,string],"answer":indeks 0–3,"explain":"én setning om hvorfor","topic":"tema med 1–4 ord"},{"kind":"short","q":string,"answer":"fasitsvar, kort","explain":string,"topic":string}]}\n\nMaterialet:\n"""\n${mat}\n"""`,{signal:qzCtl.signal,cache:false});
   const qs=(Array.isArray(r&&r.questions)?r.questions:[]).map(q=>{const S=v=>String(v??'').slice(0,800);if(!q||!q.q)return null;
@@ -1612,7 +1672,7 @@ $('qzArea').addEventListener('click',async e=>{const b=e.target.closest('button'
  if(blank&&!b.dataset.sure){b.dataset.sure='1';am.textContent=`${blank} oppgave${blank===1?'':'r'} er ubesvart. Trykk igjen for å levere likevel.`;return}
  QZ.qs.forEach(q=>{if(q.kind==='mc')q.res={score:q.user===q.answer?1:0,feedback:''}});
  const sh=QZ.qs.map((q,i)=>({i,q})).filter(x=>x.q.kind==='short');let weak=null,summary='';
- if(sh.length){b.disabled=true;am.textContent='Claude retter …';
+ if(sh.length){b.disabled=true;am.textContent='Lock-in retter …';
   try{const r=await SAMPLE.json(`Rett en øvingsprøve på norsk. Vær rettferdig: godta svar som viser riktig forståelse selv om ordlyden er annerledes enn fasit, gi 0.5 for delvis riktig. Gi kort, konkret tilbakemelding (maks 2 setninger) til hvert kortsvar.\n\nKortsvar:\n${JSON.stringify(sh.map(({i,q})=>({i,sporsmal:q.q,fasit:q.answer,studentens_svar:String(q.user||'').slice(0,1500)})))}\n\nFlervalg (allerede rettet):\n${JSON.stringify(QZ.qs.filter(q=>q.kind==='mc').map(q=>({tema:q.topic,riktig:q.res.score===1})))}\n\nSvar med bare JSON: {"results":[{"i":tall,"score":0|0.5|1,"feedback":string}],"weak":["tema studenten bør øve mer på, 1–4 ord"],"summary":"1–2 setninger til studenten"}`,{cache:false});
    (Array.isArray(r&&r.results)?r.results:[]).forEach(x=>{const q=QZ.qs[+x.i];if(q&&q.kind==='short'){const s=+x.score;q.res={score:s>=1?1:s>0?.5:0,feedback:String(x.feedback||'').slice(0,400)}}});
    weak=Array.isArray(r&&r.weak)?r.weak.map(w=>String(w).slice(0,40)).filter(Boolean).slice(0,6):null;summary=String(r&&r.summary||'').slice(0,400)}
@@ -1808,7 +1868,7 @@ function makeSample(url){
  f.json=async(p,o)=>parseJson(await call(p,o,true));
  f.limits=async()=>({images:true});
  return f}
-{const _et=errText;errText=e=>{const c=e&&e.code;return c==='login_required'?'Logg inn (gratis) for å bruke AI-funksjonene.':c==='daily_limit'?`Du har brukt dagens ${e.limit||40} AI-forespørsler. Det fylles på igjen i morgen.`:c==='network'?'Fikk ikke kontakt med AI-en. Sjekk nettet og prøv igjen.':c==='quota'?'AI-en har brukt opp kvoten sin for nå. Prøv igjen senere.':c==='refused'?'Claude kan ikke hjelpe med akkurat dette.':c==='too_long'?'Teksten er for lang. Prøv med en kortere bit.':c==='bad_image'?'Bildet kunne ikke brukes. Prøv et annet bilde eller et skjermbilde.':c==='not_configured'?'AI-en er ikke satt opp ennå.':c==='upstream'||c==='server'?'AI-en svarte ikke som den skulle. Prøv igjen om litt.':_et(e)}}
+{const _et=errText;errText=e=>{const c=e&&e.code;return c==='login_required'?'Logg inn (gratis) for å bruke AI-funksjonene.':c==='daily_limit'?`Du har brukt dagens ${e.limit||40} AI-forespørsler. Det fylles på igjen i morgen.`:c==='network'?'Fikk ikke kontakt med AI-en. Sjekk nettet og prøv igjen.':c==='quota'?'AI-en har brukt opp kvoten sin for nå. Prøv igjen senere.':c==='refused'?'Assistenten kan ikke hjelpe med akkurat dette.':c==='too_long'?'Teksten er for lang. Prøv med en kortere bit.':c==='bad_image'?'Bildet kunne ikke brukes. Prøv et annet bilde eller et skjermbilde.':c==='not_configured'?'AI-en er ikke satt opp ennå.':c==='upstream'||c==='server'?'AI-en svarte ikke som den skulle. Prøv igjen om litt.':_et(e)}}
 
 useLocal();
 SAMPLE=makeSample(AI_URL);
@@ -1886,7 +1946,7 @@ const cloud={
  timer(){local.timer();LS.s(SDK,'1');later(2500)}
 };
 function later(ms){clearTimeout(fT);if(ME)fT=setTimeout(flush,ms||1200)}
-function setSt(s){syncErr=s==='err';if(!ME)return;
+let lastOk=0;function setSt(s){syncErr=s==='err';const b=$('inBtn');if(b){b.classList.toggle('sErr',ME&&s==='err');b.classList.toggle('sBusy',ME&&s==='sync')}if(!ME)return;if(s==='ok'){lastOk=Date.now();const p=$('acP');if(p&&!$('mOv').hidden)showAcct()}
  $('status').textContent=s==='err'?(navigator.onLine===false?'Uten nett – synkroniseres når du er på nett igjen':'Kunne ikke synkronisere – prøver igjen'):s==='sync'?'Synkroniserer …':'Lagret på kontoen din'}
 async function flush(){
  if(!ME||!SB||busy)return;busy=true;let failed=false;
@@ -1930,6 +1990,10 @@ async function sync(){if(!ME||!SB||document.hidden)return;try{await flush();awai
 function wipeLocal(){
  for(const k of[LK,QK,CK,UK,SDK,SAK,'lockin.dot'])try{localStorage.removeItem(k)}catch(e){}
  Q={};for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}}}
+let RT=null,rtT=0;
+function rtStart(){rtStop();if(!ME||!SB||!SB.channel)return;const id=ME.id,poke=()=>{clearTimeout(rtT);rtT=setTimeout(()=>{if(ME&&!busy)pull(false).catch(()=>{})},400)};
+ try{RT=SB.channel('lockin-'+id).on('postgres_changes',{event:'*',schema:'public',table:'items',filter:'user_id=eq.'+id},poke).on('postgres_changes',{event:'*',schema:'public',table:'state',filter:'user_id=eq.'+id},poke).subscribe()}catch(e){console.error(e)}}
+function rtStop(){if(RT&&SB){try{SB.removeChannel(RT)}catch(e){}}RT=null}
 async function startCloud(u){
  const prev=LS.g(UK),firstTime=prev!==u.id;
  if(prev&&prev!==u.id){wipeLocal();render()}   // forrige konto på denne enheten var en annen
@@ -1944,8 +2008,8 @@ async function startCloud(u){
   }else await pull(false);
   await flush();
  }catch(e){console.error(e);setSt('err');clearTimeout(fT);fT=setTimeout(()=>sync(),20000)}
- render();showAcct()}
-function endCloud(keep){ME=null;store=keep?cloud:local;showAcct();
+ render();showAcct();rtStart()}
+function endCloud(keep){rtStop();ME=null;store=keep?cloud:local;showAcct();
  $('status').textContent='Lagret i denne nettleseren';$('where').textContent='Dataene lagres bare i denne nettleseren på denne enheten.'}
 function onAuth(ev,ses){
  const u=ses&&ses.user;
@@ -1960,7 +2024,7 @@ function showAcct(){
  const b=$('inBtn'),on=!!ME;
  b.classList.toggle('on',on);b.querySelector('.inl').textContent=on?'Konto':'Logg inn';b.setAttribute('aria-label',on?'Konto: '+ME.email:'Logg inn');
  $('acT').textContent=on?'Logget inn som '+ME.email:'Du er ikke logget inn';
- $('acP').textContent=on?'Alt du lagrer, ligger trygt på kontoen din og følger deg mellom mobil, nettbrett og PC.':'Dataene ligger bare i denne nettleseren. Logg inn for å ha dem på alle enhetene dine og for å bruke AI-funksjonene.';
+ $('acP').textContent=on?(syncErr?'Ikke synkronisert akkurat nå. Endringene ligger trygt på enheten og sendes når nettet er tilbake.':'Alt er lagret på kontoen din og følger deg mellom mobil, nettbrett og PC.'+(lastOk?' Sist synkronisert kl. '+new Date(lastOk).toTimeString().slice(0,5)+'.':'')):'Dataene ligger bare i denne nettleseren. Logg inn for å ha dem på alle enhetene dine og for å bruke AI-funksjonene.';
  $('cIn').hidden=on;$('cOut').hidden=!on;$('cDel').hidden=!on;const w=$('wipeBtn').closest('.mi');if(w)w.hidden=on;
  if(on)$('where').textContent='Dataene dine er private og lagres på kontoen din ('+ME.email+'), så de følger deg mellom enheter.';
  try{webHome()}catch(e){}}
@@ -2007,7 +2071,8 @@ $('cDelBtn').onclick=async()=>{const b=$('cDelBtn'),m=$('cDelMsg');
 {const _wh=webHome;webHome=function(){_wh();if(ME){$('bkNag').hidden=true}}}
 
 /* når appen åpnes igjen, eller hvert minutt: hent endringer fra andre enheter */
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ME&&pending()){clearTimeout(fT);flush()}}else sync()});
+addEventListener('pageshow',e=>{if(e.persisted)sync()});addEventListener('focus',()=>sync());
 addEventListener('online',()=>{later(300)});
 setInterval(()=>sync(),60000);
 addEventListener('pagehide',()=>{if(ME&&pending())flush()});
@@ -2018,6 +2083,67 @@ if(LS.g(UK)&&LS.g(AUTH_KEY))store=cloud;
 if(LS.g(AUTH_KEY)||/[?&]code=/.test(location.search))
  sbLoad().then(sb=>sb.auth.getSession()).then(r=>{const s=r&&r.data&&r.data.session;if(!s&&store===cloud)store=local}).catch(e=>{console.error(e);setSt('err')});
 else if(/[?&]error=/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);toast('Innloggingslenken virket ikke. Be om en ny kode.')}
+
+
+/* ---------- ny forside: hilsen, «I dag» og alle funksjoner ---------- */
+const FEAT=[
+ ['timer','Fokus','Pomodoro, stoppeklokke og timeføring','<circle cx="32" cy="34" r="22"/><path d="M32 20V34L42 40M26 6H38"/>'],
+ ['kort','Kort','Flashcards som dukker opp når du bør repetere','<rect x="8" y="14" width="40" height="30" rx="5"/><path d="M18 50h34a4 4 0 0 0 4-4V22"/>'],
+ ['ov','Test meg','Øvingsprøver som rettes for deg','<path d="M12 34l12 12 28-30"/>'],
+ ['plan','Plan','Prøver, frister og timeplan','<rect x="8" y="12" width="48" height="44" rx="6"/><path d="M8 26h48M20 6v12M44 6v12"/>'],
+ ['snitt','Snitt','Karaktersnitt og hva du trenger','<path d="M10 50L26 30L36 40L54 16M40 16H54V30"/>'],
+ ['notater','Notater','Ryddige notater per fag','<path d="M14 6h26l12 12v40H14z"/><path d="M22 30h22M22 40h22M22 20h10"/>'],
+ ['trening','Trening','Økter, kilometer og ukemål','<path d="M4 34H18L24 18L34 50L42 26L47 34H60"/>'],
+ ['bibliotek','Bibliotek','Bøker, podkaster og leseliste','<path d="M8 56V14H18V56ZM22 56V8H32V56ZM36 56V18H44V56ZM48 56L52 16L60 17L56 57Z"/>'],
+ ['stats','Statistikk','Se hvordan ukene dine går','<path d="M8 56V38M22 56V24M36 56V32M50 56V10"/>']];
+const MND=['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
+function featStat(k,t){try{
+ if(k==='timer'){const m=Object.values(D.sess).filter(s=>s.date===t).reduce((a,s)=>a+(+s.min||0),0);return m?`${m} min i dag`:''}
+ if(k==='kort'){const n=Object.values(D.cards).filter(c=>c.due<=t).length;return n?`${n} å repetere`:''}
+ if(k==='ov'){const n=Object.keys(D.quiz).length;return n?`${n} tatt`:''}
+ if(k==='plan'){const nx=Object.values(D.exams).filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];return nx?`${esc(nx.name||'Prøve')} om ${daysTo(nx.date)} d`:''}
+ if(k==='snitt'){const st=gradeStats();return st.avg==null?'':`Snitt ${num(st.avg)}`}
+ if(k==='notater'){const n=Object.keys(D.notes).length;return n?`${n} notater`:''}
+ if(k==='trening'){const[a,b]=weekRange(0),n=Object.values(D.train).filter(x=>inRange(x,a,b)).length;return `${n} av ${T.tgoal||3} denne uka`}
+ if(k==='bibliotek'){const n=Object.values(D.lib).filter(x=>x.status==='now').length,w=Object.values(D.lib).filter(x=>x.status==='want').length;return n?`Leser ${n} nå`:w?`${w} på lista`:''}
+ if(k==='stats'){const n=studyStreak();return n?`${n} dager på rad`:''}
+}catch(e){}return''}
+function renderDay(){
+ const now=new Date(),t=ymd(now),h=now.getHours();
+ $('hiD').textContent=WDN[now.getDay()]+' '+now.getDate()+'. '+MND[now.getMonth()];
+ $('hiH').textContent=h<5?'God natt':h<10?'God morgen':h<17?'Hei':h<22?'God kveld':'God natt';
+ $('feat').innerHTML=FEAT.map(([k,n,d,ic])=>`<a class="ft" href="#${k}"><svg viewBox="0 0 64 64" aria-hidden="true">${ic}</svg><b>${n}</b><small>${d}</small><em>${featStat(k,t)}</em></a>`).join('');
+ const subs=Object.values(D.subs),any=Object.keys(D).some(k=>Object.keys(D[k]).length);
+ const W=Object.values(D.sess),[a,b]=weekRange(0),wk=W.filter(s=>inRange(s,a,b)).reduce((x,s)=>x+(+s.min||0),0),td=W.filter(s=>s.date===t).reduce((x,s)=>x+(+s.min||0),0);
+ const goal=subs.reduce((x,s)=>x+(+s.goal||0),0)*60;
+ if(!subs.length&&!any){
+  const app=isApp()||LS.g('lockin.app')==='1';
+  $('dayBody').innerHTML=`<p class="dempty" style="margin:0 0 12px">Kom i gang på et minutt – så fyller dagen din seg opp her.</p><div class="dsteps">
+   <button type="button" data-st="1"><i>1</i><span><b>Legg til fagene dine</b><small>Med et mål for timer per uke</small></span></button>
+   <button type="button" data-st="2"><i>2</i><span><b>Start en fokusøkt</b><small>25 minutter, så en pause</small></span></button>
+   <button type="button" data-st="3" class="${app?'done':''}"><i>3</i><span><b>Legg Lock-in på hjemskjermen</b><small>Funker som en app, også uten nett</small></span></button>
+   ${typeof ME!=='undefined'&&!ME?'<button type="button" data-st="4"><i>4</i><span><b>Logg inn</b><small>Ha alt på mobil og PC – gratis</small></span></button>':''}</div>`;return}
+ const rows=[];
+ const wd=(now.getDay()+6)%7;
+ for(const x of (typeof schedFor==='function'?schedFor(wd):[]))rows.push({o:x.start||'99',h:`<li class="${x.start&&x.start<=hm(now.toTimeString().slice(0,5))&&(!x.end||x.end>now.toTimeString().slice(0,5))?'soon':''}"><span class="tm">${esc(x.start||'')}</span><div class="tx"><b>${esc(x.title)}</b><small>${esc([x.end?'til '+x.end:'',x.place].filter(Boolean).join(' · '))}</small></div></li>`});
+ const open=Object.values(D.tasks).filter(x=>!x.done&&x.due&&x.due<=t).sort((p,q)=>p.due.localeCompare(q.due)).slice(0,5);
+ for(const x of open)rows.push({o:'z0',h:`<li class="${x.due<t?'warn':''}"><input type="checkbox" data-dtk="${esc(x.id)}" aria-label="Ferdig: ${esc(x.title)}"><div class="tx"><b>${esc(x.title)}</b><small>${x.due<t?'Forfalt '+(-daysTo(x.due))+' d siden':'Frist i dag'}${x.sub?' · '+esc(subName(x.sub)):''}</small></div></li>`});
+ const ex=Object.values(D.exams).filter(e=>e.date>=t&&daysTo(e.date)<=7).sort((p,q)=>p.date.localeCompare(q.date));
+ for(const e of ex){const n=daysTo(e.date);rows.push({o:'z1',h:`<li class="${n<=2?'warn':'soon'}"><span class="tm">${n===0?'I dag':n===1?'I morgen':n+' d'}</span><div class="tx"><b>${esc(e.name||'Prøve')}</b><small>${esc([e.kind,e.sub?subName(e.sub):''].filter(Boolean).join(' · '))}</small></div><a class="go2" href="#ov">Øv →</a></li>`})}
+ const due=Object.values(D.cards).filter(c=>c.due<=t).length;
+ if(due)rows.push({o:'z2',h:`<li><span class="tm">Kort</span><div class="tx"><b>${due} kort å repetere</b><small>Tar noen minutter</small></div><a class="go2" href="#kort">Start →</a></li>`});
+ rows.sort((p,q)=>p.o.localeCompare(q.o));
+ const pct=goal?Math.min(100,Math.round(wk/goal*100)):0;
+ $('dayBody').innerHTML=`<div class="dprog"><div class="r"><div><b>${td?td+' min studert i dag':'Ingen studietid i dag ennå'}</b><br><small>${goal?`Uka: ${hrs(wk)} av ${hrs(goal)} t`:`Uka: ${hrs(wk)} t`}</small></div><a class="primary" href="#timer" style="text-decoration:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px">${T.run?'Se økta':'Start fokusøkt'}</a></div>${goal?`<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Ukemål"><i style="width:${pct}%"></i></div>`:''}</div>`+
+  (rows.length?`<ul class="dlist">${rows.map(r=>r.h).join('')}</ul>`:`<p class="dempty">Ingen timer, frister eller prøver i dag. Fin dag for en fokusøkt.</p>`)}
+$('dayBody').addEventListener('click',e=>{
+ const st=e.target.closest('[data-st]');if(st){const n=st.dataset.st;if(n==='1')$('wS1').click();else if(n==='2')$('wS2').click();else if(n==='3')installPwa();else if(n==='4'&&typeof openLogin==='function')openLogin();return}});
+$('dayBody').addEventListener('change',e=>{const id=e.target.dataset.dtk;if(id&&D.tasks[id]&&store){store.put('tasks',{...D.tasks[id],done:true,doneAt:Date.now()});toast('Fint! Oppgaven er ferdig.')}});
+function tabSync(){const v=(location.hash||'#hjem').slice(1).split('/')[0]||'hjem',k=['timer','kort','ov','plan','notater'].includes(v)?'skole':v;document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===k))}
+addEventListener('hashchange',tabSync);tabSync();
+{const _rh2=renderHome;renderHome=function(){_rh2();try{renderDay()}catch(e){console.error(e)}}}
+try{renderDay()}catch(e){console.error(e)}
+setInterval(()=>{if(!document.hidden&&!$('v-hjem').hidden)try{renderDay()}catch(e){}},60000);
 
 }
 </script>
