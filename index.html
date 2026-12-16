@@ -26,12 +26,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light;--bg:#f6f7fb;--s1:#ffffff;--s2:#eff1f7;--line:#e3e6ef;--line2:#cfd4e1;--ink:#161a2e;--mut:#5f6781;--acc:#4b56d8;--onacc:#ffffff;--accS:rgba(75,86,216,.1);--cy:#4b56d8;--blue:#4b56d8;--card:#ffffff;--sun:#ffbf2e;--ex:#f0703f;--evc:#16a39a;--sh:0 1px 2px rgba(22,26,46,.05),0 4px 16px rgba(22,26,46,.05);--f:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--m:var(--f)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1016;--s1:#161922;--s2:#1d212c;--line:#272c39;--line2:#363c4c;--ink:#eef0f7;--mut:#9aa2b8;--acc:#8c95ff;--onacc:#0e1016;--accS:rgba(140,149,255,.14);--cy:#8c95ff;--blue:#8c95ff;--card:#161922;--ex:#ff8a5b;--evc:#2cc6bb;--sh:none}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1016;--s1:#161922;--s2:#1d212c;--line:#272c39;--line2:#363c4c;--ink:#eef0f7;--mut:#9aa2b8;--acc:#8c95ff;--onacc:#0e1016;--accS:rgba(140,149,255,.14);--cy:#8c95ff;--blue:#8c95ff;--card:#161922;--ex:#ff8a5b;--evc:#2cc6bb;--sh:none}
 body{font-variant-numeric:tabular-nums}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
@@ -568,6 +566,166 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 .panel,.stat,.ft,.cmp,.pr,.lift,.nxt,.ptr,.cal .c{box-shadow:var(--sh)}
 .stat b,.cmp b,.pr b{font-weight:700;letter-spacing:-.02em}
 @media(max-width:700px){#v-plan .hero .pgrid{display:none}#v-plan .hero.sm{padding:28px 0 20px}#v-plan .calsec{padding-top:20px}}
+/* ===== Neobrutalism – tokens og komponentstil etter neobrutalism-components (MIT, Samuel Breznjak) ===== */
+:root{color-scheme:light;--bg:#dfeafe;--s1:#fff;--s2:#f2f6ff;--line:#000;--line2:#000;--ink:#000;--mut:#454b57;--acc:#5294ff;--onacc:#000;--accS:#cfe0ff;--sun:#facc00;--ex:#ff4d50;--evc:#05c46b;--pink:#ff8fa3;--mint:#7fe0a8;--r:6px;--sh:4px 4px 0 0 #000;--sh2:2px 2px 0 0 #000;--f:'DM Sans Variable','DM Sans',system-ui,sans-serif;--m:var(--f)}
+body{font-weight:500;background:var(--bg)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05}h2{font-size:26px}h3{font-size:19px}
+section{padding:30px 0}
+a{color:inherit}
+button{border:2px solid #000;border-radius:var(--r);background:#fff;box-shadow:var(--sh2);font-weight:700;transition:transform .1s,box-shadow .1s}
+button:hover{border-color:#000;background:#fff;transform:translate(2px,2px);box-shadow:none}
+button:active{transform:translate(2px,2px);box-shadow:none}
+button:disabled{box-shadow:none;transform:none}
+.primary,.go,button.primary,a.primary{background:var(--acc)!important;border:2px solid #000!important;color:#000!important;box-shadow:var(--sh);font-weight:800}
+.primary:hover,.go:hover{filter:none;transform:translate(4px,4px);box-shadow:none}
+.ghost{background:#fff;box-shadow:none}
+.ghost:hover{background:var(--s2);transform:none}
+input,select,textarea{border:2px solid #000;border-radius:var(--r);background:#fff;font-weight:500}
+input:hover,select:hover,textarea:hover{border-color:#000}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:var(--sh2)}
+input::placeholder,textarea::placeholder{color:#7a808c}
+select option{background:#fff;color:#000}
+input[type=date],input[type=time]{color-scheme:light}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
+label{color:#000;font-weight:700}
+.n,.sub{color:var(--mut)}
+/* flater */
+.panel,.stat,.bot,.ft,.cmp,.pr,.lift,.nxt,.ptr,.big,.welcome,.calc,.ovp,.dotpanel,details.imp,.tpw,.chart,.ned,.qcard,.rev{background:#fff;border:2px solid #000!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important}
+.chart{box-shadow:none!important;border-bottom:0!important;border-radius:var(--r) var(--r) 0 0!important}
+.dl{border:2px solid #000!important;border-top:2px solid #000!important;border-radius:0 0 var(--r) var(--r)!important;background:#fff;box-shadow:var(--sh)}
+.stat b,.cmp b,.pr b{font-weight:800}
+.big>b,.fe b,.calc .res b,.score b,#clock{color:#000!important;font-weight:800!important}
+/* topp */
+.nav{background:#fff;border-bottom:2px solid #000;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand span{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.links a{font-weight:700;color:#000;border:2px solid transparent;border-radius:var(--r)}
+.links a:hover{background:var(--s2)}
+.links a[aria-current=page]{background:var(--sun);border-color:#000;color:#000;box-shadow:var(--sh2)}
+.links a[aria-current=page]::after{display:none}
+.subnav{background:var(--s2);border-top:2px solid #000}
+.subnav .links a[aria-current=page]{background:#fff}
+.nbtn{border:2px solid #000!important;border-radius:var(--r)!important;box-shadow:var(--sh2);background:#fff;color:#000!important;font-weight:700}
+.nbtn kbd{border-color:#000;color:#000}
+#mini{border:2px solid #000;color:#000;background:var(--sun)}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--acc);border:2px solid #000;box-shadow:inset 0 0 0 4px var(--acc),inset 0 0 0 7px #000;display:grid;place-items:center}
+.logo::after{width:7px;height:7px;border-radius:2px;background:var(--sun);outline:2px solid #000}
+/* sidetopp: liten og rolig */
+.hero,.hero.sm{background:none!important;border-bottom:0!important;padding:28px 0 8px!important}
+.hero::before{display:none!important}
+.hero .tag2{font-size:16px;color:var(--mut);margin-top:6px}
+.hero .pgrid{margin-top:22px}
+/* mobilmeny */
+.tabbar{background:#fff!important;border-top:2px solid #000!important;backdrop-filter:none!important}
+.tabbar a{color:#000!important;font-weight:700}
+.tabbar a.on svg{background:var(--sun);border:2px solid #000;border-radius:8px;box-shadow:var(--sh2)}
+/* gul prikk */
+.dotbtn{border:2px solid #000!important;box-shadow:var(--sh)!important;background:#fff}
+.orb{background:var(--sun)!important;border:2px solid #000;box-shadow:none!important}
+.dotbtn .orb{width:18px;height:18px}
+#toast{background:#000;color:#fff;border:2px solid #000;box-shadow:var(--sh)}
+/* kalender */
+.cal .c{border:2px solid #000!important;border-radius:var(--r);box-shadow:none!important;background:#fff}
+.cal .c.o{opacity:.35}
+.cal .c.td{background:var(--sun)}.cal .c.td>span{color:#000;font-weight:800}
+.cal .c.sel{outline:none;box-shadow:var(--sh)!important;background:var(--accS)}
+.cal .c.td.sel{background:var(--sun)}
+.cal .ev{border:1.5px solid #000;border-radius:4px;color:#000!important;font-weight:700}
+.cal .ev.own{background:var(--mint)}
+.cal .c>span{font-weight:700;color:#000}
+.cal .wd{font-weight:800;color:#000;text-transform:capitalize}
+.k-ex{background:var(--ex)}.k-ev{background:var(--evc)}.k-tk{background:#000}
+.cdots i,.calkey i{border:1px solid #000}
+.calh strong{font-weight:800}
+.aglist li{background:#fff;border:2px solid #000;border-left-width:8px;border-radius:var(--r)}
+.aglist .ag-ev{border-left-color:var(--evc)}.aglist .ag-ex{border-left-color:var(--ex)}.aglist .ag-tr{border-left-color:var(--mint)}.aglist .ag-st{border-left-color:var(--acc)}.aglist .ag-cl,.aglist .ag-tk{border-left-color:#000}
+.aglist .x{box-shadow:none;border:0;background:none}
+.wstrip button{border:2px solid #000;box-shadow:none;background:#fff}
+.wstrip button:hover{transform:none;background:var(--s2)}
+.wstrip button.on{background:var(--acc);color:#000;box-shadow:var(--sh2)}
+.wstrip small{color:#000!important;font-weight:700}
+/* forside */
+.hiD{display:inline-block;font:800 13px var(--f);letter-spacing:.04em;color:#000;background:var(--sun);border:2px solid #000;border-radius:var(--r);padding:3px 10px;box-shadow:var(--sh2);margin-bottom:12px}
+#hiH{font-size:clamp(36px,6vw,58px)}
+#hiH .hl{background:linear-gradient(transparent 58%,var(--pink) 58%,var(--pink) 90%,transparent 90%);padding:0 4px}
+.dprog{background:var(--s2);border:2px solid #000;border-radius:var(--r)}
+.dprog .bar{height:12px;border:2px solid #000;border-radius:99px;background:#fff}
+.dprog .bar i{background:var(--acc);border-radius:0}
+.dlist li{border-bottom:2px dashed #000}
+.dlist .tm{color:#000;font-weight:800}
+.dlist .warn .tm{color:var(--ex)}.dlist .soon .tm{color:#000}
+.dlist a.go2,.sm2{color:#000!important;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.dlist input[type=checkbox],.aglist input[type=checkbox]{accent-color:#000}
+.fh{font-size:19px}
+.feat.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feat.quick .ft{grid-template-columns:1fr;gap:6px;padding:16px;min-height:120px;align-content:space-between;text-decoration:none;color:#000}
+.feat.quick .ft:hover{transform:translate(4px,4px);box-shadow:none!important}
+.feat.quick .ft b{font-size:18px;font-weight:800}
+.feat.quick .ft small{color:#000;opacity:.75;font-weight:600;font-size:13px;display:block}
+.feat.quick .ft svg{width:42px;height:42px;padding:8px;border-radius:var(--r);background:#fff;border:2px solid #000;stroke:#000;grid-row:auto}
+.feat.quick .q1{background:var(--sun)}.feat.quick .q2{background:var(--acc)}.feat.quick .q3{background:var(--pink)}.feat.quick .q4{background:var(--mint)}
+.feat.quick button.ft{text-align:left;font:inherit;cursor:pointer}
+@media(max-width:900px){.feat.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat.quick .ft{min-height:104px;padding:12px}.feat.quick .ft svg{width:36px;height:36px;padding:6px}}
+.hg3{grid-template-areas:"day feat" "day bot"!important}
+.hg3>.featw{align-self:start}
+@media(max-width:900px){.hg3{grid-template-areas:"day" "feat" "bot"!important}}
+.hg3>.bot textarea{min-height:76px}
+/* AI-bokser: foldet sammen på undersidene */
+.bot .bh b{font-weight:800}
+.bot.fold{cursor:pointer;padding:14px 18px}
+.bot.fold>:not(.bh){display:none!important}
+.bot.fold .bh small{display:none}
+.bot.fold .bh::after{content:"Åpne";margin-left:auto;font-weight:800;border:2px solid #000;border-radius:var(--r);padding:4px 12px;background:var(--sun);box-shadow:var(--sh2);align-self:center}
+.bot .bh{display:flex;gap:12px;align-items:flex-start}
+.bot.fold .bh{align-items:center}
+.bot.fold .orb{margin-top:0}
+.bot textarea{background:#fff}
+.fileb{border:2px dashed #000!important;border-radius:var(--r);color:#000!important;font-weight:700}
+/* diverse */
+.meter,.track{height:10px;border:2px solid #000;border-radius:99px;background:#fff}
+.meter i{background:var(--acc)}
+.seg{border:2px solid #000;background:#fff}.seg button{box-shadow:none;border:0}.seg button:hover{transform:none}
+.seg button.on{background:var(--sun);color:#000;border:2px solid #000}
+.bdg span{border:2px dashed #000;color:#000}.bdg span.got{background:var(--sun);border:2px solid #000;box-shadow:var(--sh2)}
+.up{color:#05894b}.dn{color:#d62f32}
+.spk polyline{stroke:#000;stroke-width:2.5}.spk circle{fill:var(--sun);stroke:#000;stroke-width:2}
+.trheat i,.hkey i{border:1px solid #000}
+.g1{background:#d6f5e3!important}.g2{background:#9fe6bd!important}.g3{background:#4fd18b!important}.g4{background:#05a957!important}
+.heat i{border:1px solid rgba(0,0,0,.25)}
+.list li,.notes li{border-color:#000}
+details.imp summary{font-weight:800}
+footer .note{color:var(--mut)}
+
+#v-plan .hero .pgrid{display:none}
+#v-plan .calsec{padding-top:18px}
+.tw .td{min-height:96px!important;background:var(--s2)!important;border:2px solid #000!important;border-radius:var(--r)!important}
+.tw .td.today{background:var(--sun)!important}
+.tw .td h4{color:#000!important;font-weight:800!important}
+.tw .td .b{border:1.5px solid #000;color:#000!important}
+.tw .td .rest{color:var(--mut)!important}
+.stat b{font-size:clamp(30px,4vw,42px)!important}
+.big>b{font-size:clamp(48px,7vw,80px)!important}
+.modes{background:#fff!important;border:2px solid #000!important;border-radius:var(--r)!important;padding:3px}
+.modes button{box-shadow:none;border:2px solid transparent;color:#000!important}
+.modes button:hover{transform:none}
+.modes button[aria-pressed=true]{background:var(--sun)!important;border-color:#000;box-shadow:none!important}
+.ring circle{stroke-width:12}
+.ring .rt{stroke:#c9dafc!important}
+.ring svg{filter:none}
+.ring .rp{stroke:var(--acc)!important;filter:none!important}
+.ring.brk .rp{stroke:var(--mint)!important}
+#dayCard{padding:18px 20px!important}
+.dh{margin-bottom:14px}
+.dprog a.primary{display:none!important}
+.feat.quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.feat.quick .ft{grid-template-columns:auto 1fr!important;align-items:center;min-height:92px}
+@media(max-width:900px){.feat.quick .ft{grid-template-columns:1fr!important;align-items:start}}
+.hg3>.bot textarea{min-height:96px}
+#dayCard{align-self:start;justify-content:flex-start!important;height:auto!important}
+.timer{background:#fff;border:2px solid #000!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important}
+.hg3>.featw{padding:0!important;margin:0!important}.hg3 .fh{margin:0 0 12px}
+.dsteps i,.wsteps i{background:var(--sun)!important;color:#000!important;border:2px solid #000;font-weight:800;font-style:normal}
 </style>
 </head>
 <body>
@@ -588,7 +746,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div class="hgrid hg3">
   <section class="panel day" id="dayCard" aria-labelledby="dayT"><div class="dh"><h3 id="dayT">I dag</h3><a class="sm2" href="#plan">Kalender →</a></div><div class="wstrip" id="wkStrip" role="tablist" aria-label="Velg dag"></div><div id="dayBody"></div></section>
   <div class="bot" data-scope="all" data-title="Dump det her" data-desc="Skriv eller lim inn hva som helst – notater, frister, en treningsøkt, en bok. Lock-in sorterer det på riktig sted." data-ph="f.eks. «Forelesning om hjertet i dag: systole, diastole … / løp 6 km i går på 34 min / eksamen i fysiologi 8. januar / vil lese Sapiens»" data-btn="Tolk og sorter"></div>
-  <section class="featw"><h3 class="fh">Alt i Lock-in</h3><div class="feat" id="feat"><a class="ft" href="#timer"><b>Fokus</b><small>Pomodoro, stoppeklokke og timeføring</small><em></em></a><a class="ft" href="#kort"><b>Flashcards</b><small>Dukker opp akkurat når du bør repetere</small><em></em></a><a class="ft" href="#ov"><b>Test meg</b><small>Øvingsprøver som rettes for deg</small><em></em></a><a class="ft" href="#plan"><b>Plan</b><small>Prøver, frister og timeplan</small><em></em></a><a class="ft" href="#snitt"><b>Snitt</b><small>Karaktersnitt og hva du trenger</small><em></em></a><a class="ft" href="#notater"><b>Notater</b><small>Ryddige notater per fag</small><em></em></a><a class="ft" href="#trening"><b>Trening</b><small>Økter, kilometer og ukemål</small><em></em></a><a class="ft" href="#bibliotek"><b>Bibliotek</b><small>Bøker, podkaster og leseliste</small><em></em></a><a class="ft" href="#stats"><b>Statistikk</b><small>Se hvordan ukene dine går</small><em></em></a></div></section>
+  <section class="featw"><h3 class="fh">Snarveier</h3><div class="feat quick" id="feat"><a class="ft" href="#timer"><b>Fokus</b><small>Pomodoro, stoppeklokke og timeføring</small><em></em></a><a class="ft" href="#kort"><b>Flashcards</b><small>Dukker opp akkurat når du bør repetere</small><em></em></a><a class="ft" href="#ov"><b>Test meg</b><small>Øvingsprøver som rettes for deg</small><em></em></a><a class="ft" href="#plan"><b>Plan</b><small>Prøver, frister og timeplan</small><em></em></a><a class="ft" href="#snitt"><b>Snitt</b><small>Karaktersnitt og hva du trenger</small><em></em></a><a class="ft" href="#notater"><b>Notater</b><small>Ryddige notater per fag</small><em></em></a><a class="ft" href="#trening"><b>Trening</b><small>Økter, kilometer og ukemål</small><em></em></a><a class="ft" href="#bibliotek"><b>Bibliotek</b><small>Bøker, podkaster og leseliste</small><em></em></a><a class="ft" href="#stats"><b>Statistikk</b><small>Se hvordan ukene dine går</small><em></em></a></div></section>
   <div class="depts">
    <a class="dept s" href="#timer"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22"/><path d="M32 20V34L42 40M26 6H38"/></svg><div><h3>Skole</h3><div class="hs" id="hS"></div></div><span class="arr">→</span></a>
    <a class="dept g" href="#snitt"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50L26 30L36 40L54 16M40 16H54V30"/></svg><div><h3>Karaktersnitt</h3><div class="hs" id="hG"></div></div><span class="arr">→</span></a>
@@ -1902,7 +2060,7 @@ $('bkIn').onchange=async e=>{const f=e.target.files&&e.target.files[0],m=$('bkMs
   for(const[col,arr]of Object.entries(j.data)){const k=R[col];if(!k||!Array.isArray(arr))continue;for(const o of arr.slice(0,5000)){if(!o||typeof o!=='object'||!o.id||D[k][o.id])continue;const id=String(o.id).replace(/[^A-Za-z0-9_\-.~:@+]/g,'').slice(0,80);if(!id||D[k][id])continue;store.put(k,{...o,id});n++}}
   m.textContent=n?`La til ${n} ting fra sikkerhetskopien.`:'Alt i filen finnes allerede.'}
  catch(err){m.textContent='Filen er ikke en sikkerhetskopi fra Lock-in.'}finally{e.target.value=''}};
-function deskIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#4b56d8';g.beginPath();g.roundRect(8,8,240,240,56);g.fill();g.strokeStyle='#ffffff';g.lineWidth=18;g.beginPath();g.roundRect(64,64,128,128,34);g.stroke();g.fillStyle='#ffbf2e';g.beginPath();g.roundRect(106,106,44,44,10);g.fill();return c.toDataURL('image/png')}
+function deskIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#5294ff';g.beginPath();g.roundRect(8,8,240,240,56);g.fill();g.strokeStyle='#000000';g.lineWidth=18;g.beginPath();g.roundRect(64,64,128,128,34);g.stroke();g.fillStyle='#facc00';g.beginPath();g.roundRect(106,106,44,44,10);g.fill();return c.toDataURL('image/png')}
 let TRI='';function trayIcon(){if(TRI)return TRI;const c=document.createElement('canvas');c.width=c.height=36;const g=c.getContext('2d');g.strokeStyle='#000';g.lineWidth=3.5;g.beginPath();g.roundRect(5,5,26,26,7);g.stroke();g.fillStyle='#000';g.beginPath();g.roundRect(14,14,8,8,2);g.fill();return TRI=c.toDataURL('image/png')}
 async function renderApp(){const b=$('appBtn'),m=$('appMsg');if(!b)return;
  if(DESK&&DESK.globalShortcut){let st={};try{st=await DESK.permissions.state()}catch(e){}const all=['shortcuts','notifications','menu-bar'].every(p=>st[p]==='granted');
@@ -2390,6 +2548,24 @@ $('trPer').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(
 try{renderProg()}catch(e){console.error(e)}
 
 try{renderCal()}catch(e){console.error(e)}
+
+/* ---------- enklere forside: fire snarveier ---------- */
+{const ic={f:'<circle cx="32" cy="34" r="22"/><path d="M32 20V34L42 40M26 6H38"/>',k:'<rect x="8" y="12" width="48" height="44" rx="6"/><path d="M8 26h48M20 6v12M44 6v12M32 34v14M25 41h14"/>',c:'<rect x="8" y="14" width="40" height="30" rx="5"/><path d="M18 50h34a4 4 0 0 0 4-4V22"/>',t:'<path d="M4 34H18L24 18L34 50L42 26L47 34H60"/>'};
+ const sv=x=>`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${x}</svg>`;
+ function quick(){const t=ymd(new Date()),due=Object.values(D.cards).filter(c=>c.due<=t).length,[a,b]=weekRange(0),tw=Object.values(D.train).filter(x=>inRange(x,a,b)).length;
+  $('feat').innerHTML=`<a class="ft q1" href="#timer">${sv(ic.f)}<span><b>${T.run?'Se økta':'Fokus'}</b><small>${T.run?'Pågår nå':'Start 25 minutter'}</small></span></a>`+
+  `<button type="button" class="ft q2" data-q="ev">${sv(ic.k)}<span><b>Ny hendelse</b><small>Legg noe i kalenderen</small></span></button>`+
+  `<a class="ft q3" href="#kort">${sv(ic.c)}<span><b>Flashcards</b><small>${due?due+' å repetere':'Lag eller øv'}</small></span></a>`+
+  `<a class="ft q4" href="#trening">${sv(ic.t)}<span><b>Trening</b><small>${tw?tw+' økt'+(tw>1?'er':'')+' denne uka':'Logg en økt'}</small></span></a>`;
+  const h=$('hiH');if(h&&!h.querySelector('.hl'))h.innerHTML=`<span class="hl">${esc(h.textContent)}</span>`}
+ const _rd2=renderDay;renderDay=function(){_rd2();try{quick()}catch(e){console.error(e)}};
+ $('feat').addEventListener('click',e=>{if(e.target.closest('[data-q=ev]')){location.hash='plan';setTimeout(()=>{openEv(ymd(new Date()));$('fEv').scrollIntoView({behavior:'smooth',block:'center'})},80)}});
+ // sjekk inn og «uka di» flyttes til Statistikk
+ const td=document.querySelector('#v-hjem .today2'),sm=document.querySelector('#v-stats main');if(td&&sm)sm.prepend(td);
+ // AI-bokser på undersidene foldes sammen
+ document.querySelectorAll('.bot').forEach(el=>{if(el.closest('#v-hjem'))return;el.classList.add('fold');el.addEventListener('click',e=>{if(el.classList.contains('fold')){el.classList.remove('fold');setTimeout(()=>el.querySelector('textarea')?.focus(),30)}else if(e.target.closest('.bh'))el.classList.add('fold')})});
+ try{renderDay()}catch(e){console.error(e)}}
+
 }
 </script>
 </body>
