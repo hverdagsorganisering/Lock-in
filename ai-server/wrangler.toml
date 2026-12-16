@@ -18,5 +18,5 @@ simple = { limit = 10, period = 60 }
 # og hver bruker får AI_DAILY_LIMIT forespørsler per døgn. Ingen av dem er hemmelige.
 [vars]
 AI_DAILY_LIMIT = "40"
-# SUPABASE_URL = "https://xxxx.supabase.co"
-# SUPABASE_ANON_KEY = "sb_publishable_..."
+SUPABASE_URL = "https://fnvifywjsclyniuikims.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_9p2RqTsx-7k0gA1BgrVopw_wDptQZ5l"

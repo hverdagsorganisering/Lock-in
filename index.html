@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lock-in – hold fokus på skole, trening og lesing</title>
-<meta name="description" content="Gratis studieapp: Pomodoro og timeføring, flashcards, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste. Ingen konto og ingen sporing.">
+<meta name="description" content="Gratis studieapp: Pomodoro og timeføring, flashcards, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste. Ingen sporing og ingen reklame.">
 <meta name="theme-color" content="#07080a">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://lockinn.no/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:url" content="https://lockinn.no/">
 <meta property="og:title" content="Lock-in – hold fokus">
-<meta property="og:description" content="Skole, trening og lesing på ett sted. Pomodoro, flashcards, plan, karaktersnitt og mer – gratis og uten konto.">
+<meta property="og:description" content="Skole, trening og lesing på ett sted. Pomodoro, flashcards, plan, karaktersnitt og mer – gratis og uten reklame.">
 <meta property="og:image" content="https://lockinn.no/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -432,6 +432,15 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 .fbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0}
 .privacy{margin:0 12px;font-size:14px;color:var(--mut)}
 .mi a.lnk2{color:var(--acc);text-decoration:none;font-weight:500;white-space:nowrap}
+
+/* konto */
+#inBtn .inl{display:inline}#inBtn.on{color:var(--ink)}#inBtn:not(.on){border-color:rgba(215,255,58,.45);color:var(--acc)}
+.inb{padding:4px 12px 8px}.inb form{display:grid;gap:10px}.inb form p{margin:0 0 4px;color:var(--mut)}
+.inb label{font-size:14px;color:var(--mut)}.inb input{font-size:17px}
+#inCode{font:600 24px var(--m);letter-spacing:6px}
+.inw{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(215,255,58,.08);color:var(--ink)}
+.inb .n{margin:10px 0 0;font-size:14px;min-height:1em}.inp{margin:12px 0 0;font-size:13px;color:var(--mut)}.inp a{color:var(--acc)}
+@media(max-width:860px){#inBtn.on .inl{display:none}}
 </style>
 </head>
 <body>
@@ -442,7 +451,7 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 <header class="hero home"><div class="wrap">
  <div class="top"><div><h1>Lock-in</h1><p class="tag2">Skole, trening og lesing på ett sted. Skriv kjapt, så rydder assistenten.</p></div></div>
  <div class="welcome" id="welc" hidden><button class="x" id="welcX" type="button" aria-label="Skjul">×</button>
-  <h3>Velkommen til Lock-in</h3><p>Kom i gang på et minutt. Ingen konto og ingen sporing – alt blir liggende på enheten din.</p>
+  <h3>Velkommen til Lock-in</h3><p>Kom i gang på et minutt. Ingen sporing. Bruk den rett fram, eller logg inn for å ha alt på mobil og PC.</p>
   <div class="wsteps">
    <button type="button" class="wstep" id="wS1"><i>1</i><span><b>Legg til fagene dine</b><small>Med et mål for timer per uke</small></span></button>
    <button type="button" class="wstep" id="wS2"><i>2</i><span><b>Start en fokusøkt</b><small>25 minutter Pomodoro</small></span></button>
@@ -786,9 +795,19 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <div id="loLoc" hidden><div class="mi"><div><b>Alt du har lagret, blir borte fra denne nettleseren</b><p>Fag, økter, kort, notater, planer, karakterer, trening og bøker. Last ned en sikkerhetskopi først hvis du vil ta vare på dem.</p></div></div>
   <div class="brow" style="padding:4px 12px 0"><button class="go" id="loWipe" type="button">Slett alle data</button><button class="ghost" id="loBk" type="button">Last ned sikkerhetskopi først</button></div><p class="n" id="loMsg" role="status" style="margin:10px 12px 0;font-size:14px"></p></div>
 </div></div>
+<div class="ov" id="inOv" hidden><div class="ovp menu" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="mh"><h3 style="margin:0" id="inT">Logg inn</h3><button class="x" id="inX" type="button" aria-label="Lukk">×</button></div>
+ <div class="inb"><p class="inw" id="inWhy" hidden></p>
+ <form id="inF1" novalidate><p>Få alt på mobil, nettbrett og PC, og bruk AI-funksjonene. Gratis og uten passord: du får en kode på e-post.</p><label for="inMail">E-post</label><input id="inMail" type="email" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no" required><button class="primary" id="inSend" type="submit">Send kode</button></form>
+ <form id="inF2" novalidate hidden><p id="inSent"></p><label for="inCode">Kode fra e-posten</label><input id="inCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required><button class="primary" type="submit">Logg inn</button><button class="ghost" id="inBack" type="button">Bruk en annen e-post</button></form>
+ <p class="n" id="inMsg" role="status"></p>
+ <p class="inp">Det du har lagret på denne enheten, blir med inn på kontoen. <a href="personvern.html">Personvern</a></p></div>
+</div></div>
 <div class="ov" id="mOv" hidden><div class="ovp menu" role="dialog" aria-modal="true" aria-label="Mer"><div class="mh"><h3 style="margin:0">Mer</h3><button class="x" id="mX" aria-label="Lukk">×</button></div>
  <h4>Konto</h4>
  <div class="mi"><div><b id="acT">Din egen Lock-in</b><p id="acP">Alt lagres bare i denne nettleseren på denne enheten. Vil du flytte dataene til en annen enhet, laster du ned en sikkerhetskopi og gjenoppretter den der.</p></div></div>
+ <div class="mi" id="cIn"><div><b>Logg inn med e-post</b><p>Gratis, uten passord. Da har du alt på alle enhetene dine, og du kan bruke AI-funksjonene.</p></div><button class="primary" id="cInBtn" type="button">Logg inn</button></div>
+ <div class="mi" id="cOut" hidden><div><b>Logg ut</b><p>Fjerner dataene fra denne enheten. De ligger trygt på kontoen til neste gang.</p></div><button class="ghost" id="cOutBtn" type="button">Logg ut</button></div>
+ <div class="mi" id="cDel" hidden><div><b>Slett kontoen min</b><p>Sletter kontoen og alt som er lagret på den, for godt.</p><p class="n" id="cDelMsg" role="status" style="margin:6px 0 0"></p></div><button class="ghost" id="cDelBtn" type="button">Slett …</button></div>
  <div class="mi"><div><b>Slett alle data</b><p>Fjerner alt Lock-in har lagret i denne nettleseren, for eksempel på en delt PC.</p></div><button class="ghost" id="wipeBtn" type="button">Slett …</button></div>
  <h4>Assistentene husker</h4>
  <div id="memList"></div>
@@ -802,7 +821,8 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
  <h4>App</h4>
  <div class="mi"><div><b id="pwaT">Legg Lock-in på hjemskjermen</b><p id="pwaP"></p></div><button class="go" id="pwaBtn" type="button" hidden>Installer</button></div>
  <h4>Personvern</h4>
- <p class="privacy">Lock-in har ingen konto, ingen sporing og ingen informasjonskapsler. Det du lagrer, blir i denne nettleseren. Bare når du selv bruker en AI-funksjon, sendes teksten eller bildet du ber om hjelp med til Claude (Anthropic) via AI-serveren til Lock-in. Vi lagrer det ikke.</p>
+ <p class="privacy">Ingen sporing, ingen reklame og ingen informasjonskapsler. Uten innlogging blir alt i denne nettleseren. Logger du inn, lagres dataene dine på kontoen din hos Supabase (EU), og bare du har tilgang. Når du bruker en AI-funksjon, sendes det du ber om hjelp med til Claude (Anthropic). Vi lagrer det ikke.</p>
+ <div class="mi"><div><b>Personvernerklæring</b><p>Hva som lagres, hvor, og hvordan du sletter det.</p></div><a class="lnk2" href="personvern.html">Les →</a></div>
  <h4>Tilbakemelding</h4>
  <div class="mi"><div><b>Savner du noe, eller er noe feil?</b><p>Skriv en kort melding på GitHub (krever en gratis konto).</p></div><a class="lnk2" href="https://github.com/hverdagsorganisering/Lock-in/issues/new" target="_blank" rel="noopener noreferrer">Gi tilbakemelding →</a></div>
  <h4>Snarveier</h4>
@@ -1692,13 +1712,13 @@ function doSearch(){const raw=$('sIn').value.trim().toLowerCase(),toks=raw.split
  sHits=out.sort((a,b)=>b.s-a.s).slice(0,40);sSel=0;
  $('sRes').innerHTML=sHits.length?sHits.map((h,i)=>`<li><a href="#" data-si="${i}" class="${i===0?'on':''}"><span class="k">${esc(h.lab)}</span><span class="m"><div class="t">${esc(h.t)}</div>${h.d?`<div class="n">${esc(h.d)}</div>`:''}</span></a></li>`).join(''):`<li class="h">Ingen treff på «${esc(raw)}».</li>`}
 function openSearch(){$('sOv').hidden=false;$('sIn').value='';doSearch();setTimeout(()=>$('sIn').focus(),10)}
-function closeOv(){$('sOv').hidden=true;$('mOv').hidden=true;$('lOv').hidden=true}
+function closeOv(){$('sOv').hidden=true;$('mOv').hidden=true;$('lOv').hidden=true;$('inOv').hidden=true}
 function pickHit(i){const h=sHits[i];if(!h)return;closeOv();h.go();scrollTo(0,0)}
 $('sBtn').onclick=openSearch;$('sX').onclick=closeOv;$('sIn').oninput=doSearch;
 $('sRes').addEventListener('click',e=>{const a=e.target.closest('[data-si]');if(a){e.preventDefault();pickHit(+a.dataset.si)}});
 $('sIn').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!sHits.length)return;sSel=(sSel+(e.key==='ArrowDown'?1:-1)+sHits.length)%sHits.length;$('sRes').querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',i===sSel));$('sRes').querySelector('a.on')?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();pickHit(sSel)}};
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('sOv').hidden?openSearch():closeOv();return}
- if(e.key==='Escape'&&(!$('sOv').hidden||!$('mOv').hidden||!$('lOv').hidden)){closeOv();return}
+ if(e.key==='Escape'&&(!$('sOv').hidden||!$('mOv').hidden||!$('lOv').hidden||!$('inOv').hidden)){closeOv();return}
  if(e.key==='/'&&$('sOv').hidden&&!e.target.closest('input,select,textarea')){e.preventDefault();openSearch()}});
 for(const id of['sOv','mOv','lOv'])$(id).addEventListener('click',e=>{if(e.target.id===id)closeOv()});
 
@@ -1770,10 +1790,11 @@ function makeSample(url){
  async function call(prompt,o,json){o=o||{};
   const body={prompt:String(prompt).slice(0,120000),json:!!json};
   if(o.images&&o.images.length){try{body.images=await Promise.all([...o.images].slice(0,3).map(img64))}catch(e){throw fail('bad_image','Bildet kunne ikke leses')}}
-  let r;try{r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:o.signal})}
+  const tk=typeof aiAuth==='function'?await aiAuth():'',hd={'content-type':'application/json'};if(tk)hd.authorization='Bearer '+tk;
+  let r;try{r=await fetch(url,{method:'POST',headers:hd,body:JSON.stringify(body),signal:o.signal})}
   catch(e){throw fail(e&&e.name==='AbortError'?'cancelled':'network')}
   const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw fail(j.code||(r.status===429?'rate_limited':'server'),j.error);
+  if(!r.ok){const c=j.code||(r.status===429?'rate_limited':'server');if(c==='login_required'&&typeof openLogin==='function')setTimeout(()=>openLogin('ai'),0);throw fail(c,j.error,{limit:j.limit})}
   const text=String(j.text||'');if(!text.trim())throw fail('empty_completion');
   if(o.onText)try{o.onText({text})}catch(e){}
   return text}
@@ -1785,7 +1806,7 @@ function makeSample(url){
  f.json=async(p,o)=>parseJson(await call(p,o,true));
  f.limits=async()=>({images:true});
  return f}
-{const _et=errText;errText=e=>{const c=e&&e.code;return c==='network'?'Fikk ikke kontakt med AI-en. Sjekk nettet og prøv igjen.':c==='quota'?'AI-en har brukt opp kvoten sin for nå. Prøv igjen senere.':c==='refused'?'Claude kan ikke hjelpe med akkurat dette.':c==='too_long'?'Teksten er for lang. Prøv med en kortere bit.':c==='bad_image'?'Bildet kunne ikke brukes. Prøv et annet bilde eller et skjermbilde.':c==='not_configured'?'AI-en er ikke satt opp ennå.':c==='upstream'||c==='server'?'AI-en svarte ikke som den skulle. Prøv igjen om litt.':_et(e)}}
+{const _et=errText;errText=e=>{const c=e&&e.code;return c==='login_required'?'Logg inn (gratis) for å bruke AI-funksjonene.':c==='daily_limit'?`Du har brukt dagens ${e.limit||40} AI-forespørsler. Det fylles på igjen i morgen.`:c==='network'?'Fikk ikke kontakt med AI-en. Sjekk nettet og prøv igjen.':c==='quota'?'AI-en har brukt opp kvoten sin for nå. Prøv igjen senere.':c==='refused'?'Claude kan ikke hjelpe med akkurat dette.':c==='too_long'?'Teksten er for lang. Prøv med en kortere bit.':c==='bad_image'?'Bildet kunne ikke brukes. Prøv et annet bilde eller et skjermbilde.':c==='not_configured'?'AI-en er ikke satt opp ennå.':c==='upstream'||c==='server'?'AI-en svarte ikke som den skulle. Prøv igjen om litt.':_et(e)}}
 
 useLocal();
 SAMPLE=makeSample(AI_URL);
@@ -1837,6 +1858,159 @@ $('bkNagLater').onclick=()=>{LS.s('lockin.bkSnooze',String(Date.now()+7*864e5));
 const _bk=$('bkDl').onclick;$('bkDl').onclick=async()=>{await _bk();if(/lastet ned|lagret/.test($('bkMsg').textContent)){LS.s('lockin.bk',String(Date.now()));webHome()}};
 const _rh=renderHome;renderHome=function(){_rh();try{webHome()}catch(e){console.error(e)}};
 try{webHome()}catch(e){console.error(e)}
+
+
+/* ---------- lockinn.no: konto og synkronisering (Supabase) ---------- */
+const SB_URL='https://fnvifywjsclyniuikims.supabase.co',SB_KEY='sb_publishable_9p2RqTsx-7k0gA1BgrVopw_wDptQZ5l',AUTH_KEY='lockin.auth';
+const QK='lockin.q',CK='lockin.cur',UK='lockin.uid',SDK='lockin.stDirty',SAK='lockin.stAt',SEP='\u0001';
+let SB=null,sbP=null,ME=null,busy=false,fT=0,syncErr=false,inMode='';
+let Q={};try{Q=JSON.parse(LS.g(QK)||'{}')||{}}catch(e){Q={}}
+const saveQ=()=>LS.s(QK,JSON.stringify(Q));
+const pending=()=>Object.keys(Q).length>0||LS.g(SDK)==='1';
+function sbLoad(){
+ if(SB)return Promise.resolve(SB);if(sbP)return sbP;
+ sbP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/supabase.js';
+  sc.onload=()=>{try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:AUTH_KEY,flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   SB.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>onAuth(ev,ses),0));ok(SB)}catch(e){no(e)}};
+  sc.onerror=()=>{sbP=null;no(Object.assign(new Error('load'),{code:'network'}))};document.head.appendChild(sc)});
+ return sbP}
+async function aiAuth(){if(!SB&&!LS.g(AUTH_KEY))return'';try{await sbLoad();const{data}=await SB.auth.getSession();return data&&data.session?data.session.access_token:''}catch(e){return''}}
+
+/* lagring: alt skrives lokalt med en gang, og sendes til kontoen i bakgrunnen */
+function qAdd(k,id,data,deleted){Q[k+SEP+id]={kind:k,id,data,deleted};saveQ();later()}
+const cloud={
+ put(k,o){local.put(k,o);qAdd(k,o.id,o,false)},
+ del(k,id){local.del(k,id);qAdd(k,id,{},true)},
+ timer(){local.timer();LS.s(SDK,'1');later(2500)}
+};
+function later(ms){clearTimeout(fT);if(ME)fT=setTimeout(flush,ms||1200)}
+function setSt(s){syncErr=s==='err';if(!ME)return;
+ $('status').textContent=s==='err'?(navigator.onLine===false?'Uten nett – synkroniseres når du er på nett igjen':'Kunne ikke synkronisere – prøver igjen'):s==='sync'?'Synkroniserer …':'Lagret på kontoen din'}
+async function flush(){
+ if(!ME||!SB||busy)return;busy=true;let failed=false;
+ try{
+  const keys=Object.keys(Q);
+  for(let i=0;i<keys.length;i+=200){
+   const part=keys.slice(i,i+200),snap=part.map(k=>Q[k]);
+   const rows=snap.map(r=>({user_id:ME.id,kind:r.kind,id:r.id,data:r.data,deleted:!!r.deleted}));
+   let{error}=await SB.from('items').upsert(rows,{onConflict:'user_id,kind,id'});
+   if(error&&error.code==='23514'){error=null;let big=0;   // noe er for stort: send én og én, og hopp over det som ikke går
+    for(let j=0;j<rows.length;j++){const r=await SB.from('items').upsert(rows[j],{onConflict:'user_id,kind,id'});if(r.error){if(r.error.code==='23514')big++;else{error=r.error;break}}else if(Q[part[j]]===snap[j])delete Q[part[j]]}
+    if(big){part.forEach((k,j)=>{if(Q[k]===snap[j])delete Q[k]});toast('Noe var for stort til å lagres på kontoen. Det ligger fortsatt på denne enheten.')}}
+   if(error)throw error;
+   part.forEach((k,j)=>{if(Q[k]===snap[j])delete Q[k]});saveQ()}
+  if(LS.g(SDK)==='1'){LS.s(SDK,'');
+   const{data,error}=await SB.from('state').upsert({user_id:ME.id,data:JSON.parse(JSON.stringify(T))}).select('synced_at').maybeSingle();
+   if(error){LS.s(SDK,'1');throw error}if(data)LS.s(SAK,data.synced_at)}
+ }catch(e){console.error(e);failed=true;setSt('err');clearTimeout(fT);fT=setTimeout(flush,20000)}
+ finally{busy=false}
+ if(!failed){setSt('ok');if(pending())later()}}
+async function pull(full,seen){
+ if(!ME||!SB)return;
+ let cur=full?'':(LS.g(CK)||''),first=true,changed=false;
+ for(;;){
+  let q=SB.from('items').select('kind,id,data,deleted,synced_at').order('synced_at').limit(1000);
+  if(cur)q=q.gt('synced_at',first?new Date(Date.parse(cur)-5000).toISOString():cur);
+  if(full)q=q.eq('deleted',false);
+  const{data,error}=await q;if(error)throw error;first=false;
+  for(const r of data){const k=r.kind;if(!D[k])continue;if(seen)seen.add(k+SEP+r.id);if(Q[k+SEP+r.id])continue;
+   if(r.deleted){if(D[k][r.id]){delete D[k][r.id];changed=true}}else{D[k][r.id]={...(r.data||{}),id:r.id};changed=true}}
+  if(data.length)cur=data[data.length-1].synced_at;
+  if(data.length<1000)break}
+ if(cur&&(!LS.g(CK)||Date.parse(cur)>Date.parse(LS.g(CK))))LS.s(CK,cur);
+ const{data:st,error:e2}=await SB.from('state').select('data,synced_at').maybeSingle();if(e2)throw e2;
+ if(st&&LS.g(SDK)!=='1'&&st.synced_at!==LS.g(SAK)){LS.s(SAK,st.synced_at);const v=st.data||{};
+  if(!T.run||!v.run||v.start!==T.start){T={...T,...v,cfg:{...T.cfg,...(v.cfg||{})}};changed=true}}
+ if(changed){local.save();render()}
+ return st}
+async function sync(){if(!ME||!SB||document.hidden)return;try{await flush();await pull(false);if(!syncErr)setSt('ok')}catch(e){console.error(e);setSt('err')}}
+
+function wipeLocal(){
+ for(const k of[LK,QK,CK,UK,SDK,SAK,'lockin.dot'])try{localStorage.removeItem(k)}catch(e){}
+ Q={};for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}}}
+async function startCloud(u){
+ const prev=LS.g(UK),firstTime=prev!==u.id;
+ if(prev&&prev!==u.id){wipeLocal();render()}   // forrige konto på denne enheten var en annen
+ ME={id:u.id,email:u.email||''};store=cloud;setSt('sync');showAcct();
+ try{
+  if(firstTime){
+   const seen=new Set();LS.s(CK,'');const st=await pull(true,seen);
+   for(const k in KINDS)for(const id in D[k])if(!seen.has(k+SEP+id)&&!Q[k+SEP+id])Q[k+SEP+id]={kind:k,id,data:D[k][id],deleted:false};
+   saveQ();if(!st)LS.s(SDK,'1');LS.s(UK,u.id);
+   const n=Object.keys(Q).length;
+   toast(n?'Du er logget inn. Det du hadde på denne enheten, lagres nå på kontoen.':'Du er logget inn.');
+  }else await pull(false);
+  await flush();
+ }catch(e){console.error(e);setSt('err');clearTimeout(fT);fT=setTimeout(()=>sync(),20000)}
+ render();showAcct()}
+function endCloud(keep){ME=null;store=keep?cloud:local;showAcct();
+ $('status').textContent='Lagret i denne nettleseren';$('where').textContent='Dataene lagres bare i denne nettleseren på denne enheten.'}
+function onAuth(ev,ses){
+ const u=ses&&ses.user;
+ if(u&&(!ME||ME.id!==u.id)){
+  if(/[?&](code|error)=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+  if(!$('inOv').hidden)closeOv();startCloud(u)}
+ else if(!u&&ME){endCloud(true);if(ev==='SIGNED_OUT'&&!inMode)toast('Du er logget ut. Logg inn igjen for å synkronisere.')}}
+
+/* knapp i toppen, innlogging og konto */
+$('sBtn').insertAdjacentHTML('beforebegin','<button class="nbtn" id="inBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="inl">Logg inn</span></button>');
+function showAcct(){
+ const b=$('inBtn'),on=!!ME;
+ b.classList.toggle('on',on);b.querySelector('.inl').textContent=on?'Konto':'Logg inn';b.setAttribute('aria-label',on?'Konto: '+ME.email:'Logg inn');
+ $('acT').textContent=on?'Logget inn som '+ME.email:'Du er ikke logget inn';
+ $('acP').textContent=on?'Alt du lagrer, ligger trygt på kontoen din og følger deg mellom mobil, nettbrett og PC.':'Dataene ligger bare i denne nettleseren. Logg inn for å ha dem på alle enhetene dine og for å bruke AI-funksjonene.';
+ $('cIn').hidden=on;$('cOut').hidden=!on;$('cDel').hidden=!on;const w=$('wipeBtn').closest('.mi');if(w)w.hidden=on;
+ if(on)$('where').textContent='Dataene dine er private og lagres på kontoen din ('+ME.email+'), så de følger deg mellom enheter.';
+ try{webHome()}catch(e){}}
+function openLogin(why){
+ inMode='';$('inF1').hidden=false;$('inF2').hidden=true;$('inMsg').textContent='';
+ $('inWhy').textContent=why==='ai'?'AI-funksjonene krever at du er logget inn. Det er gratis.':'';$('inWhy').hidden=!why;
+ closeOv();$('inOv').hidden=false;sbLoad().catch(()=>{$('inMsg').textContent='Fikk ikke kontakt. Sjekk nettet og prøv igjen.'});setTimeout(()=>$('inMail').focus(),30)}
+$('inBtn').onclick=()=>ME?$('moreBtn').click():openLogin();
+$('cInBtn').onclick=()=>openLogin();
+$('inX').onclick=closeOv;$('inOv').addEventListener('click',e=>{if(e.target.id==='inOv')closeOv()});
+let inMail='';
+$('inF1').onsubmit=async e=>{e.preventDefault();const m=$('inMsg'),btn=$('inSend'),mail=$('inMail').value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){m.textContent='Skriv inn en gyldig e-postadresse.';return}
+ btn.disabled=true;m.textContent='Sender …';
+ try{await sbLoad();const{error}=await SB.auth.signInWithOtp({email:mail,options:{emailRedirectTo:location.origin+'/'}});if(error)throw error;
+  inMail=mail;$('inF1').hidden=true;$('inF2').hidden=false;$('inSent').textContent='Vi har sendt en kode til '+mail+'. Skriv den inn her, eller trykk på lenken i e-posten. Sjekk søppelpost hvis den ikke kommer.';m.textContent='';$('inCode').value='';setTimeout(()=>$('inCode').focus(),30)}
+ catch(err){console.error(err);m.textContent=err&&(err.status===429||/rate|seconds/i.test(err.message||''))?'Du har bedt om mange koder. Vent litt og prøv igjen.':err&&err.code==='network'?'Fikk ikke kontakt. Sjekk nettet og prøv igjen.':'Kunne ikke sende e-post akkurat nå. Prøv igjen om litt.'}
+ finally{btn.disabled=false}};
+$('inF2').onsubmit=async e=>{e.preventDefault();const m=$('inMsg'),code=$('inCode').value.replace(/\D/g,'');
+ if(code.length<6){m.textContent='Koden har 6 siffer.';return}
+ m.textContent='Logger inn …';
+ try{const{error}=await SB.auth.verifyOtp({email:inMail,token:code,type:'email'});if(error)throw error;m.textContent='';closeOv()}
+ catch(err){console.error(err);m.textContent=err&&err.status===429?'For mange forsøk. Vent litt og prøv igjen.':'Koden stemmer ikke eller er utløpt. Prøv igjen, eller be om en ny kode.'}};
+$('inBack').onclick=()=>{$('inF1').hidden=false;$('inF2').hidden=true;$('inMsg').textContent='';$('inMail').focus()};
+$('cOutBtn').onclick=async()=>{const b=$('cOutBtn');b.disabled=true;inMode='out';
+ try{await flush()}catch(e){}
+ if(pending()&&!b.dataset.sure){b.dataset.sure='1';b.disabled=false;inMode='';b.textContent='Logg ut likevel';toast('Noe er ikke synkronisert ennå. Koble til nettet, eller trykk igjen for å logge ut likevel.');return}
+ try{await SB.auth.signOut({scope:'local'})}catch(e){}
+ wipeLocal();endCloud();inMode='';b.disabled=false;delete b.dataset.sure;b.textContent='Logg ut';closeOv();render();scrollTo(0,0);location.hash='hjem';toast('Du er logget ut. Dataene ligger trygt på kontoen.')};
+$('cDelBtn').onclick=async()=>{const b=$('cDelBtn'),m=$('cDelMsg');
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Trykk igjen for å slette';m.textContent='Kontoen og alt som er lagret på den, slettes for godt. Last ned en sikkerhetskopi først hvis du vil ta vare på noe.';return}
+ b.disabled=true;m.textContent='Sletter …';inMode='del';
+ try{const{error}=await SB.rpc('delete_me');if(error)throw error;
+  try{await SB.auth.signOut({scope:'local'})}catch(e){}
+  wipeLocal();endCloud();closeOv();render();scrollTo(0,0);location.hash='hjem';toast('Kontoen din og alt på den er slettet.')}
+ catch(e){console.error(e);m.textContent='Kunne ikke slette kontoen nå. Sjekk nettet og prøv igjen.'}
+ finally{inMode='';b.disabled=false;delete b.dataset.sure;b.textContent='Slett …'}};
+{const _mo2=$('moreBtn').onclick;$('moreBtn').onclick=()=>{_mo2();showAcct();const d=$('cDelBtn');delete d.dataset.sure;d.textContent='Slett …';$('cDelMsg').textContent=''}}
+{const _wh=webHome;webHome=function(){_wh();if(ME){$('bkNag').hidden=true}}}
+
+/* når appen åpnes igjen, eller hvert minutt: hent endringer fra andre enheter */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+addEventListener('online',()=>{later(300)});
+setInterval(()=>sync(),60000);
+addEventListener('pagehide',()=>{if(ME&&pending())flush()});
+
+/* oppstart: er du logget inn fra før, brukes kontoen med en gang */
+showAcct();
+if(LS.g(UK)&&LS.g(AUTH_KEY))store=cloud;
+if(LS.g(AUTH_KEY)||/[?&]code=/.test(location.search))
+ sbLoad().then(sb=>sb.auth.getSession()).then(r=>{const s=r&&r.data&&r.data.session;if(!s&&store===cloud)store=local}).catch(e=>{console.error(e);setSt('err')});
+else if(/[?&]error=/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);toast('Innloggingslenken virket ikke. Be om en ny kode.')}
 
 }
 </script>

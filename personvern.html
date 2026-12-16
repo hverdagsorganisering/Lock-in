@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personvern – Lock-in</title>
+<meta name="description" content="Hva Lock-in lagrer, hvor det lagres, og hvordan du sletter det.">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#07080a;--s1:#0e1013;--line:#22262c;--ink:#f2f3f5;--mut:#8b919a;--acc:#d7ff3a;--f:'Geist',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--f);-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
+a{color:var(--acc)}
+.back{display:inline-block;margin-bottom:28px;text-decoration:none;font-weight:500}
+h1{font-size:36px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:21px;margin:36px 0 8px;letter-spacing:-.01em}
+p,li{color:#d0d3d8}ul{padding-left:22px}li{margin:4px 0}
+.lead{color:var(--mut);margin:0 0 24px}
+.box{border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:16px 18px;margin:20px 0}
+.box p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Tilbake til Lock-in</a>
+<h1>Personvern</h1>
+<p class="lead">Sist endret 16. desember 2026</p>
+
+<div class="box"><p><b>Kort fortalt:</b> Lock-in har ingen sporing, ingen reklame og ingen analyseverktøy. Bruker du appen uten å logge inn, blir alt liggende i nettleseren din. Logger du inn, lagres dataene dine på kontoen din, og bare du har tilgang. Du kan slette alt selv, når som helst.</p></div>
+
+<h2>Hvem er ansvarlig</h2>
+<p>Lock-in (lockinn.no) er et lite, uavhengig prosjekt. Spørsmål om personvern sender du via <a href="https://github.com/hverdagsorganisering/Lock-in/issues/new" rel="noopener">tilbakemeldingssiden vår</a>.</p>
+
+<h2>Uten innlogging</h2>
+<p>Alt du legger inn – fag, økter, kort, notater, planer, karakterer, trening og bøker – lagres bare i nettleserens lokale lager på enheten din. Det sendes ikke til oss. Sletter du nettleserdataene, er det borte, så ta gjerne en sikkerhetskopi under ⋯.</p>
+
+<h2>Med innlogging</h2>
+<p>Logger du inn, lagrer vi dette for å kunne gi deg tjenesten (avtale, personvernforordningen art. 6 nr. 1 b):</p>
+<table>
+<tr><th>Hva</th><th>Hvorfor</th></tr>
+<tr><td>E-postadressen din</td><td>For å sende deg innloggingskoder og kjenne deg igjen</td></tr>
+<tr><td>Det du legger inn i appen, og innstillingene dine</td><td>Så du har det samme på alle enhetene dine</td></tr>
+<tr><td>Hvor mange AI-forespørsler du har brukt i dag</td><td>For den daglige grensen, så tjenesten kan være gratis</td></tr>
+<tr><td>Tidspunkt for innlogging</td><td>For sikkerhet og for å holde deg innlogget</td></tr>
+</table>
+<p>Dataene lagres hos <b>Supabase</b>, som drifter databasen vår på servere i EU. Hver bruker kan bare lese og endre sine egne data. Vi ser ikke på innholdet ditt, og vi selger eller deler det ikke med noen.</p>
+
+<h2>AI-funksjonene</h2>
+<p>Bare når du selv bruker en AI-funksjon (for eksempel assistenten på Hjem, «Lag kort» eller «Test meg»), sendes teksten eller bildet du ber om hjelp med, via vår server hos <b>Cloudflare</b>, til <b>Anthropic</b> (Claude), som lager svaret. Vi lagrer ikke det du sender eller svaret. Anthropic bruker det ikke til å trene modellene sine, men kan oppbevare det en kort periode for å hindre misbruk, etter sine egne vilkår.</p>
+<p>Ikke send sensitive opplysninger, som helseopplysninger eller personnummer, til AI-funksjonene.</p>
+
+<h2>Hvem som behandler data for oss</h2>
+<ul>
+<li><b>Supabase</b> – database og innlogging (EU)</li>
+<li><b>Anthropic</b> – AI-svar (USA)</li>
+<li><b>Cloudflare</b> – AI-serveren som sender forespørslene videre</li>
+<li><b>GitHub</b> – leverer selve nettsiden</li>
+<li><b>Resend</b> – sender innloggingskodene (EU)</li>
+</ul>
+<p>Noen av disse er amerikanske selskaper, så opplysninger kan bli behandlet utenfor EØS. Det skjer med de garantiene regelverket krever, som EUs standard personvernbestemmelser eller EU–US Data Privacy Framework.</p>
+
+<h2>Informasjonskapsler og lokal lagring</h2>
+<p>Vi bruker ingen informasjonskapsler for sporing eller reklame. Appen bruker nettleserens lokale lager til å lagre dataene dine og holde deg innlogget. Det er nødvendig for at appen skal virke.</p>
+
+<h2>Hvor lenge</h2>
+<p>Vi lagrer dataene så lenge du har en konto. Sletter du noe i appen, slettes det også fra kontoen. Sletter du kontoen, fjernes alt med en gang. Kopier i leverandørenes sikkerhetskopier forsvinner av seg selv innen kort tid.</p>
+
+<h2>Dine rettigheter</h2>
+<ul>
+<li><b>Se og ta med deg dataene:</b> ⋯ → Sikkerhetskopi → Last ned alt.</li>
+<li><b>Rette:</b> Endre det direkte i appen.</li>
+<li><b>Slette alt:</b> ⋯ → Konto → Slett kontoen min. Uten innlogging: ⋯ → Slett alle data.</li>
+<li><b>Spørsmål eller innsigelser:</b> Skriv via <a href="https://github.com/hverdagsorganisering/Lock-in/issues/new" rel="noopener">tilbakemeldingssiden vår</a>.</li>
+<li><b>Klage:</b> Du kan klage til <a href="https://www.datatilsynet.no/" rel="noopener">Datatilsynet</a>.</li>
+</ul>
+
+<h2>Barn og unge</h2>
+<p>Lock-in passer for elever og studenter. Er du under 13 år, må du ha lov av en foresatt før du logger inn.</p>
+
+<h2>Endringer</h2>
+<p>Endrer vi denne erklæringen, oppdaterer vi datoen øverst. Større endringer sier vi fra om i appen.</p>
+</main>
+</body>
+</html>
