@@ -1,6 +1,6 @@
 // Lock-in: virker uten nett. Siden hentes fra nettet når det går, ellers fra lageret.
-const C='lockin-v6';
-const FILES=['./','vendor/supabase.js','index.html','fonts.css','fonts/dm-sans-latin-wght-normal.woff2','fonts/dm-sans-latin-ext-wght-normal.woff2','icon.svg','icon-192.png','manifest.webmanifest'];
+const C='lockin-v7';
+const FILES=['./','vendor/supabase.js','index.html','fonts.css','fonts/geist-latin.woff2','fonts/geist-latin-ext.woff2','fonts/geist-mono-latin.woff2','fonts/geist-mono-latin-ext.woff2','icon.svg','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
