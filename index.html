@@ -539,6 +539,31 @@ a[href="#gruppe"],#v-gruppe,#acct,.mi:has(#appBtn),#appMsg{display:none!importan
 .bdg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.bdg span{font-size:13px;padding:6px 10px;border-radius:999px;border:1px dashed var(--line2);color:var(--mut)}.bdg span.got{border:1px solid transparent;background:var(--accS);color:var(--ink);font-weight:600}
 .up{color:#34e0b0}.dn{color:#ff7b8a}
 
+
+/* ===== forslag ===== */
+@font-face{font-family:'Bricolage';font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2')}
+:root{--m:var(--f);--h:'Bricolage',var(--f)}
+h1,h2,h3,.fh{font-family:var(--h);font-weight:700;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,64px)}
+.hero{background:var(--bg)!important;border-bottom:0!important}
+.hero::before{display:none!important}
+.logo::after{box-shadow:none}
+.rp{filter:none!important}
+.heat i.l4{box-shadow:none}
+.links a[aria-current=page]::after{box-shadow:none}
+.hiD{font:600 15px var(--f)!important;text-transform:none!important;letter-spacing:0!important;color:var(--mut)!important}
+#hiH{font-size:clamp(44px,7vw,72px)}
+.hisub{margin:8px 0 0;font-size:19px;color:var(--mut)}
+.hisub b{color:var(--acc);font-weight:600}
+#dayCard{border-color:var(--line2);background:linear-gradient(180deg,#121519,var(--s1))}
+#dayCard .dh h3{font-size:26px}
+.featw .fh{font-size:18px;color:var(--mut);font-weight:600}
+.feat{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:8px!important}
+.ft{grid-template-columns:28px minmax(0,1fr)!important;padding:12px 14px!important;border-radius:12px!important;align-items:center!important}
+.ft svg{grid-row:auto!important;width:28px!important;height:28px!important;padding:5px!important;border-radius:8px!important}
+.ft small{display:none!important}
+.ft em{grid-column:1/-1!important}
+.dlist .tm{font-weight:600}
 </style>
 </head>
 <body>
@@ -2193,7 +2218,7 @@ function renderDay(){
  const ex=Object.values(D.exams).filter(e=>e.date>=t&&daysTo(e.date)<=7).sort((p,q)=>p.date.localeCompare(q.date));
  for(const e of ex){const n=daysTo(e.date);rows.push({o:'z1',h:`<li class="${n<=2?'warn':'soon'}"><span class="tm">${n===0?'I dag':n===1?'I morgen':n+' d'}</span><div class="tx"><b>${esc(e.name||'Prøve')}</b><small>${esc([e.kind,e.sub?subName(e.sub):''].filter(Boolean).join(' · '))}</small></div><a class="go2" href="#ov">Øv →</a></li>`})}
  const due=Object.values(D.cards).filter(c=>c.due<=t).length;
- if(due)rows.push({o:'z2',h:`<li><span class="tm">Flashcards</span><div class="tx"><b>${due} flashcards å repetere</b><small>Tar noen minutter</small></div><a class="go2" href="#kort">Start →</a></li>`});
+ if(due)rows.push({o:'z2',h:`<li><span class="tm">Nå</span><div class="tx"><b>${due} flashcards å repetere</b><small>Tar noen minutter</small></div><a class="go2" href="#kort">Start →</a></li>`});
  rows.sort((p,q)=>p.o.localeCompare(q.o));
  const pct=goal?Math.min(100,Math.round(wk/goal*100)):0;
  $('dayBody').innerHTML=`<div class="dprog"><div class="r"><div><b>${td?td+' min studert i dag':'Ingen studietid i dag ennå'}</b><br><small>${goal?`Uka: ${hrs(wk)} av ${hrs(goal)} t`:`Uka: ${hrs(wk)} t`}</small></div><a class="primary" href="#timer" style="text-decoration:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px">${T.run?'Se økta':'Start fokusøkt'}</a></div>${goal?`<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Ukemål"><i style="width:${pct}%"></i></div>`:''}</div>`+
@@ -2297,6 +2322,14 @@ function renderProg(){const W=Object.values(D.train),t=new Date(),k0=ymd(addD(t,
 {const _rt=renderTrain;renderTrain=function(){_rt();try{renderProg()}catch(e){console.error(e)}}}
 try{renderProg()}catch(e){console.error(e)}
 $('trPer').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){trPer=+b.dataset.p;renderProg()}});
+
+{const h=$('hiH').closest('div');if(h&&!document.querySelector('.hisub')){const p=document.createElement('p');p.className='hisub';h.appendChild(p)}
+ const sub=()=>{const t=ymd(new Date()),n=Object.values(D.tasks).filter(x=>!x.done&&x.due===t).length,e=Object.values(D.exams).filter(x=>x.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  document.querySelector('.hisub').innerHTML=e&&daysTo(e.date)<=7?`<b>${esc(e.name)}</b> om ${daysTo(e.date)} dager. Hva skal du lese i dag?`:n?`Du har <b>${n} frist${n>1?'er':''}</b> i dag.`:'Hva skal du få gjort i dag?'};
+ const _r=renderDay;renderDay=function(){_r();try{sub()}catch(e){}};try{renderDay()}catch(e){}
+ const b=document.querySelector('#v-hjem .bot small');if(b)b.textContent='Skriv hva som helst – en frist, en økt, en bok. Lock-in legger det på riktig sted.';
+ const fh=document.querySelector('.featw .fh');if(fh)fh.textContent='Hopp til';}
+
 }
 </script>
 </body>
