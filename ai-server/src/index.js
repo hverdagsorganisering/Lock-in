@@ -9,6 +9,7 @@ const MAX_PROMPT = 120_000; // tegn
 const MAX_IMAGES = 3;
 const MAX_IMAGE_B64 = 5_000_000; // ca. 3,7 MB per bilde
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const MAX_PDF_B64 = 21_000_000; // ca. 15 MB PDF
 
 const SYSTEM =
   "Du er AI-assistenten i studieappen Lock-in, som hjelper elever og studenter med skole, trening og lesing. " +
@@ -54,7 +55,8 @@ export default {
     const images = Array.isArray(body.images) ? body.images : [];
     if (images.length > MAX_IMAGES) return reply({ error: "For mange bilder", code: "too_many_images" }, 413);
     for (const im of images) {
-      if (!im || !IMAGE_TYPES.includes(im.media_type) || typeof im.data !== "string" || im.data.length > MAX_IMAGE_B64)
+      const pdf = im?.media_type === "application/pdf";
+      if (!im || !(pdf || IMAGE_TYPES.includes(im.media_type)) || typeof im.data !== "string" || im.data.length > (pdf ? MAX_PDF_B64 : MAX_IMAGE_B64))
         return reply({ error: "Bildet kan ikke brukes", code: "bad_image" }, 400);
     }
 
@@ -100,7 +102,11 @@ export default {
           {
             role: "user",
             content: [
-              ...images.map((im) => ({ type: "image", source: { type: "base64", media_type: im.media_type, data: im.data } })),
+              ...images.map((im) =>
+                im.media_type === "application/pdf"
+                  ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: im.data } }
+                  : { type: "image", source: { type: "base64", media_type: im.media_type, data: im.data } }
+              ),
               { type: "text", text: prompt },
             ],
           },
@@ -119,6 +125,8 @@ export default {
       if (err instanceof Anthropic.RateLimitError) return reply({ error: "Travelt akkurat nå", code: "rate_limited" }, 429);
       if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError)
         return reply({ error: "AI-nøkkelen virker ikke", code: "not_configured" }, 503);
+      if (err instanceof Anthropic.BadRequestError && images.length)
+        return reply({ error: "Filen kunne ikke leses", code: "bad_image" }, 400);
       if (err instanceof Anthropic.APIConnectionError) return reply({ error: "Fikk ikke kontakt med Claude", code: "upstream" }, 502);
       if (err instanceof Anthropic.APIError) {
         if (err.status === 402 || err.type === "billing_error")

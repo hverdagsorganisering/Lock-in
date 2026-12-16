@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Personvern – Lock-in</title>
 <meta name="description" content="Hva Lock-in lagrer, hvor det lagres, og hvordan du sletter det.">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#f6f7fb">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#07080a;--s1:#0e1013;--line:#22262c;--ink:#f2f3f5;--mut:#8b919a;--acc:#d7ff3a;--f:'Geist',system-ui,sans-serif}
+:root{color-scheme:light;--bg:#f6f7fb;--s1:#fff;--line:#e3e6ef;--ink:#161a2e;--mut:#5f6781;--txt:#2e3450;--acc:#4b56d8;--f:'Plus Jakarta Sans Variable',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1016;--s1:#161922;--line:#272c39;--ink:#eef0f7;--mut:#9aa2b8;--txt:#cfd3e0;--acc:#8c95ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--f);-webkit-font-smoothing:antialiased}
 main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
@@ -18,7 +19,7 @@ a{color:var(--acc)}
 .back{display:inline-block;margin-bottom:28px;text-decoration:none;font-weight:500}
 h1{font-size:36px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
 h2{font-size:21px;margin:36px 0 8px;letter-spacing:-.01em}
-p,li{color:#d0d3d8}ul{padding-left:22px}li{margin:4px 0}
+p,li{color:var(--txt)}ul{padding-left:22px}li{margin:4px 0}
 .lead{color:var(--mut);margin:0 0 24px}
 .box{border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:16px 18px;margin:20px 0}
 .box p{margin:0}
