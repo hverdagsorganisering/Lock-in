@@ -648,6 +648,18 @@ body{background:var(--bg) linear-gradient(var(--rute) 1px,transparent 1px) 0 0/2
 .dotbtn:hover{transform:rotate(0)}
 .dotbtn .orb{background:var(--ink)!important;box-shadow:none!important;animation:none!important;width:12px;height:12px}
 .dothint{background:#fff!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important;box-shadow:none!important}
+
+/* Hopp til: tydelig klikkbare */
+.home .ft{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;column-gap:8px;cursor:pointer}
+.home .ft svg{display:block!important;width:22px!important;height:22px!important;padding:0!important;background:none!important;border-radius:0!important;stroke:var(--ink)!important;stroke-width:5!important;flex:none}
+.home .ft b{text-decoration:none}
+.home .ft b::after{transform:none!important;opacity:1!important;height:.2em!important;bottom:-.05em!important;transition:height .15s,bottom .15s!important}
+.home .ft:hover b::after,.home .ft:focus-visible b::after{height:.55em!important;bottom:.02em!important}
+.home .ft:focus-visible{outline:2px solid var(--ink)!important;outline-offset:4px;border-radius:6px!important}
+.home .ft em{flex-basis:100%;padding-left:30px}
+.home .ft:active b{transform:translateY(1px)}
+.home .ft svg{align-self:center!important;grid-row:auto!important}
+@media(max-width:600px){.home .feat{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 16px!important}}
 </style>
 </head>
 <body>
