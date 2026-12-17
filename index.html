@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lockinn – hold fokus på skole, trening og lesing</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lockinn","url":"https://lockinn.no/","inLanguage":"nb","applicationCategory":"EducationalApplication","operatingSystem":"Alle (nettleser)","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"description":"Gratis norsk studieapp for elever og studenter: Pomodoro og timeføring, flashcards, øvingsprøver, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste – med en AI-assistent som sorterer det du skriver."}</script>
-<meta name="description" content="Gratis studieapp: Pomodoro og timeføring, flashcards, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste. Ingen sporing og ingen reklame.">
+<title>Lockinn – lock in og hold fokus | gratis norsk studieapp</title>
+<script>var T0=document.title</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lockinn","alternateName":["Lock in","Lockinn.no"],"url":"https://lockinn.no/","inLanguage":"nb","applicationCategory":"EducationalApplication","operatingSystem":"Alle (nettleser)","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"description":"Gratis norsk studieapp for elever og studenter: Pomodoro og timeføring, flashcards, øvingsprøver, prøveplan og timeplan, notater, karaktersnitt, trening og leseliste – med en AI-assistent som sorterer det du skriver."}</script>
+<meta name="description" content="Lock in på skole, trening og lesing. Gratis norsk studieapp med Pomodoro, flashcards, prøveplan, karaktersnitt og treningslogg – uten reklame.">
 <meta name="theme-color" content="#f5f6f2">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lockinn.no/">
@@ -708,7 +709,7 @@ body{background:var(--bg) linear-gradient(var(--rute) 1px,transparent 1px) 0 0/2
  <div class="panel pad wk"><div class="ph"><div><h3>Uka di</h3><p class="n" id="wkSub"></p></div><button class="sm" id="wkAi" type="button">✦ Lag ukesoppsummering</button></div>
   <div class="wknums" id="wkNums"></div><div id="wkOut"></div></div>
 </section>
-<footer><p class="note" id="where2">Dataene dine lagres bare i denne nettleseren på denne enheten. Ta en sikkerhetskopi under ⋯ innimellom.</p><p class="kontakt"><a href="mailto:lockinn.info@gmail.com?subject=Lockinn">Kontakt</a><a href="personvern.html">Personvern</a></p></footer></main>
+<footer><p class="note" id="where2">Dataene dine lagres bare i denne nettleseren på denne enheten. Ta en sikkerhetskopi under ⋯ innimellom.</p><p class="kontakt"><a href="mailto:lockinn.info@gmail.com?subject=Lockinn">Kontakt</a><a href="guide/">Guider</a><a href="personvern.html">Personvern</a></p></footer></main>
 </div>
 <div class="view" id="v-timer">
 <header class="hero">
@@ -1176,7 +1177,7 @@ function finish(){
  if(T.phase==='work')logWork(T.cfg.w,'Pomodoro');
  beep();flash(T.phase==='work'?'Pause!':'Tilbake til jobb!');if(typeof deskNotify==='function')deskNotify(T.phase==='work'?`Fokusøkta er ferdig – ta ${T.count%4===3?'en lang':'en kort'} pause.`:'Pausen er over. Tilbake til jobb!');next();
 }
-let fl=null;function flash(m){clearInterval(fl);let i=0;fl=setInterval(()=>{document.title=i++%2?m:'Lockinn';if(i>12){clearInterval(fl);document.title='Lockinn'}},800)}
+let fl=null;function flash(m){clearInterval(fl);let i=0;fl=setInterval(()=>{document.title=i++%2?m:T0;if(i>12){clearInterval(fl);document.title=T0}},800)}
 function tick(){tick0();const mi=$('mini');if(T.run){mi.hidden=false;mi.textContent=$('clock').textContent+' · '+(T.mode==='free'?'Stoppeklokke':T.phase==='work'?'Fokus':'Pause')}else mi.hidden=true}
 function tick0(){
  const c=$('clock'),rp=$('rp'),ring=$('ring');
@@ -1215,7 +1216,7 @@ function renderTimer(){
  $('bSkip').textContent='Hopp over pausen';
  $('bCancel').style.display=T.run?'':'none';
  $('bCancel').textContent=pomo&&T.phase!=='work'?'Avslutt pause':'Forkast';
- if(!T.run)document.title='Lockinn';
+ if(!T.run)document.title=T0;
  tick();
 }
 function renderStats(){
