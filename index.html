@@ -675,6 +675,12 @@ body{background:var(--bg) linear-gradient(var(--rute) 1px,transparent 1px) 0 0/2
 #gFin2 .finp{margin-top:12px;padding:14px 18px;background:var(--s1);border:1px solid var(--line);border-radius:14px}#gFin2 .gt b{font-family:var(--hand);font-weight:400;font-size:24px}#gFin2 .ga{font-weight:600}#gFin2 .gt{display:flex;justify-content:space-between;align-items:baseline}
 .finl{list-style:none;margin:8px 0 0;padding:0}.finl li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .finl li span{flex:1}.finl li b{font-family:var(--hand);font-weight:400;font-size:22px;min-width:22px;text-align:center}
+
+/* poeng øverst på Snitt */
+.gpo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.gpo div{display:flex;flex-direction:column}.gpo span{font-size:12px;color:var(--mut)}.gpo b{font:600 18px var(--f)}
+.gpo .tot b{font-family:'Bricolage',var(--f);font-size:22px;color:var(--acct)}
+.gpol{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:.25em;text-underline-offset:-.05em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -1654,8 +1660,8 @@ function renderGrades(){
  if(!$('gDate').value)$('gDate').value=ymd(new Date());
  const st=gradeStats(),gl=goalG(),t=ymd(new Date());
  let adv='';if(st.avg!=null&&st.avg<gl){const lift=gl*st.n-st.avg*st.n,w=st.subs[st.subs.length-1];if(w)adv=`<div class="n2">For å nå ${num(gl)} må ${st.fin.length?'fagene du har nå':'fagsnittene'} til sammen opp ${num(lift)}. For eksempel: løft ${esc(subName(w.id))} fra ${num(w.avg)} til ${num(Math.min(g.max,w.avg+lift))}.</div>`}
- $('gBig').innerHTML=`<span>${st.fin.length?'Utgående snitt':'Snittet ditt nå'}</span><b>${st.avg==null?'–':num(st.avg)}</b><div class="gsub">${st.avg==null?'Legg inn den første karakteren under.':st.avg>=gl?`Over målet på ${num(gl)}. Sterkt.`:`${num(gl-st.avg)} under målet på ${num(gl)}.`}${sc==='uni'&&st.avg!=null?` Tilsvarer ${LET[Math.round(st.avg)]}.`:''}</div>${st.fin.length?`<div class="n2">${st.fin.length} avsluttede fag (snitt ${num(st.fa)})${st.subs.length?` + ${st.subs.length} fag du har nå (snitt ${num(st.cur)})`:''}. Hvert fag teller én gang, som på vitnemålet.</div>`:''}${adv}`;
- const best=st.subs[0],worst=st.subs[st.subs.length-1];renderFin(st);
+ $('gBig').innerHTML=`<span>${st.fin.length?'Utgående snitt':'Snittet ditt nå'}</span><b>${st.avg==null?'–':num(st.avg)}</b><div class="gsub">${st.avg==null?'Legg inn den første karakteren under.':st.avg>=gl?`Over målet på ${num(gl)}. Sterkt.`:`${num(gl-st.avg)} under målet på ${num(gl)}.`}${sc==='uni'&&st.avg!=null?` Tilsvarer ${LET[Math.round(st.avg)]}.`:''}</div>${st.fin.length?`<div class="n2">${st.fin.length} avsluttede fag (snitt ${num(st.fa)})${st.subs.length?` + ${st.subs.length} fag du har nå (snitt ${num(st.cur)})`:''}. Hvert fag teller én gang, som på vitnemålet.</div>`:''}<div id="gPoeng"></div>${adv}`;
+ const best=st.subs[0],worst=st.subs[st.subs.length-1];renderFin(st);try{gPoeng()}catch(e){}
  $('gStats').innerHTML=`<div class="stat"><span>Karakterer</span><b>${st.L.length-st.fin.length}</b><span>${st.subs.length} fag${st.fin.length?` + ${st.fin.length} avsluttet${st.fin.length===1?'':'de'}`:''}</span></div><div class="stat"><span>Beste fag</span><b>${best?num(best.avg):'–'}</b><span>${best?esc(subName(best.id)):'Ingen ennå'}</span></div><div class="stat"><span>Mest å hente</span><b>${worst&&st.subs.length>1?num(worst.avg):'–'}</b><span>${worst&&st.subs.length>1?esc(subName(worst.id)):'Trenger minst to fag'}</span></div>`;
  $('gSubs').innerHTML=st.subs.length?st.subs.map(s=>{const nd=need(s),nx=Object.values(D.exams).filter(e=>e.sub===s.id&&e.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
   return`<div class="panel gcard"><div class="gt">${chip(s.id)}<span class="ga">${num(s.avg)}</span></div>${spark(s.trend,s.goal)}<div class="n">${s.a.length} karakter${s.a.length===1?'':'er'}: ${s.a.map(x=>esc(gLabel(x.v,sc))).join(' · ')}</div><div class="need${nd.ok?' ok':''}">${esc(nd.txt)}${nx?`<br><span class="n">Neste: ${esc(nx.name)}, ${dlabel(nx.date)}</span>`:''}</div>${D.subs[s.id]?`<label>Mål i faget <input type="number" step="0.1" min="${g.min}" max="${g.max}" class="goal" data-gg="${esc(s.id)}" value="${s.goal}"></label>`:''}</div>`}).join(''):'<p class="empty">Ingen karakterer på denne skalaen ennå.</p>';
@@ -1668,6 +1674,7 @@ $('fGrade').onsubmit=e=>{e.preventDefault();if(!store)return;const fin=scale()==
  store.put('grades',o);$('gName').value='';toast(fin?`Lagret ${o.v} i ${o.name} (avsluttet fag)`:`Lagret ${gLabel(o.v)} i ${subName(o.sub)}`,()=>store.del('grades',o.id))};
 function gFinUi(){const vg=scale()==='vgs',f=vg&&$('gFin').value;$('gFin').closest('label').hidden=!vg;$('gSubL').hidden=!!f;$('gW').closest('label').hidden=!!f;$('gNameL').textContent=f?'Fag':'Prøve / vurdering';$('gName').placeholder=f?'f.eks. Norsk sidemål, skriftlig':'f.eks. Kapittelprøve 3';if(f)$('gName').setAttribute('list','gFagL');else $('gName').removeAttribute('list')}
 $('gFin').onchange=gFinUi;
+$('gBig').addEventListener('click',e=>{if(e.target.closest('[data-op]')){e.preventDefault();$('opSec').scrollIntoView({behavior:'smooth',block:'start'})}});
 function renderFin(st){let el=$('gFin2');if(!el){$('gSubs').closest('section').insertAdjacentHTML('afterend','<section id="gFin2"></section>');el=$('gFin2')}gFinUi();
  if(!st.fin.length){el.hidden=true;return}el.hidden=false;const lv=['vg1','vg2','vg3','std'],nm={vg1:'Vg1',vg2:'Vg2',vg3:'Vg3',std:'Uten trinn'};
  el.innerHTML=`<h2>Avsluttede fag</h2><p class="sub">Standpunkt- og eksamenskarakterer fra fag du er ferdig med. Hver karakter teller én gang i snittet, akkurat som på vitnemålet.</p>`+lv.filter(l=>st.fin.some(g=>g.fin===l)).map(l=>{const a=st.fin.filter(g=>g.fin===l).sort((x,y)=>(x.name||'').localeCompare(y.name||'','no'));return`<div class="panel finp"><div class="gt"><b>${nm[l]}</b><span class="ga">${num(a.reduce((s,g)=>s+g.v,0)/a.length)}</span></div><ul class="finl">${a.map(g=>`<li><span>${esc(g.name||'Fag')}</span><b>${g.v}</b><button class="x" data-gdel="${esc(g.id)}" aria-label="Slett karakter">×</button></li>`).join('')}</ul></div>`}).join('');}
@@ -2399,8 +2406,12 @@ $('opSp').addEventListener('change',e=>{const i=+e.target.dataset.sp,j=+e.target
 $('opYear').onchange=e=>{const o=opState();o.year=e.target.value;opSave(o)};
 $('opExtra').onchange=e=>{const o=opState();o.extra=e.target.value;opSave(o)};
 let opT=0;for(const[id,k]of[['opAvg','avg'],['opBorn','born']])$(id).addEventListener('input',e=>{const o=opState();o[k]=e.target.value.trim();T.op=o;stampT('op');renderOp();clearTimeout(opT);opT=setTimeout(()=>store&&store.timer(),800)});
+function gPoeng(){const el=$('gPoeng');if(!el)return;if(scale()!=='vgs'){el.innerHTML='';return}
+ const o=opState(),r=opCalc({...o,avg:o.avg||opAppAvg()||''});if(r.sk==null){el.innerHTML='';return}
+ const ext=r.age+r.ex;
+ el.innerHTML=`<div class="gpo"><div><span>Snitt × 10</span><b>${opF(r.avg*10)}</b></div><div><span>${r.nw?'Realfagspoeng':'Realfag og språk'}</span><b>+${opF(r.til)}</b></div>${ext?`<div><span>Alder og tillegg</span><b>+${opF(ext)}</b></div>`:''}<div class="tot"><span>${ext?'Konkurransepoeng':'Skolepoeng'}</span><b>${opF(ext?r.kp:r.sk)}</b></div></div><a class="gpol" href="#snitt" data-op="1">Endre tilleggspoeng ↓</a>`}
 function renderOp(){
- if(!$('opOut'))return;const o=opState(),app=opAppAvg(),r=opCalc({...o,avg:o.avg||app||''});
+ if(!$('opOut'))return;try{gPoeng()}catch(e){}const o=opState(),app=opAppAvg(),r=opCalc({...o,avg:o.avg||app||''});
  $('opSec').hidden=scale()!=='vgs';
  if(document.activeElement!==$('opAvg'))$('opAvg').value=o.avg;if(document.activeElement!==$('opBorn'))$('opBorn').value=o.born;
  $('opAvg').placeholder=app?String(app).replace('.',','):'f.eks. 4,85';$('opYear').value=o.year;$('opExtra').value=o.extra;
