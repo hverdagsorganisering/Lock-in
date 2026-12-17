@@ -1587,7 +1587,7 @@ function saveItems(el){const out=el.querySelector('.bout');
  out.innerHTML=`<div class="receipt"><p class="bsum">${esc(msgTxt)}.${fails.length?` Kunne ikke lagre: ${esc(fails.join(', '))}.`:''}</p>${views.length?`<div class="links2">${views.map(v=>{const k=Object.keys(PLACE).find(z=>PLACE[z][2]===v);return`<a href="#${v}">Gå til ${PLACE[k][3]} →</a>`}).join('')}</div>`:''}</div>`;
  toast(msgTxt,gone.length?()=>{gone.forEach(t=>store.put(t.k,t.o));toast(`Gjenopprettet ${gone.length} økt${gone.length===1?'':'er'}`)}:null)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=b.closest('.bot');if(!el)return;
- if(b.classList.contains('bgo'))runBot(el);else if(b.classList.contains('bfix')){const c=el.querySelector('.bcomm'),v=c?c.value.trim():'';if(!v){c&&c.focus();return}if(el.querySelector('.bmem')?.checked&&store){T.botMem=[...(T.botMem||[]),v.slice(0,300)].slice(-20);store.timer();toast('Assistentene husker dette fra nå av')}runBot(el,null,v)}else if(b.classList.contains('bsave'))saveItems(el);else if(b.classList.contains('bdrop')){el._items=[];el.querySelector('.bout').innerHTML=''}});
+ if(b.classList.contains('bgo'))runBot(el);else if(b.classList.contains('bfix')){const c=el.querySelector('.bcomm'),v=c?c.value.trim():'';if(!v){c&&c.focus();return}if(el.querySelector('.bmem')?.checked&&store){T.botMem=[...(T.botMem||[]),v.slice(0,300)].slice(-20);stampT('botMem');store.timer();toast('Assistentene husker dette fra nå av')}runBot(el,null,v)}else if(b.classList.contains('bsave'))saveItems(el);else if(b.classList.contains('bdrop')){el._items=[];el.querySelector('.bout').innerHTML=''}});
 mountBots();
 
 /* note helper */
@@ -1638,7 +1638,9 @@ const num=v=>(+v).toLocaleString('no',{minimumFractionDigits:1,maximumFractionDi
 const gLabel=(v,sc)=>(sc||scale())==='uni'?(LET[Math.round(v)]||'?'):String(v);
 function gradeStats(){const sc=scale(),L=Object.values(D.grades).filter(g=>(g.scale||'vgs')===sc),by={},fin=sc==='vgs'?L.filter(g=>g.fin):[];L.forEach(g=>{if(!(sc==='vgs'&&g.fin))(by[g.sub]=by[g.sub]||[]).push(g)});
  const subs=Object.entries(by).map(([id,a])=>{a.sort((x,y)=>(x.date||'').localeCompare(y.date||'')||(x.created||0)-(y.created||0));let W=0,S=0;const trend=a.map(g=>{const w=+g.w||1;W+=w;S+=g.v*w;return S/W});const sg=D.subs[id]&&D.subs[id].ggoal;return{id,a,W,S,avg:S/W,trend,goal:sg!=null?+sg:goalG()}}).sort((x,y)=>y.avg-x.avg);
- const n=subs.length+fin.length;return{L,subs,fin,n,avg:n?(subs.reduce((s,x)=>s+x.avg,0)+fin.reduce((s,g)=>s+g.v,0))/n:null}}
+ const cur=subs.length?subs.reduce((s,x)=>s+x.avg,0)/subs.length:null,n=subs.length+fin.length,all=fin.length?(subs.reduce((s,x)=>s+x.avg,0)+fin.reduce((s,g)=>s+g.v,0))/n:null;
+ const fa=fin.length?fin.reduce((s,g)=>s+g.v,0)/fin.length:null;
+ return{L,subs,fin,n,cur,fa,avg:all!=null?all:cur}}   // avg = utgående snitt: avsluttede fag + snittet i hvert fag du har nå
 function need(s){const g=G(),x=s.goal*(s.W+1)-s.S;
  if(x<=g.min)return{ok:true,txt:s.avg>=s.goal?`Målet på ${num(s.goal)} er nådd. Holder du nivået, er du trygg.`:`Du når målet uansett hva du får på neste prøve.`};
  if(x>g.max){if(g.max<=s.goal)return{txt:`Målet er høyere enn toppkarakter.`};const k=Math.ceil((s.goal*s.W-s.S)/(g.max-s.goal));return{txt:`Én prøve holder ikke: du trenger ${gLabel(g.max)} på ${k} prøver til for å nå ${num(s.goal)}.`}}
@@ -1651,13 +1653,13 @@ function renderGrades(){
  if(document.activeElement!==$('gGoal'))$('gGoal').value=goalG();$('gGoal').min=g.min;$('gGoal').max=g.max;
  if(!$('gDate').value)$('gDate').value=ymd(new Date());
  const st=gradeStats(),gl=goalG(),t=ymd(new Date());
- let adv='';if(st.avg!=null&&st.avg<gl){const lift=gl*st.n-st.avg*st.n,w=st.subs[st.subs.length-1];if(w)adv=`<div class="n2">For å nå ${num(gl)} må fagsnittene til sammen opp ${num(lift)}. For eksempel: løft ${esc(subName(w.id))} fra ${num(w.avg)} til ${num(Math.min(g.max,w.avg+lift))}.</div>`}
- $('gBig').innerHTML=`<span>Snittet ditt nå</span><b>${st.avg==null?'–':num(st.avg)}</b><div class="gsub">${st.avg==null?'Legg inn den første karakteren under.':st.avg>=gl?`Over målet på ${num(gl)}. Sterkt.`:`${num(gl-st.avg)} under målet på ${num(gl)}.`}${sc==='uni'&&st.avg!=null?` Tilsvarer ${LET[Math.round(st.avg)]}.`:''}</div>${adv}`;
+ let adv='';if(st.avg!=null&&st.avg<gl){const lift=gl*st.n-st.avg*st.n,w=st.subs[st.subs.length-1];if(w)adv=`<div class="n2">For å nå ${num(gl)} må ${st.fin.length?'fagene du har nå':'fagsnittene'} til sammen opp ${num(lift)}. For eksempel: løft ${esc(subName(w.id))} fra ${num(w.avg)} til ${num(Math.min(g.max,w.avg+lift))}.</div>`}
+ $('gBig').innerHTML=`<span>${st.fin.length?'Utgående snitt':'Snittet ditt nå'}</span><b>${st.avg==null?'–':num(st.avg)}</b><div class="gsub">${st.avg==null?'Legg inn den første karakteren under.':st.avg>=gl?`Over målet på ${num(gl)}. Sterkt.`:`${num(gl-st.avg)} under målet på ${num(gl)}.`}${sc==='uni'&&st.avg!=null?` Tilsvarer ${LET[Math.round(st.avg)]}.`:''}</div>${st.fin.length?`<div class="n2">${st.fin.length} avsluttede fag (snitt ${num(st.fa)})${st.subs.length?` + ${st.subs.length} fag du har nå (snitt ${num(st.cur)})`:''}. Hvert fag teller én gang, som på vitnemålet.</div>`:''}${adv}`;
  const best=st.subs[0],worst=st.subs[st.subs.length-1];renderFin(st);
- $('gStats').innerHTML=`<div class="stat"><span>Karakterer</span><b>${st.L.length}</b><span>${st.subs.length} fag${st.fin.length?` + ${st.fin.length} avsluttet${st.fin.length===1?'':'de'}`:''}</span></div><div class="stat"><span>Beste fag</span><b>${best?num(best.avg):'–'}</b><span>${best?esc(subName(best.id)):'Ingen ennå'}</span></div><div class="stat"><span>Mest å hente</span><b>${worst&&st.subs.length>1?num(worst.avg):'–'}</b><span>${worst&&st.subs.length>1?esc(subName(worst.id)):'Trenger minst to fag'}</span></div>`;
+ $('gStats').innerHTML=`<div class="stat"><span>Karakterer</span><b>${st.L.length-st.fin.length}</b><span>${st.subs.length} fag${st.fin.length?` + ${st.fin.length} avsluttet${st.fin.length===1?'':'de'}`:''}</span></div><div class="stat"><span>Beste fag</span><b>${best?num(best.avg):'–'}</b><span>${best?esc(subName(best.id)):'Ingen ennå'}</span></div><div class="stat"><span>Mest å hente</span><b>${worst&&st.subs.length>1?num(worst.avg):'–'}</b><span>${worst&&st.subs.length>1?esc(subName(worst.id)):'Trenger minst to fag'}</span></div>`;
  $('gSubs').innerHTML=st.subs.length?st.subs.map(s=>{const nd=need(s),nx=Object.values(D.exams).filter(e=>e.sub===s.id&&e.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
   return`<div class="panel gcard"><div class="gt">${chip(s.id)}<span class="ga">${num(s.avg)}</span></div>${spark(s.trend,s.goal)}<div class="n">${s.a.length} karakter${s.a.length===1?'':'er'}: ${s.a.map(x=>esc(gLabel(x.v,sc))).join(' · ')}</div><div class="need${nd.ok?' ok':''}">${esc(nd.txt)}${nx?`<br><span class="n">Neste: ${esc(nx.name)}, ${dlabel(nx.date)}</span>`:''}</div>${D.subs[s.id]?`<label>Mål i faget <input type="number" step="0.1" min="${g.min}" max="${g.max}" class="goal" data-gg="${esc(s.id)}" value="${s.goal}"></label>`:''}</div>`}).join(''):'<p class="empty">Ingen karakterer på denne skalaen ennå.</p>';
- const L=[...st.L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+ const L=st.L.filter(x=>!x.fin).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
  $('gList').innerHTML=L.map(x=>`<li><i class="dot" style="background:${esc(subCol(x.sub))};color:${esc(subCol(x.sub))}"></i><div class="m"><div class="t">${esc(x.name||'Karakter')}</div><div class="n">${x.fin?'Avsluttet fag'+(x.fin!=='std'?' · '+x.fin.replace('vg','Vg'):''):esc(subName(x.sub))}${x.date?' · '+dlabel(x.date):''}${(+x.w||1)!==1?' · vekt '+num(x.w):''}</div></div><span class="d" style="font:400 28px 'Instrument Serif',serif">${esc(gLabel(x.v,sc))}</span><button class="x" data-gdel="${esc(x.id)}" aria-label="Slett karakter">×</button></li>`).join('');
 }
 $('fGrade').onsubmit=e=>{e.preventDefault();if(!store)return;const fin=scale()==='vgs'?$('gFin').value:'';
@@ -1670,8 +1672,8 @@ function renderFin(st){let el=$('gFin2');if(!el){$('gSubs').closest('section').i
  if(!st.fin.length){el.hidden=true;return}el.hidden=false;const lv=['vg1','vg2','vg3','std'],nm={vg1:'Vg1',vg2:'Vg2',vg3:'Vg3',std:'Uten trinn'};
  el.innerHTML=`<h2>Avsluttede fag</h2><p class="sub">Standpunkt- og eksamenskarakterer fra fag du er ferdig med. Hver karakter teller én gang i snittet, akkurat som på vitnemålet.</p>`+lv.filter(l=>st.fin.some(g=>g.fin===l)).map(l=>{const a=st.fin.filter(g=>g.fin===l).sort((x,y)=>(x.name||'').localeCompare(y.name||'','no'));return`<div class="panel finp"><div class="gt"><b>${nm[l]}</b><span class="ga">${num(a.reduce((s,g)=>s+g.v,0)/a.length)}</span></div><ul class="finl">${a.map(g=>`<li><span>${esc(g.name||'Fag')}</span><b>${g.v}</b><button class="x" data-gdel="${esc(g.id)}" aria-label="Slett karakter">×</button></li>`).join('')}</ul></div>`}).join('');}
 $('v-snitt').addEventListener('click',e=>{const id=e.target.closest('#gFin2')&&e.target.dataset.gdel;if(id&&D.grades[id]){const o={...D.grades[id]};store.del('grades',id);toast('Karakter slettet',()=>store.put('grades',o))}});
-$('gScale').onchange=e=>{T.gscale=e.target.value;T.ggoal=null;store&&store.timer();render()};
-$('gGoal').onchange=e=>{const v=+e.target.value;if(v>=0){T.ggoal=v;store&&store.timer();render()}};
+$('gScale').onchange=e=>{T.gscale=e.target.value;T.ggoal=null;stampT('gscale');stampT('ggoal');store&&store.timer();render()};
+$('gGoal').onchange=e=>{const v=+e.target.value;if(v>=0){T.ggoal=v;stampT('ggoal');store&&store.timer();render()}};
 $('gSubs').addEventListener('change',e=>{const id=e.target.dataset.gg;if(id&&D.subs[id]){const v=+e.target.value;store.put('subs',{...D.subs[id],ggoal:isFinite(v)?v:null})}});
 $('gList').addEventListener('click',e=>{const id=e.target.dataset.gdel;if(id&&D.grades[id]){const o={...D.grades[id]};store.del('grades',id);toast('Karakter slettet',()=>store.put('grades',o))}});
 
@@ -2012,7 +2014,7 @@ $('logout').onclick=()=>{const loc=store===local;$('loAcc').hidden=loc;$('loLoc'
 $('loX').onclick=closeOv;$('loBk').onclick=()=>$('bkDl').click();
 $('loWipe').onclick=()=>{const b=$('loWipe');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Trykk igjen for å fjerne alt';$('loMsg').textContent='Dette fjerner alt Lockinn har lagret i denne nettleseren.';return}
  try{localStorage.removeItem(LK);localStorage.removeItem('lockin.dot')}catch(e){}for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}};closeOv();render();scrollTo(0,0);location.hash='hjem';toast('Alt er slettet fra denne nettleseren.')};
-$('memList').addEventListener('click',e=>{const i=e.target.dataset.mem;if(i==null||!store)return;T.botMem=(T.botMem||[]).filter((_,j)=>j!==+i);store.timer();renderMem()});
+$('memList').addEventListener('click',e=>{const i=e.target.dataset.mem;if(i==null||!store)return;T.botMem=(T.botMem||[]).filter((_,j)=>j!==+i);stampT('botMem');store.timer();renderMem()});
 function renderMem(){const L=T.botMem||[];$('memList').innerHTML=L.length?L.map((m,i)=>`<div class="memli"><span>${esc(m)}</span><button class="x" data-mem="${i}" aria-label="Glem dette">×</button></div>`).join(''):'<p class="n" style="margin:0 12px;font-size:14px">Ingenting ennå. Når du kommenterer en sortering, kan du krysse av for «Husk dette til neste gang».</p>'}
 $('moreBtn').onclick=()=>{$('mOv').hidden=false;renderApp();renderMem();setTimeout(()=>$('mX').focus(),10)};$('mX').onclick=closeOv;
 function backupJson(){const out={app:'Lockinn',version:1,exported:new Date().toISOString(),data:{},settings:{cfg:T.cfg,tgoal:T.tgoal,gscale:T.gscale,ggoal:T.ggoal}};for(const k in KINDS)out.data[KINDS[k]]=Object.values(D[k]);return JSON.stringify(out,null,1)}
@@ -2205,7 +2207,11 @@ async function pull(full,seen){
  if(cur&&(!CUR||Date.parse(cur)>Date.parse(CUR))){CUR=cur;LS.s(CK,cur)}
  const{data:st,error:e2}=await SB.from('state').select('data,synced_at').maybeSingle();if(e2)throw e2;
  if(st&&LS.g(SDK)!=='1'&&st.synced_at!==LS.g(SAK)){LS.s(SAK,st.synced_at);const v=st.data||{};
-  if(!T.run||!v.run||v.start!==T.start){T={...T,...v,cfg:{...T.cfg,...(v.cfg||{})}};changed=true}}
+  const la=T.at||{},ra=v.at||{},keep={},at={...ra};let back=false;   // innstillinger: den nyeste endringen vinner, uansett hvilken enhet som lagret sist
+  for(const k of['op','gscale','ggoal','botMem'])if((la[k]||0)>(ra[k]||0)){if(k in T)keep[k]=T[k];at[k]=la[k];back=true}
+  if(!T.run||!v.run||v.start!==T.start){T={...T,...v,cfg:{...T.cfg,...(v.cfg||{})},...keep,at};changed=true}
+  else if(back){Object.assign(T,keep);T.at=at}
+  if(back){LS.s(SDK,'1');later()}}
  if(changed){local.save();render()}
  return st}
 async function sync(){if(!ME||!SB||document.hidden)return;try{await flush();await pull(false);if(!syncErr)setSt('ok')}catch(e){console.error(e);setSt('err')}}
@@ -2298,7 +2304,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ME&&pen
 addEventListener('pageshow',e=>{if(e.persisted)sync()});addEventListener('focus',()=>sync());
 addEventListener('online',()=>{later(300)});
 setInterval(()=>sync(),60000);
-addEventListener('storage',e=>{if(e.key!==LK||!ME||!e.newValue)return;try{const j=JSON.parse(e.newValue);for(const k in KINDS)D[k]=j[k]||{};for(const q of Object.values(Q))if(D[q.kind]){if(q.deleted)delete D[q.kind][q.id];else D[q.kind][q.id]=q.data}render()}catch(x){}});
+
 addEventListener('pagehide',()=>{if(ME&&pending())flush()});
 
 /* oppstart: er du logget inn fra før, brukes kontoen med en gang */
@@ -2374,7 +2380,7 @@ const RF=[['S1','Matematikk S1',.5,1],['S2','Matematikk S2',.5,1],['R1','Matemat
 const OPX={fhs:[2,0],mil:[2,1],hu60:[2,0],hu30:[1,0],fs60:[2,0],fs30:[1,0]};
 const opF=n=>n==null?'–':String(Math.round(n*100)/100).replace('.',',');
 function opState(){const o=T.op||{};return{rf:Array.isArray(o.rf)?o.rf:[],sp:Array.isArray(o.sp)&&o.sp.length===2?o.sp:[[0,0,0],[0,0,0]],year:o.year||'2026',born:o.born||'',extra:o.extra||'',avg:o.avg||''}}
-function opAppAvg(){try{if(scale()!=='vgs')return null;const a=gradeStats().avg;return a==null?null:Math.round(a*100)/100}catch(e){return null}}
+function opAppAvg(){try{if(scale()!=='vgs')return null;const g=gradeStats(),a=g.avg;return a==null?null:Math.round(a*100)/100}catch(e){return null}}
 function opCalc(o){
  const nw=+o.year>=2028;let math=0,other=0;
  for(const[k,,v,m]of RF){if(!o.rf.includes(k)||(nw&&k==='NB'))continue;const x=nw?(k==='R2'||k==='FY2'?.5:.25):v;if(m)math+=x;else other+=x}
@@ -2384,14 +2390,15 @@ function opCalc(o){
  const sk=avg?avg*10+til:null,by=+o.born,Y=+o.year;
  const age=!nw&&by>1900?Math.max(0,Math.min(8,(Y-(by+20)+1)*2)):0,ex=o.extra&&OPX[o.extra]?OPX[o.extra][nw?1:0]:0;
  return{nw,rf,sp,til,avg,sk,age,ex,kp:sk==null?null:sk+age+ex,cap:nw?2:4,max:nw?63:74}}
-function opSave(o){T.op=o;store&&store.timer();renderOp()}
+function stampT(k){T.at={...(T.at||{}),[k]:Date.now()}}
+function opSave(o){T.op=o;stampT('op');store&&store.timer();renderOp()}
 $('opRf').innerHTML=RF.map(([k,n,v])=>`<label><input type="checkbox" value="${k}">${n} <em data-rfv="${k}">${opF(v)}</em></label>`).join('');
 $('opSp').innerHTML=[0,1].map(i=>`<div class="lng"><b>Språk ${i+1}</b>${['Nivå I','Nivå II','Nivå III'].map((n,j)=>`<label><input type="checkbox" data-sp="${i}" data-lv="${j}">${n} <em>${j===2?'1':'0,5'}</em></label>`).join('')}</div>`).join('')+'<p class="opnote">Bare språk tatt som programfag teller, ikke fellesfaget. Engelsk og skandinaviske språk gir ikke poeng. Maks 1,5 per språk.</p>';
 $('opRf').addEventListener('change',e=>{const o=opState(),k=e.target.value;o.rf=e.target.checked?[...new Set([...o.rf,k])]:o.rf.filter(x=>x!==k);opSave(o)});
 $('opSp').addEventListener('change',e=>{const i=+e.target.dataset.sp,j=+e.target.dataset.lv;if(isNaN(i))return;const o=opState();o.sp=o.sp.map(r=>[...r]);o.sp[i][j]=e.target.checked?1:0;opSave(o)});
 $('opYear').onchange=e=>{const o=opState();o.year=e.target.value;opSave(o)};
 $('opExtra').onchange=e=>{const o=opState();o.extra=e.target.value;opSave(o)};
-let opT=0;for(const[id,k]of[['opAvg','avg'],['opBorn','born']])$(id).addEventListener('input',e=>{const o=opState();o[k]=e.target.value.trim();T.op=o;renderOp();clearTimeout(opT);opT=setTimeout(()=>store&&store.timer(),800)});
+let opT=0;for(const[id,k]of[['opAvg','avg'],['opBorn','born']])$(id).addEventListener('input',e=>{const o=opState();o[k]=e.target.value.trim();T.op=o;stampT('op');renderOp();clearTimeout(opT);opT=setTimeout(()=>store&&store.timer(),800)});
 function renderOp(){
  if(!$('opOut'))return;const o=opState(),app=opAppAvg(),r=opCalc({...o,avg:o.avg||app||''});
  $('opSec').hidden=scale()!=='vgs';
