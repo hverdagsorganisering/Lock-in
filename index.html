@@ -670,6 +670,11 @@ body{background:var(--bg) linear-gradient(var(--rute) 1px,transparent 1px) 0 0/2
 .menu h4{color:var(--ink)!important;margin-top:18px!important}
 .home .feat{align-items:flex-start!important}
 .fc{box-shadow:0 1px 0 rgba(0,0,0,.03)!important}
+
+/* avsluttede fag */
+#gFin2 .finp{margin-top:12px;padding:14px 18px;background:var(--s1);border:1px solid var(--line);border-radius:14px}#gFin2 .gt b{font-family:var(--hand);font-weight:400;font-size:24px}#gFin2 .ga{font-weight:600}#gFin2 .gt{display:flex;justify-content:space-between;align-items:baseline}
+.finl{list-style:none;margin:8px 0 0;padding:0}.finl li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.finl li span{flex:1}.finl li b{font-family:var(--hand);font-weight:400;font-size:22px;min-width:22px;text-align:center}
 </style>
 </head>
 <body>
@@ -953,10 +958,11 @@ body{background:var(--bg) linear-gradient(var(--rute) 1px,transparent 1px) 0 0/2
 
 </div></header>
 <main class="wrap">
- <section><h2>Legg inn karakter</h2><p class="sub">Eller skriv det til assistenten på Hjem, f.eks. «fikk 5 på kjemiprøven i dag».</p>
+ <section><h2>Legg inn karakter</h2><p class="sub">Eller skriv det til assistenten på Hjem, f.eks. «fikk 5 på kjemiprøven i dag». Standpunktkarakterer fra Vg1 og Vg2 kan du lime inn eller ta bilde av der også.</p>
   <form class="grid" id="fGrade">
-   <label>Fag<select id="gSub"></select></label>
-   <label class="w2">Prøve / vurdering<input id="gName" maxlength="80" placeholder="f.eks. Kapittelprøve 3"></label>
+   <label>Type<select id="gFin"><option value="">Prøve / vurdering</option><option value="vg1">Vg1 – avsluttet</option><option value="vg2">Vg2 – avsluttet</option><option value="vg3">Vg3 – avsluttet</option></select></label>
+   <label id="gSubL">Fag<select id="gSub"></select></label>
+   <label class="w2"><span id="gNameL">Prøve / vurdering</span><input id="gName" maxlength="80" placeholder="f.eks. Kapittelprøve 3"></label><datalist id="gFagL"><option value="Norsk hovedmål, skriftlig"><option value="Norsk sidemål, skriftlig"><option value="Norsk muntlig"><option value="Engelsk"><option value="Matematikk 1T"><option value="Matematikk 1P"><option value="Naturfag"><option value="Samfunnskunnskap"><option value="Geografi"><option value="Kroppsøving"><option value="Historie"><option value="Religion og etikk"></datalist>
    <label>Karakter<select id="gVal"></select></label>
    <label>Vekt<input id="gW" type="number" min="0.1" max="10" step="0.1" value="1"></label>
    <label>Dato<input id="gDate" type="date"></label>
@@ -1495,7 +1501,7 @@ const TDESC={
  cards:'{"type":"cards","sub":string,"cards":[{"q":string,"a":string}]} – 3 til 15 gode repetisjonskort fra det faglige innholdet. Ett tydelig spørsmål per kort, korte presise svar.',
  task:'{"type":"task","title":string,"sub":string,"due":"YYYY-MM-DD" eller ""} – noe brukeren må gjøre.',
  exam:'{"type":"exam","name":string,"sub":string,"date":"YYYY-MM-DD","kind":"prøve"|"eksamen"|"innlevering"|"presentasjon","form":"skriftlig"|"muntlig"|"praktisk"|"digital"|"","topic":string} – en prøve, innlevering eller eksamen med dato. Ta med alle du finner. form: hvordan den gjennomføres, tom hvis det ikke står. topic: kort hva den handler om (tema, kapitler, pensum, hjelpemidler) med ordene fra planen, tom hvis det ikke står. name: kort og tydelig, f.eks. «Kapittelprøve 3» eller «Fagartikkel».',
- grade:'{"type":"grade","sub":string,"name":string,"grade":tall 1–6 eller bokstav A–F,"weight":number,"date":"YYYY-MM-DD"} – en karakter brukeren har fått. weight er 1 hvis ikke noe annet står.',
+ grade:'{"type":"grade","sub":string,"name":string,"grade":tall 1–6 eller bokstav A–F,"weight":number,"date":"YYYY-MM-DD","final":boolean,"level":"vg1"|"vg2"|"vg3"|""} – en karakter brukeren har fått. weight er 1 hvis ikke noe annet står. final er true for standpunktkarakterer og eksamenskarakterer i fag som er avsluttet (f.eks. fra Vg1 og Vg2, et kompetansebevis eller vitnemål). Da er name fagnavnet slik det står (f.eks. «Naturfag», «Engelsk», «Norsk sidemål, skriftlig eksamen»), sub er "", level er trinnet (vg1, vg2 eller vg3, "" hvis det ikke står) og date er "" hvis den ikke står. Ta med alle slike karakterer du finner, én oppføring per karakter. Norsk har tre egne karakterer som skal være tre oppføringer: «Norsk hovedmål, skriftlig», «Norsk sidemål, skriftlig» og «Norsk muntlig» (bruk disse navnene). Står det både standpunkt og eksamen i samme fag, er det to oppføringer, f.eks. «Engelsk» og «Engelsk, skriftlig eksamen». Vanlige prøvekarakterer har final false og level "".',
  sched:'{"type":"sched","title":string,"sub":string,"day":0–6 der 0 er mandag og 6 er søndag,"start":"HH:MM","end":"HH:MM" eller "","kind":"lec"|"sem"|"lab"|"tr"|"oth","place":string} – en fast ukentlig time, f.eks. forelesning, seminar, lab eller fast trening. Ta med alle du finner. title: kort, f.eks. «Forelesning – fysiologi». lec forelesning, sem seminar/gruppetime, tr trening.',
  delete:'{"type":"delete","kind":"study"|"workout","id":string} – sletter en studieøkt eller treningsøkt som brukeren tydelig ber deg slette eller fjerne (f.eks. «slett løpeturen i går», «fjern den feilregistrerte økta i kjemi»). Bruk BARE id-er fra listen «Eksisterende økter» under. Er det uklart hvilken økt brukeren mener, lag ingen delete, og forklar i summary hva som var uklart. Lag aldri delete uten at brukeren ber om det.',
  study:'{"type":"study","sub":string,"date":"YYYY-MM-DD","min":number} – tid brukeren sier de har studert.',
@@ -1520,7 +1526,7 @@ ${text.slice(0,60000)}
 function sessCtx(){const S=Object.values(D.sess).map(s=>({s,d:s.date,c:s.created||0,l:`${s.id} | study | ${s.date} (${WDN[parse(s.date).getDay()]}) | ${subName(s.sub)}, ${s.min} min${s.src?', '+s.src:''}${s.note?', '+s.note.slice(0,60):''}`})),W=Object.values(D.train).map(x=>({d:x.date,c:x.created||0,l:`${x.id} | workout | ${x.date} (${WDN[parse(x.date).getDay()]}) | ${tname(x.type)}, ${x.min} min${+x.km?', '+x.km+' km':''}${x.note?', '+String(x.note).slice(0,60):''}`}));
  return[...S,...W].sort((a,b)=>b.d.localeCompare(a.d)||b.c-a.c).slice(0,80).map(x=>'- '+x.l).join('\n')||'(ingen)'}
 const delTarget=x=>{const k=x.kind==='workout'?'train':'sess',o=D[k][x.id];return o?{k,o}:null};
-const itemTitle=x=>({note:x.title||'Notat',cards:`${(x.cards||[]).length} kort${x.sub?' i '+x.sub:''}`,task:x.title,exam:x.name,study:`${fmt(+x.min||0)}${x.sub?' – '+x.sub:''}`,workout:`${tname(x.kind)} · ${x.kind==='str'&&!(+x.min>0)?'ca. '+fmt(estStr(x.note))+' (anslått)':(x.est?'ca. ':'')+fmt(+x.min||0)+(x.est?' (anslått)':'')}${+x.km?' · '+kmf(x.km)+' km':''}`,lib:x.title,grade:`${x.name||'Karakter'}: ${x.grade}`,sched:x.title,delete:(()=>{const t=delTarget(x);if(!t)return'Fant ikke økta';return t.k==='sess'?`Studieøkt: ${subName(t.o.sub)} · ${fmt(t.o.min)}`:`Treningsøkt: ${tname(t.o.type)} · ${fmt(+t.o.min||0)}`})()}[x.type]||'');
+const itemTitle=x=>({note:x.title||'Notat',cards:`${(x.cards||[]).length} kort${x.sub?' i '+x.sub:''}`,task:x.title,exam:x.name,study:`${fmt(+x.min||0)}${x.sub?' – '+x.sub:''}`,workout:`${tname(x.kind)} · ${x.kind==='str'&&!(+x.min>0)?'ca. '+fmt(estStr(x.note))+' (anslått)':(x.est?'ca. ':'')+fmt(+x.min||0)+(x.est?' (anslått)':'')}${+x.km?' · '+kmf(x.km)+' km':''}`,lib:x.title,grade:`${x.name||'Karakter'}: ${x.grade}${x.final===true||x.final==='true'?' · avsluttet fag'+(x.level?' '+String(x.level).toUpperCase().replace('VG','Vg'):''):''}`,sched:x.title,delete:(()=>{const t=delTarget(x);if(!t)return'Fant ikke økta';return t.k==='sess'?`Studieøkt: ${subName(t.o.sub)} · ${fmt(t.o.min)}`:`Treningsøkt: ${tname(t.o.type)} · ${fmt(+t.o.min||0)}`})()}[x.type]||'');
 const itemDetail=x=>({note:x.sub||'',cards:'',task:[x.sub,x.due?'frist '+x.due:''].filter(Boolean).join(' · '),exam:[x.sub,x.date,x.form,x.topic].filter(Boolean).join(' · '),study:x.date||'',workout:[x.date,INT[x.int]||'',x.note].filter(Boolean).join(' · '),lib:[x.by,LKm[x.kind],LSm[x.status]].filter(Boolean).join(' · '),grade:[x.sub,x.date].filter(Boolean).join(' · '),delete:(()=>{const t=delTarget(x);return t?dlabel(t.o.date)+' – blir slettet':''})(),sched:[WDF[+x.day]||'',[x.start,x.end].filter(Boolean).join('–'),x.place,x.sub].filter(Boolean).join(' · ')}[x.type]||'');
 const itemMore=x=>x.type==='note'?x.body:x.type==='cards'?(x.cards||[]).map(c=>`Sp: ${c.q}\nSv: ${c.a}`).join('\n\n'):x.type==='lib'?x.note:'';
 function mountBots(){document.querySelectorAll('.bot').forEach(el=>{el.innerHTML=`<div class="bh"><span class="orb" aria-hidden="true"></span><div><b>${esc(el.dataset.title)}</b><small>${esc(el.dataset.desc)}</small></div></div><textarea aria-label="${esc(el.dataset.title)}" placeholder="${esc(el.dataset.ph)}"></textarea>${el.dataset.file?'<label class="fileb">Legg ved PDF, bilde eller tekstfil <input type="file" accept="application/pdf,.pdf,image/*,.txt,.csv,.md,text/plain"></label>':''}<div class="brow"><button class="go bgo">${esc(el.dataset.btn||'Tolk')}</button><button class="ghost bstop" hidden>Stopp</button><span class="bmsg" role="status"></span></div><div class="bout"></div>`})}
@@ -1565,7 +1571,8 @@ function saveOne(x,i,now){const id=uid()+i,t=ymd(new Date()),dt=s=>/^\d{4}-\d{2}
  if(x.type==='delete'){const t=delTarget(x);if(!t)return 0;DELETED.push(t);store.del(t.k,t.o.id);return 1}
  if(x.type==='sched'){const st=hm(x.start);if(!st)return 0;const d=Math.round(+x.day);store.put('sched',{id,title:S(x.title||'Time').slice(0,80),sub:subIdFor(x.sub),day:d>=0&&d<=6?d:0,start:st,end:hm(x.end),kind:SK[x.kind]?x.kind:'lec',place:S(x.place).slice(0,60),created:now+i});return 1}
  if(x.type==='grade'){const g=S(x.grade).trim().toUpperCase();let v,sc;if(/^[A-F]$/.test(g)){sc='uni';v=LET.indexOf(g)}else{v=Math.round(parseFloat(g.replace(',','.')));sc=scale();const r=GS[sc];if(!isFinite(v))return 0;v=Math.min(r.max,Math.max(r.min,v))}
-  store.put('grades',{id,sub:subIdFor(x.sub),name:S(x.name).slice(0,80),v,w:Math.max(.1,+x.weight||1),date:dt(x.date),scale:sc,created:now+i});return 1}
+  const fin=x.final===true||x.final==='true';if(fin&&sc!=='vgs')return 0;
+  store.put('grades',fin?{id,sub:'',name:S(x.name||'Avsluttet fag').slice(0,80),v,w:1,date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:'',scale:'vgs',fin:['vg1','vg2','vg3'].includes(x.level)?x.level:'std',created:now+i}:{id,sub:subIdFor(x.sub),name:S(x.name).slice(0,80),v,w:Math.max(.1,+x.weight||1),date:dt(x.date),scale:sc,created:now+i});return 1}
  return 0}
 function saveItems(el){const out=el.querySelector('.bout');
  if(!store){toast('Lagringen er ikke klar ennå – vent et øyeblikk og prøv igjen');return}
@@ -1629,9 +1636,9 @@ const GS={vgs:{min:1,max:6,opts:[6,5,4,3,2,1].map(v=>[v,String(v)])},uni:{min:0,
 const scale=()=>T.gscale==='uni'?'uni':'vgs',G=()=>GS[scale()],goalG=()=>T.ggoal!=null?+T.ggoal:(scale()==='vgs'?5:4);
 const num=v=>(+v).toLocaleString('no',{minimumFractionDigits:1,maximumFractionDigits:2});
 const gLabel=(v,sc)=>(sc||scale())==='uni'?(LET[Math.round(v)]||'?'):String(v);
-function gradeStats(){const sc=scale(),L=Object.values(D.grades).filter(g=>(g.scale||'vgs')===sc),by={};L.forEach(g=>(by[g.sub]=by[g.sub]||[]).push(g));
+function gradeStats(){const sc=scale(),L=Object.values(D.grades).filter(g=>(g.scale||'vgs')===sc),by={},fin=sc==='vgs'?L.filter(g=>g.fin):[];L.forEach(g=>{if(!(sc==='vgs'&&g.fin))(by[g.sub]=by[g.sub]||[]).push(g)});
  const subs=Object.entries(by).map(([id,a])=>{a.sort((x,y)=>(x.date||'').localeCompare(y.date||'')||(x.created||0)-(y.created||0));let W=0,S=0;const trend=a.map(g=>{const w=+g.w||1;W+=w;S+=g.v*w;return S/W});const sg=D.subs[id]&&D.subs[id].ggoal;return{id,a,W,S,avg:S/W,trend,goal:sg!=null?+sg:goalG()}}).sort((x,y)=>y.avg-x.avg);
- return{L,subs,avg:subs.length?subs.reduce((s,x)=>s+x.avg,0)/subs.length:null}}
+ const n=subs.length+fin.length;return{L,subs,fin,n,avg:n?(subs.reduce((s,x)=>s+x.avg,0)+fin.reduce((s,g)=>s+g.v,0))/n:null}}
 function need(s){const g=G(),x=s.goal*(s.W+1)-s.S;
  if(x<=g.min)return{ok:true,txt:s.avg>=s.goal?`Målet på ${num(s.goal)} er nådd. Holder du nivået, er du trygg.`:`Du når målet uansett hva du får på neste prøve.`};
  if(x>g.max){if(g.max<=s.goal)return{txt:`Målet er høyere enn toppkarakter.`};const k=Math.ceil((s.goal*s.W-s.S)/(g.max-s.goal));return{txt:`Én prøve holder ikke: du trenger ${gLabel(g.max)} på ${k} prøver til for å nå ${num(s.goal)}.`}}
@@ -1644,17 +1651,25 @@ function renderGrades(){
  if(document.activeElement!==$('gGoal'))$('gGoal').value=goalG();$('gGoal').min=g.min;$('gGoal').max=g.max;
  if(!$('gDate').value)$('gDate').value=ymd(new Date());
  const st=gradeStats(),gl=goalG(),t=ymd(new Date());
- let adv='';if(st.avg!=null&&st.avg<gl){const lift=gl*st.subs.length-st.subs.reduce((s,x)=>s+x.avg,0),w=st.subs[st.subs.length-1];adv=`<div class="n2">For å nå ${num(gl)} må fagsnittene til sammen opp ${num(lift)}. For eksempel: løft ${esc(subName(w.id))} fra ${num(w.avg)} til ${num(Math.min(g.max,w.avg+lift))}.</div>`}
+ let adv='';if(st.avg!=null&&st.avg<gl){const lift=gl*st.n-st.avg*st.n,w=st.subs[st.subs.length-1];if(w)adv=`<div class="n2">For å nå ${num(gl)} må fagsnittene til sammen opp ${num(lift)}. For eksempel: løft ${esc(subName(w.id))} fra ${num(w.avg)} til ${num(Math.min(g.max,w.avg+lift))}.</div>`}
  $('gBig').innerHTML=`<span>Snittet ditt nå</span><b>${st.avg==null?'–':num(st.avg)}</b><div class="gsub">${st.avg==null?'Legg inn den første karakteren under.':st.avg>=gl?`Over målet på ${num(gl)}. Sterkt.`:`${num(gl-st.avg)} under målet på ${num(gl)}.`}${sc==='uni'&&st.avg!=null?` Tilsvarer ${LET[Math.round(st.avg)]}.`:''}</div>${adv}`;
- const best=st.subs[0],worst=st.subs[st.subs.length-1];
- $('gStats').innerHTML=`<div class="stat"><span>Karakterer</span><b>${st.L.length}</b><span>${st.subs.length} fag</span></div><div class="stat"><span>Beste fag</span><b>${best?num(best.avg):'–'}</b><span>${best?esc(subName(best.id)):'Ingen ennå'}</span></div><div class="stat"><span>Mest å hente</span><b>${worst&&st.subs.length>1?num(worst.avg):'–'}</b><span>${worst&&st.subs.length>1?esc(subName(worst.id)):'Trenger minst to fag'}</span></div>`;
+ const best=st.subs[0],worst=st.subs[st.subs.length-1];renderFin(st);
+ $('gStats').innerHTML=`<div class="stat"><span>Karakterer</span><b>${st.L.length}</b><span>${st.subs.length} fag${st.fin.length?` + ${st.fin.length} avsluttet${st.fin.length===1?'':'de'}`:''}</span></div><div class="stat"><span>Beste fag</span><b>${best?num(best.avg):'–'}</b><span>${best?esc(subName(best.id)):'Ingen ennå'}</span></div><div class="stat"><span>Mest å hente</span><b>${worst&&st.subs.length>1?num(worst.avg):'–'}</b><span>${worst&&st.subs.length>1?esc(subName(worst.id)):'Trenger minst to fag'}</span></div>`;
  $('gSubs').innerHTML=st.subs.length?st.subs.map(s=>{const nd=need(s),nx=Object.values(D.exams).filter(e=>e.sub===s.id&&e.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
   return`<div class="panel gcard"><div class="gt">${chip(s.id)}<span class="ga">${num(s.avg)}</span></div>${spark(s.trend,s.goal)}<div class="n">${s.a.length} karakter${s.a.length===1?'':'er'}: ${s.a.map(x=>esc(gLabel(x.v,sc))).join(' · ')}</div><div class="need${nd.ok?' ok':''}">${esc(nd.txt)}${nx?`<br><span class="n">Neste: ${esc(nx.name)}, ${dlabel(nx.date)}</span>`:''}</div>${D.subs[s.id]?`<label>Mål i faget <input type="number" step="0.1" min="${g.min}" max="${g.max}" class="goal" data-gg="${esc(s.id)}" value="${s.goal}"></label>`:''}</div>`}).join(''):'<p class="empty">Ingen karakterer på denne skalaen ennå.</p>';
  const L=[...st.L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
- $('gList').innerHTML=L.map(x=>`<li><i class="dot" style="background:${esc(subCol(x.sub))};color:${esc(subCol(x.sub))}"></i><div class="m"><div class="t">${esc(x.name||'Karakter')}</div><div class="n">${esc(subName(x.sub))} · ${x.date?dlabel(x.date):''}${(+x.w||1)!==1?' · vekt '+num(x.w):''}</div></div><span class="d" style="font:400 28px 'Instrument Serif',serif">${esc(gLabel(x.v,sc))}</span><button class="x" data-gdel="${esc(x.id)}" aria-label="Slett karakter">×</button></li>`).join('');
+ $('gList').innerHTML=L.map(x=>`<li><i class="dot" style="background:${esc(subCol(x.sub))};color:${esc(subCol(x.sub))}"></i><div class="m"><div class="t">${esc(x.name||'Karakter')}</div><div class="n">${x.fin?'Avsluttet fag'+(x.fin!=='std'?' · '+x.fin.replace('vg','Vg'):''):esc(subName(x.sub))}${x.date?' · '+dlabel(x.date):''}${(+x.w||1)!==1?' · vekt '+num(x.w):''}</div></div><span class="d" style="font:400 28px 'Instrument Serif',serif">${esc(gLabel(x.v,sc))}</span><button class="x" data-gdel="${esc(x.id)}" aria-label="Slett karakter">×</button></li>`).join('');
 }
-$('fGrade').onsubmit=e=>{e.preventDefault();if(!store)return;const o={id:uid(),sub:$('gSub').value,name:$('gName').value.trim(),v:+$('gVal').value,w:Math.max(.1,+$('gW').value||1),date:$('gDate').value||ymd(new Date()),scale:scale(),created:Date.now()};
- store.put('grades',o);$('gName').value='';toast(`Lagret ${gLabel(o.v)} i ${subName(o.sub)}`,()=>store.del('grades',o.id))};
+$('fGrade').onsubmit=e=>{e.preventDefault();if(!store)return;const fin=scale()==='vgs'?$('gFin').value:'';
+ if(fin&&!$('gName').value.trim()){$('gName').focus();toast('Skriv hvilket fag det er');return}
+ const o=fin?{id:uid(),sub:'',name:$('gName').value.trim(),v:+$('gVal').value,w:1,date:$('gDate').value||'',scale:'vgs',fin,created:Date.now()}:{id:uid(),sub:$('gSub').value,name:$('gName').value.trim(),v:+$('gVal').value,w:Math.max(.1,+$('gW').value||1),date:$('gDate').value||ymd(new Date()),scale:scale(),created:Date.now()};
+ store.put('grades',o);$('gName').value='';toast(fin?`Lagret ${o.v} i ${o.name} (avsluttet fag)`:`Lagret ${gLabel(o.v)} i ${subName(o.sub)}`,()=>store.del('grades',o.id))};
+function gFinUi(){const vg=scale()==='vgs',f=vg&&$('gFin').value;$('gFin').closest('label').hidden=!vg;$('gSubL').hidden=!!f;$('gW').closest('label').hidden=!!f;$('gNameL').textContent=f?'Fag':'Prøve / vurdering';$('gName').placeholder=f?'f.eks. Norsk sidemål, skriftlig':'f.eks. Kapittelprøve 3';if(f)$('gName').setAttribute('list','gFagL');else $('gName').removeAttribute('list')}
+$('gFin').onchange=gFinUi;
+function renderFin(st){let el=$('gFin2');if(!el){$('gSubs').closest('section').insertAdjacentHTML('afterend','<section id="gFin2"></section>');el=$('gFin2')}gFinUi();
+ if(!st.fin.length){el.hidden=true;return}el.hidden=false;const lv=['vg1','vg2','vg3','std'],nm={vg1:'Vg1',vg2:'Vg2',vg3:'Vg3',std:'Uten trinn'};
+ el.innerHTML=`<h2>Avsluttede fag</h2><p class="sub">Standpunkt- og eksamenskarakterer fra fag du er ferdig med. Hver karakter teller én gang i snittet, akkurat som på vitnemålet.</p>`+lv.filter(l=>st.fin.some(g=>g.fin===l)).map(l=>{const a=st.fin.filter(g=>g.fin===l).sort((x,y)=>(x.name||'').localeCompare(y.name||'','no'));return`<div class="panel finp"><div class="gt"><b>${nm[l]}</b><span class="ga">${num(a.reduce((s,g)=>s+g.v,0)/a.length)}</span></div><ul class="finl">${a.map(g=>`<li><span>${esc(g.name||'Fag')}</span><b>${g.v}</b><button class="x" data-gdel="${esc(g.id)}" aria-label="Slett karakter">×</button></li>`).join('')}</ul></div>`}).join('');}
+$('v-snitt').addEventListener('click',e=>{const id=e.target.closest('#gFin2')&&e.target.dataset.gdel;if(id&&D.grades[id]){const o={...D.grades[id]};store.del('grades',id);toast('Karakter slettet',()=>store.put('grades',o))}});
 $('gScale').onchange=e=>{T.gscale=e.target.value;T.ggoal=null;store&&store.timer();render()};
 $('gGoal').onchange=e=>{const v=+e.target.value;if(v>=0){T.ggoal=v;store&&store.timer();render()}};
 $('gSubs').addEventListener('change',e=>{const id=e.target.dataset.gg;if(id&&D.subs[id]){const v=+e.target.value;store.put('subs',{...D.subs[id],ggoal:isFinite(v)?v:null})}});
@@ -2134,6 +2149,7 @@ const SB_URL='https://fnvifywjsclyniuikims.supabase.co',SB_KEY='sb_publishable_9
 const QK='lockin.q',CK='lockin.cur',UK='lockin.uid',SDK='lockin.stDirty',SAK='lockin.stAt',SEP='\u0001';
 let SB=null,sbP=null,ME=null,busy=false,fT=0,syncErr=false,inMode='';
 let Q={};try{Q=JSON.parse(LS.g(QK)||'{}')||{}}catch(e){Q={}}
+let CUR=LS.g(CK)||'';   // hver fane har sin egen markør, så en fane som har ligget i bakgrunnen ikke hopper over noe
 const saveQ=()=>LS.s(QK,JSON.stringify(Q));
 const pending=()=>Object.keys(Q).length>0||LS.g(SDK)==='1';
 function sbLoad(){
@@ -2176,7 +2192,7 @@ async function flush(){
  if(!failed){setSt('ok');if(pending())later()}}
 async function pull(full,seen){
  if(!ME||!SB)return;
- let cur=full?'':(LS.g(CK)||''),first=true,changed=false;
+ let cur=full?'':CUR,first=true,changed=false;
  for(;;){
   let q=SB.from('items').select('kind,id,data,deleted,synced_at').order('synced_at').limit(1000);
   if(cur)q=q.gt('synced_at',first?new Date(Date.parse(cur)-5000).toISOString():cur);
@@ -2186,7 +2202,7 @@ async function pull(full,seen){
    if(r.deleted){if(D[k][r.id]){delete D[k][r.id];changed=true}}else{D[k][r.id]={...(r.data||{}),id:r.id};changed=true}}
   if(data.length)cur=data[data.length-1].synced_at;
   if(data.length<1000)break}
- if(cur&&(!LS.g(CK)||Date.parse(cur)>Date.parse(LS.g(CK))))LS.s(CK,cur);
+ if(cur&&(!CUR||Date.parse(cur)>Date.parse(CUR))){CUR=cur;LS.s(CK,cur)}
  const{data:st,error:e2}=await SB.from('state').select('data,synced_at').maybeSingle();if(e2)throw e2;
  if(st&&LS.g(SDK)!=='1'&&st.synced_at!==LS.g(SAK)){LS.s(SAK,st.synced_at);const v=st.data||{};
   if(!T.run||!v.run||v.start!==T.start){T={...T,...v,cfg:{...T.cfg,...(v.cfg||{})}};changed=true}}
@@ -2196,7 +2212,7 @@ async function sync(){if(!ME||!SB||document.hidden)return;try{await flush();awai
 
 function wipeLocal(){
  for(const k of[LK,QK,CK,UK,SDK,SAK,'lockin.dot'])try{localStorage.removeItem(k)}catch(e){}
- Q={};for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}}}
+ Q={};CUR='';for(const k in KINDS)D[k]={};T={mode:'pomo',sub:'',phase:'work',run:false,start:0,count:0,cfg:{w:25,s:5,l:15}}}
 let RT=null,rtT=0;
 function rtStart(){rtStop();if(!ME||!SB||!SB.channel)return;const id=ME.id,poke=()=>{clearTimeout(rtT);rtT=setTimeout(()=>{if(ME&&!busy)pull(false).catch(()=>{})},400)};
  try{RT=SB.channel('lockin-'+id).on('postgres_changes',{event:'*',schema:'public',table:'items',filter:'user_id=eq.'+id},poke).on('postgres_changes',{event:'*',schema:'public',table:'state',filter:'user_id=eq.'+id},poke).subscribe()}catch(e){console.error(e)}}
@@ -2207,12 +2223,12 @@ async function startCloud(u){
  ME={id:u.id,email:u.email||''};store=cloud;setSt('sync');showAcct();
  try{
   if(firstTime){
-   const seen=new Set();LS.s(CK,'');const st=await pull(true,seen);
+   const seen=new Set();LS.s(CK,'');CUR='';const st=await pull(true,seen);
    for(const k in KINDS)for(const id in D[k])if(!seen.has(k+SEP+id)&&!Q[k+SEP+id])Q[k+SEP+id]={kind:k,id,data:D[k][id],deleted:false};
    saveQ();if(!st)LS.s(SDK,'1');LS.s(UK,u.id);
    const n=Object.keys(Q).length;
    toast(n?'Du er logget inn. Det du hadde på denne enheten, lagres nå på kontoen.':'Du er logget inn.');
-  }else await pull(false);
+  }else{CUR='';await pull(false)}   // hent alt ved oppstart, så det som manglet her kommer tilbake
   await flush();
  }catch(e){console.error(e);setSt('err');clearTimeout(fT);fT=setTimeout(()=>sync(),20000)}
  render();showAcct();rtStart()}
@@ -2282,6 +2298,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ME&&pen
 addEventListener('pageshow',e=>{if(e.persisted)sync()});addEventListener('focus',()=>sync());
 addEventListener('online',()=>{later(300)});
 setInterval(()=>sync(),60000);
+addEventListener('storage',e=>{if(e.key!==LK||!ME||!e.newValue)return;try{const j=JSON.parse(e.newValue);for(const k in KINDS)D[k]=j[k]||{};for(const q of Object.values(Q))if(D[q.kind]){if(q.deleted)delete D[q.kind][q.id];else D[q.kind][q.id]=q.data}render()}catch(x){}});
 addEventListener('pagehide',()=>{if(ME&&pending())flush()});
 
 /* oppstart: er du logget inn fra før, brukes kontoen med en gang */
