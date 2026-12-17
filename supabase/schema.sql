@@ -1,4 +1,4 @@
--- Lock-in: databaseoppsett for innlogging og synkronisering.
+-- Lockinn: databaseoppsett for innlogging og synkronisering.
 -- Lim inn alt dette i Supabase → SQL Editor → New query, og trykk Run.
 -- Trygt å kjøre flere ganger.
 

@@ -12,7 +12,7 @@ const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_PDF_B64 = 21_000_000; // ca. 15 MB PDF
 
 const SYSTEM =
-  "Du er AI-assistenten i studieappen Lock-in, som hjelper elever og studenter med skole, trening og lesing. " +
+  "Du er AI-assistenten i studieappen Lockinn, som hjelper elever og studenter med skole, trening og lesing. " +
   "Svar på norsk bokmål med mindre brukeren skriver på et annet språk. Følg formatet oppgaven ber om.";
 const SYSTEM_JSON = SYSTEM + " Svar bare med ett gyldig JSON-objekt, uten kodeblokk og uten tekst før eller etter.";
 

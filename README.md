@@ -1,4 +1,4 @@
-# Lock-in
+# Lockinn
 
 Studieapp på [lockinn.no](https://lockinn.no): Pomodoro og timeføring, flashcards, prøveplan og timeplan, notater, karaktersnitt, trening, bibliotek og statistikk.
 
