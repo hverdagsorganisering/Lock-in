@@ -38,7 +38,7 @@ h1{font-size:clamp(44px,6.5vw,72px)}h2{font-size:30px;margin-bottom:6px}h3{font-
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,3vw)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);padding:0 16px;font-weight:500;transition:background .15s,border-color .15s,transform .1s}
-button:hover{border-color:#4a515b;background:#1a1e23}
+button:hover{border-color:var(--line2);background:var(--s2)}
 button:active{transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--acct);outline-offset:2px}
@@ -96,7 +96,7 @@ label{display:grid;gap:6px;font-size:13px;color:var(--mut);font-weight:500}
 .ring{position:relative;width:min(100%,300px);aspect-ratio:1;margin:20px 0}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .ring circle{fill:none;stroke-width:4}
-.rt{stroke:#1c1f24}
+.rt{stroke:var(--s2)}
 .rp{stroke:var(--acct);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px rgba(215,255,58,.5))}
 .ring.brk .rp{stroke:var(--cy);filter:drop-shadow(0 0 6px rgba(110,231,255,.5))}
 .rin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px}
@@ -254,7 +254,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acct
 .hlegend{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--mut);margin-top:10px}.hlegend i{width:11px;height:11px;border-radius:3px;display:inline-block}
 .hb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:12px;align-items:center;margin:12px 0;font-size:14px}
 .hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
-.hbt{height:6px;background:#1a1d21;border-radius:4px;overflow:hidden}.hbt i{display:block;height:100%;border-radius:4px}
+.hbt{height:6px;background:var(--s2);border-radius:4px;overflow:hidden}.hbt i{display:block;height:100%;border-radius:4px}
 .hb b{font:500 13px var(--m);white-space:nowrap}
 /* dot */
 .dotbtn{position:fixed;right:20px;bottom:20px;z-index:8;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--s1);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -2394,7 +2394,7 @@ try{renderOp()}catch(e){console.error(e)}
 let trPer=28;
 const pace=x=>+x.km>=1&&+x.min>0?(+x.min)/(+x.km):null;
 const pacef=p=>{const m=Math.floor(p),s=Math.round((p-m)*60);return s===60?`${m+1}:00`:`${m}:${String(s).padStart(2,'0')}`};
-function parseLifts(note){const out=[];for(const part of String(note||'').split(/[\n,;]+/)){
+function parseLifts(note){const out=[];for(const part of String(note||'').split(/[\n;]+|(?<!\d),|,(?!\d)/)){
  const nm=(part.match(/^\s*([a-zæøåé][a-zæøåé .\-]{1,40}?)\s*(?=\d|$)/i)||[])[1];if(!nm)continue;
  const kg=[...part.matchAll(/(\d+(?:[.,]\d+)?)\s*kg/gi)].map(m=>+m[1].replace(',','.'));if(!kg.length)continue;
  const sr=part.match(/(\d+)\s*[x×*]\s*(\d+)/i),reps=sr?Math.min(+sr[2],30):1,w=Math.max(...kg);
